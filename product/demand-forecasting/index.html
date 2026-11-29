@@ -24,7 +24,7 @@
 
   <link rel="preload" href="../../assets/fonts/open-sauce-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/open-sauce-one-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/css/site.css?v=70">
+  <link rel="stylesheet" href="../../assets/css/site.css?v=71">
 
   <script>document.documentElement.classList.remove('no-js');</script>
   <!-- Google Tag Manager (GTM-5FS8NPG) and HubSpot tracking (portal 5767502).
@@ -62,7 +62,7 @@
           "name": "Which models does Flieber use?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A library that includes Flieber’s own AI blend, Amazon Chronos 2, Google TimesFM, Meta Prophet, ARIMA, Croston and simpler baselines such as naive with seasonality. Each is tested on your own sales, and each product and store uses the one with the lowest error."
+            "text": "A mix of Flieber’s proprietary models, Flieber AI and Flieber AI Blend, developed with Nixtla, and industry-standard models such as Amazon Chronos 2, Google TimesFM, Meta Prophet, ARIMA, Seasonal ARIMA, Croston and exponential smoothing. Each is tested on your own sales, and each product and store uses the one with the lowest error."
           }
         },
         {
@@ -78,7 +78,7 @@
           "name": "What about products with no sales history?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "New products are forecast from similar products or from a curve you set, until they have enough history of their own."
+            "text": "Flieber has a tool built to find proxy products in your own portfolio: it weighs 8 parameters to find the closest matches. New products are forecast from those matches, or from a curve you set, until they have enough history of their own."
           }
         },
         {
@@ -86,7 +86,7 @@
           "name": "Do I have to approve every forecast?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Your team approves the forecast before it drives purchase plans. After that, Flieber watches it and flags drift, so you decide whether to keep it or update it."
+            "text": "Your team approves the forecast before it drives purchase plans. After that, Flieber monitors drift and flags the product when it appears, so you decide whether to keep the forecast or update it."
           }
         }
       ]
@@ -170,7 +170,7 @@
         <div class="section-head reveal">
           <span class="kicker">How it works</span>
           <h2 class="h2" id="steps-title" style="margin-top:20px">A process, not a number</h2>
-          <p class="lead">A forecast is only as good as the process behind it. Flieber follows the same five steps for every product, on every channel.</p>
+          <p class="lead">A forecast is only as good as the process behind it. Flieber follows the same six steps for every product, on every channel.</p>
         </div>
         <div class="pv-build">
           <ol class="pv-steps5 reveal">
@@ -178,7 +178,8 @@
             <li><span class="pv-num" aria-hidden="true">2</span><div><b>Correct anomalies</b><p>Stockouts and one-off spikes are corrected, so the forecast reflects real demand. The original stays visible for your review.</p></div></li>
             <li><span class="pv-num" aria-hidden="true">3</span><div><b>Compare models</b><p>Every model in the library is tested on your own sales, and each product and store gets the one with the lowest error.</p></div></li>
             <li><span class="pv-num" aria-hidden="true">4</span><div><b>Add events</b><p>Promotions, ad campaigns, launches and targets your team knows about go into the forecast, for the period they cover.</p></div></li>
-            <li><span class="pv-num" aria-hidden="true">5</span><div><b>Measure performance</b><p>Accuracy and bias are tracked against what really sold, every month, so each cycle starts from what was learned.</p></div></li>
+            <li><span class="pv-num" aria-hidden="true">5</span><div><b>Monitor drift</b><p>Once approved, the forecast is watched against what really sells and against what the models now say, so you can correct course early.</p></div></li>
+            <li><span class="pv-num" aria-hidden="true">6</span><div><b>Measure performance</b><p>Accuracy and bias are tracked against what really sold, every month, so each cycle starts from what was learned.</p></div></li>
           </ol>
           <div class="reveal">
             <div class="df-view">
@@ -198,20 +199,24 @@
       </div>
     </section>
 
+
     <section class="section" id="models" aria-labelledby="models-title">
       <div class="wrap">
-        <div class="pv-build">
-          <div class="reveal">
-            <span class="kicker">Models</span>
-            <h2 class="h2" id="models-title" style="margin-top:20px">The best model for each product, store by store</h2>
-            <p class="lead">No single model wins everywhere. Flieber tests every model in its library on your own sales and picks the one with the lowest error for each product and store, then checks again as your sales change.</p>
-            <div class="pv-integ"><span class="pv-chip">Flieber AI · Blend</span><span class="pv-chip">Amazon Chronos 2</span><span class="pv-chip">Google TimesFM</span><span class="pv-chip">Meta Prophet</span><span class="pv-chip">ARIMA</span><span class="pv-chip">Croston</span><span class="pv-chip">Naive + seasonality</span></div>
-            <p class="pv-cite">Developed with Nixtla: 36% more accurate than our previous portfolio of 16 forecasting models, tested on 46,000 products.</p>
+        <div class="pv-split">
+          <span class="kicker pv-k reveal">Models</span>
+          <div class="pv-t reveal">
+            <h2 class="h2" id="models-title">The best model for each product, store by store</h2>
+            <p class="lead">No single model wins everywhere. Flieber tests a library of proprietary and industry-standard models on your own sales and picks the one with the lowest error for each product and store, then checks again as your sales change.</p>
+            <p class="pv-chips-l">Proprietary, developed with Nixtla</p>
+            <div class="pv-integ pv-integ-tight"><span class="pv-chip pv-chip-own">Flieber AI</span><span class="pv-chip pv-chip-own">Flieber AI Blend</span></div>
+            <p class="pv-chips-l">Industry standard</p>
+            <div class="pv-integ pv-integ-tight"><span class="pv-chip">Amazon Chronos 2</span><span class="pv-chip">Google TimesFM</span><span class="pv-chip">Meta Prophet</span><span class="pv-chip">ARIMA</span><span class="pv-chip">Seasonal ARIMA</span><span class="pv-chip">Croston</span><span class="pv-chip">Exponential smoothing</span><span class="pv-chip">and more</span></div>
+            <p class="pv-cite">Flieber’s proprietary models were developed with Nixtla and are 36% more accurate than our previous portfolio of 16 forecasting models, tested on 46,000 products.</p>
           </div>
-          <div class="reveal">
+          <div class="pv-pic reveal">
             <div class="df-view">
               <div class="df-view-h"><b>Model</b><small>every model tested on your sales · error a month ahead</small></div>
-              <table class="df-table"><tr><th>Model</th><th>Amazon US</th><th>Shopify US</th><th>Wholesale US</th></tr><tr><td>Flieber AI · Blend</td><td class="df-best">24%</td><td>31%</td><td>38%</td></tr><tr><td>Amazon Chronos 2</td><td>26%</td><td>33%</td><td>37%</td></tr><tr><td>Google TimesFM</td><td>27%</td><td>30%</td><td>39%</td></tr><tr><td>Meta Prophet</td><td>31%</td><td>34%</td><td>35%</td></tr><tr><td>Seasonal ARIMA</td><td>28%</td><td>29%</td><td class="df-best">34%</td></tr><tr><td>Naive + seasonality</td><td>29%</td><td class="df-best">26%</td><td>41%</td></tr></table>
+              <table class="df-table"><tr><th>Model</th><th>Amazon US</th><th>Shopify US</th><th>Wholesale US</th></tr><tr><td>Flieber AI Blend <i class="df-own">Flieber</i></td><td class="df-best">24%</td><td>31%</td><td>38%</td></tr><tr><td>Flieber AI <i class="df-own">Flieber</i></td><td>25%</td><td>32%</td><td>36%</td></tr><tr><td>Amazon Chronos 2</td><td>26%</td><td>33%</td><td>37%</td></tr><tr><td>Google TimesFM</td><td>27%</td><td>30%</td><td>39%</td></tr><tr><td>Meta Prophet</td><td>31%</td><td>34%</td><td>35%</td></tr><tr><td>Seasonal ARIMA</td><td>28%</td><td>29%</td><td class="df-best">34%</td></tr><tr><td>Exponential smoothing</td><td>29%</td><td class="df-best">26%</td><td>41%</td></tr></table>
               <p class="df-note">Each product uses the model with the lowest error, store by store.</p>
             </div>
             <p class="pv-demo">Illustration · Flieber Demo Account · fictional products and people</p>
@@ -230,7 +235,7 @@
         <div class="pv-3 pv-row pv-span2 reveal-stagger">
           <article class="pv-card">
             <h3>Your products, your structure</h3>
-            <p>Forecasts follow how your catalog really works, such as style, color and size in apparel. New products are forecast from similar ones until they have their own history.</p>
+            <p>Forecasts follow how your catalog really works, such as style, color and size in apparel. New products are forecast from the closest matches in your portfolio until they have their own history.</p>
           </article>
           <article class="pv-card">
             <h3>Every channel in one forecast</h3>
@@ -267,15 +272,16 @@
       </div>
     </section>
 
+
     <section class="section section-soft" id="after-approval" aria-labelledby="drift-title">
       <div class="wrap">
-        <div class="pv-build">
-          <div class="reveal">
-            <span class="kicker">After approval</span>
-            <h2 class="h2" id="drift-title" style="margin-top:20px">Watched week by week, not set and forgotten</h2>
-            <p class="lead">Once your team approves a forecast, Flieber keeps comparing it with what really sells and with what the models now say. When they drift apart, it flags the product so you can keep the forecast or review it before it reaches a purchase order.</p>
+        <div class="pv-split flip">
+          <span class="kicker pv-k reveal">Monitor drift</span>
+          <div class="pv-t reveal">
+            <h2 class="h2" id="drift-title">Course-correct before the month is over</h2>
+            <p class="lead">Once your team approves a forecast, Flieber starts watching two gaps: between what was approved and what is actually selling, and between what was approved and what the models now forecast from today. Either one flags the product early, so you can correct course well before a full accuracy review and before it reaches a purchase order.</p>
           </div>
-          <div class="reveal">
+          <div class="pv-pic reveal">
             <div class="df-view">
               <div class="df-view-h"><span class="df-tier">A</span><b>BLCK-SPRT-JRSY</b><span class="df-warn">Drifted −17% since approval</span></div>
               <svg viewBox="0 0 300 120" fill="none" aria-hidden="true"><rect class="df-bar" x="5.0" y="41.2" width="10" height="62.8" rx="2"/><rect class="df-bar" x="19.7" y="42.7" width="10" height="61.3" rx="2"/><rect class="df-bar" x="34.5" y="44.6" width="10" height="59.4" rx="2"/><rect class="df-bar" x="49.2" y="47.4" width="10" height="56.6" rx="2"/><rect class="df-bar" x="63.9" y="50.9" width="10" height="53.1" rx="2"/><rect class="df-bar" x="78.7" y="55.5" width="10" height="48.5" rx="2"/><rect class="df-bar" x="93.4" y="60.8" width="10" height="43.2" rx="2"/><rect class="df-bar" x="108.2" y="66.9" width="10" height="37.1" rx="2"/>
@@ -342,7 +348,7 @@
         <div class="faq reveal">
           <details>
             <summary>Which models does Flieber use?<span class="plus" aria-hidden="true"></span></summary>
-            <p>A library that includes Flieber’s own AI blend, Amazon Chronos 2, Google TimesFM, Meta Prophet, ARIMA, Croston and simpler baselines such as naive with seasonality. Each is tested on your own sales, and each product and store uses the one with the lowest error.</p>
+            <p>A mix of Flieber’s proprietary models, Flieber AI and Flieber AI Blend, developed with Nixtla, and industry-standard models such as Amazon Chronos 2, Google TimesFM, Meta Prophet, ARIMA, Seasonal ARIMA, Croston and exponential smoothing. Each is tested on your own sales, and each product and store uses the one with the lowest error.</p>
           </details>
           <details>
             <summary>Can we use our own forecasts?<span class="plus" aria-hidden="true"></span></summary>
@@ -350,11 +356,11 @@
           </details>
           <details>
             <summary>What about products with no sales history?<span class="plus" aria-hidden="true"></span></summary>
-            <p>New products are forecast from similar products or from a curve you set, until they have enough history of their own.</p>
+            <p>Flieber has a tool built to find proxy products in your own portfolio: it weighs 8 parameters to find the closest matches. New products are forecast from those matches, or from a curve you set, until they have enough history of their own.</p>
           </details>
           <details>
             <summary>Do I have to approve every forecast?<span class="plus" aria-hidden="true"></span></summary>
-            <p>Your team approves the forecast before it drives purchase plans. After that, Flieber watches it and flags drift, so you decide whether to keep it or update it.</p>
+            <p>Your team approves the forecast before it drives purchase plans. After that, Flieber monitors drift and flags the product when it appears, so you decide whether to keep the forecast or update it.</p>
           </details>
         </div>
       </div>

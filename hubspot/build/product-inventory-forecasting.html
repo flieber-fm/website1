@@ -1881,6 +1881,22 @@ a.int-tile:hover { border-color: var(--black); }
 .df-wf small{display:block;font:500 10.5px ui-monospace,monospace;color:var(--gray-dark)}
 .df-wf b{font-weight:600;font-size:13px}
 .df-wf.stop{background:var(--yellow-light);border-left-color:var(--yellow)}
+.pv-split{display:grid;grid-template-columns:1fr;column-gap:clamp(24px,4vw,56px)}
+.pv-split>.pv-k{margin-bottom:20px}
+.pv-split>.pv-pic{margin-top:32px}
+.pv-split .lead{margin-top:22px}
+@media(min-width:900px){
+  .pv-split{grid-template-columns:1fr 1fr;align-items:start}
+  .pv-split>.pv-k{grid-row:1;grid-column:1}
+  .pv-split>.pv-t{grid-row:2;grid-column:1}
+  .pv-split>.pv-pic{grid-row:2;grid-column:2;margin-top:0}
+  .pv-split.flip>.pv-k,.pv-split.flip>.pv-t{grid-column:2}
+  .pv-split.flip>.pv-pic{grid-column:1}
+}
+.pv-chips-l{margin:26px 0 0;font:500 12px/1.2 ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--gray-dark)}
+.pv-integ-tight{margin-top:10px}
+.pv-chip-own{background:var(--yellow);border-color:var(--yellow);font-weight:600}
+.df-own{font-style:normal;margin-left:6px;font:600 9.5px/1 ui-monospace,monospace;background:var(--yellow);border-radius:4px;padding:2px 5px;vertical-align:1px}
 
 </style>
 
@@ -2015,14 +2031,14 @@ a.int-tile:hover { border-color: var(--black); }
 
     <section class="section section-soft" id="how-it-works" aria-labelledby="products-title">
       <div class="wrap">
-        <div class="pv-build">
-          <div class="reveal">
-            <span class="kicker">How it works</span>
-            <h2 class="h2" id="products-title" style="margin-top:20px">Every product, at every location</h2>
+        <div class="pv-split">
+          <span class="kicker pv-k reveal">How it works</span>
+          <div class="pv-t reveal">
+            <h2 class="h2" id="products-title">Every product, at every location</h2>
             <p class="lead">Each product gets its days of cover, its status and the next action, location by location. Inventory sits at the center of every decision, from what to buy to what to promote.</p>
             <div class="pv-integ"><span class="pv-chip">Replenishments</span><span class="pv-chip">Transfers</span><span class="pv-chip">Advertising</span><span class="pv-chip">Promotions</span><span class="pv-chip">Cash flow</span></div>
           </div>
-          <div class="reveal">
+          <div class="pv-pic reveal">
             <div class="df-view">
               <div class="df-view-h"><b>Products</b><small>every product at every location · days of cover · next action</small></div>
               <div class="df-scroll"><table class="df-table"><tr><th>Product</th><th>Location</th><th>Cover</th><th>Status</th><th>Next</th></tr><tr><td><span class="df-tier">A</span> BLCK-SPRT-JRSY</td><td>FBA US</td><td>9 days</td><td><span class="df-st df-st-sl">Stockout likely</span></td><td>Buy 1,800 by Dec 2</td></tr><tr><td><span class="df-tier">A</span> GREY-CHNL-MATS</td><td>FBA CA</td><td>0 days</td><td><span class="df-st df-st-so">Out of stock</span></td><td>Transfer 400 now</td></tr><tr><td><span class="df-tier">B</span> BLCK-CFEE-MAKR</td><td>3PL US</td><td>16 days</td><td><span class="df-st df-st-bs">Below safety</span></td><td>Buy 600 by Dec 6</td></tr><tr><td><span class="df-tier">B</span> PINK-TRVL-BKPK</td><td>FBA EU</td><td>48 days</td><td><span class="df-st df-st-hl">Healthy</span></td><td>No action</td></tr><tr><td><span class="df-tier">C</span> ALMN-CRON-LUGG</td><td>FBA UK</td><td>74 days</td><td><span class="df-st df-st-hl">Healthy</span></td><td>No action</td></tr></table></div>
@@ -2035,8 +2051,13 @@ a.int-tile:hover { border-color: var(--black); }
 
     <section class="section" id="supply-chain" aria-labelledby="net-title">
       <div class="wrap">
-        <div class="pv-build">
-          <div class="reveal">
+        <div class="pv-split flip">
+          <span class="kicker pv-k reveal">Your supply chain</span>
+          <div class="pv-t reveal">
+            <h2 class="h2" id="net-title">Modeled from your supplier to every channel</h2>
+            <p class="lead">Every route has its lead time, every location its on-hand stock and every product its safety stock, target, MOQ and case pack, so the projection follows how stock really moves.</p>
+          </div>
+          <div class="pv-pic reveal">
             <div class="df-view">
               <div class="df-view-h"><b>Supply chain</b><small>from your supplier to every channel · lead times on each route</small></div>
               <div class="df-net"><div class="df-node"><small>Supplier</small><b>Supplier 1</b><span>makes to order</span></div><div class="df-edge"><span>45 days</span></div><div class="df-node"><small>Origin storage</small><b>3PL China</b><span>4,800 on hand</span></div><div class="df-edge"><span>30 to 35 days</span></div><div class="df-node"><small>Regional storage</small><b>3PL US · 3PL EU</b><span>3,120 · 1,640 on hand</span></div><div class="df-edge"><span>6 to 7 days</span></div><div class="df-node"><small>Fulfillment and channels</small><b>FBA US · Shopify US · FBA EU · Wholesale EU</b></div></div>
@@ -2045,24 +2066,19 @@ a.int-tile:hover { border-color: var(--black); }
             </div>
             <p class="pv-demo">Illustration · Flieber Demo Account · fictional products and people</p>
           </div>
-          <div class="reveal">
-            <span class="kicker">Your supply chain</span>
-            <h2 class="h2" id="net-title" style="margin-top:20px">Modeled from your supplier to every channel</h2>
-            <p class="lead">Every route has its lead time, every location its on-hand stock and every product its safety stock, target, MOQ and case pack, so the projection follows how stock really moves.</p>
-          </div>
         </div>
       </div>
     </section>
 
     <section class="section section-soft" id="flags" aria-labelledby="flags-title">
       <div class="wrap">
-        <div class="pv-build">
-          <div class="reveal">
-            <span class="kicker">Flags</span>
-            <h2 class="h2" id="flags-title" style="margin-top:20px">Gaps found before they distort a plan</h2>
+        <div class="pv-split">
+          <span class="kicker pv-k reveal">Flags</span>
+          <div class="pv-t reveal">
+            <h2 class="h2" id="flags-title">Gaps found before they distort a plan</h2>
             <p class="lead">A missing lead time or safety stock quietly breaks a projection. Flieber flags each gap, fills it by the rules agreed with your team and leaves the rest for your review.</p>
           </div>
-          <div class="reveal">
+          <div class="pv-pic reveal">
             <div class="df-view">
               <div class="df-view-h"><b>Flags</b><small>gaps in the data, found before they distort a plan</small></div>
               <div class="df-flags"><div><b>Lead time missing</b><small>3PL China → 3PL EU</small><em>Filled by rule · 35 days</em></div><div><b>Lead time missing</b><small>3PL EU → FBA EU</small><em>Filled by rule · 6 days</em></div><div><b>Safety stock not set</b><small>04PC-PLCM-SETT · tier B</small><em>Filled by rule · 21 days</em></div><div><b>No demand forecast</b><small>New listing · PINK-TRVL-BKPK · Shopify EU</small><em>For your review</em></div></div>
@@ -2075,8 +2091,13 @@ a.int-tile:hover { border-color: var(--black); }
 
     <section class="section" id="scenarios" aria-labelledby="sc-title">
       <div class="wrap">
-        <div class="pv-build">
-          <div class="reveal">
+        <div class="pv-split flip">
+          <span class="kicker pv-k reveal">Scenarios</span>
+          <div class="pv-t reveal">
+            <h2 class="h2" id="sc-title">Test a change before you commit</h2>
+            <p class="lead">Add a purchase, delay a shipment or raise demand for a promotion, and see what happens to projected stock before any money goes out. Every change is logged with who made it and why.</p>
+          </div>
+          <div class="pv-pic reveal">
             <div class="df-view">
               <div class="df-view-h"><span class="df-tier">A</span><b>BLCK-SPRT-JRSY</b><small>Scenarios · projected stock, next 90 days</small></div>
               <div class="df-scs"><span class="df-sc on"><b>Add a purchase</b><small>1,200 units · Jan 12</small></span><span class="df-sc"><b>Delay a shipment</b><small>PO-1042 · Dec 18 → Jan 5</small></span><span class="df-sc"><b>Raise demand</b><small>+25% · Dec 1–24</small></span></div>
@@ -2086,11 +2107,6 @@ a.int-tile:hover { border-color: var(--black); }
               <div class="df-legend"><span class="l-ap">Projected stock today</span><span class="l-md">With the changes you are testing</span></div>
             </div>
             <p class="pv-demo">Illustration · Flieber Demo Account · fictional products and people</p>
-          </div>
-          <div class="reveal">
-            <span class="kicker">Scenarios</span>
-            <h2 class="h2" id="sc-title" style="margin-top:20px">Test a change before you commit</h2>
-            <p class="lead">Add a purchase, delay a shipment or raise demand for a promotion, and see what happens to projected stock before any money goes out. Every change is logged with who made it and why.</p>
           </div>
         </div>
       </div>

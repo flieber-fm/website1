@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BOOK = "https://www.flieber.com/book-a-demo"
 ARROW = '<span class="arrow" aria-hidden="true">→</span>'
 DEMO_NOTE = "Illustration · Flieber Demo Account · fictional products and people"
-NIXTLA = "Developed with Nixtla: 36% more accurate than our previous portfolio of 16 forecasting models, tested on 46,000 products."  # conservative wording (Fabricio, Nov 28)
+NIXTLA = "Flieber’s proprietary models were developed with Nixtla and are 36% more accurate than our previous portfolio of 16 forecasting models, tested on 46,000 products."  # conservative wording (Fabricio, Nov 28)
 BANNED = ("Managed Services", "managed-services", "Self-Serve", "free trial", "Free trial", "Start free", "—", "alongside",
           "run by Flieber", "take over", "Flieber Studio", "Flieber Inventory", "dashboard", "single source of truth",
           "visibility", "Essentials", "Pro tier", "Max tier", "Beyond inventory")
@@ -254,14 +254,16 @@ STEPS5 = [
     ("Correct anomalies", "Stockouts and one-off spikes are corrected, so the forecast reflects real demand. The original stays visible for your review."),
     ("Compare models", "Every model in the library is tested on your own sales, and each product and store gets the one with the lowest error."),
     ("Add events", "Promotions, ad campaigns, launches and targets your team knows about go into the forecast, for the period they cover."),
+    ("Monitor drift", "Once approved, the forecast is watched against what really sells and against what the models now say, so you can correct course early."),
     ("Measure performance", "Accuracy and bias are tracked against what really sold, every month, so each cycle starts from what was learned."),
 ]
 
-MODELS = ["Flieber AI · Blend", "Amazon Chronos 2", "Google TimesFM", "Meta Prophet", "ARIMA", "Croston", "Naive + seasonality"]
+MODELS_OWN = ["Flieber AI", "Flieber AI Blend"]
+MODELS_STD = ["Amazon Chronos 2", "Google TimesFM", "Meta Prophet", "ARIMA", "Seasonal ARIMA", "Croston", "Exponential smoothing", "and more"]
 
 TAILOR = [
     ("Your products, your structure",
-     "Forecasts follow how your catalog really works, such as style, color and size in apparel. New products are forecast from similar ones until they have their own history."),
+     "Forecasts follow how your catalog really works, such as style, color and size in apparel. New products are forecast from the closest matches in your portfolio until they have their own history."),
     ("Every channel in one forecast",
      "Amazon, Shopify, Walmart and wholesale are forecast product by product and store by store, with wholesale demand reconciled when orders land on dates that passed."),
     ("Context without limits",
@@ -314,10 +316,10 @@ def psr_view() -> str:
 
 
 def model_view() -> str:
-    rows = [("Flieber AI · Blend", 24, 31, 38), ("Amazon Chronos 2", 26, 33, 37), ("Google TimesFM", 27, 30, 39),
-            ("Meta Prophet", 31, 34, 35), ("Seasonal ARIMA", 28, 29, 34), ("Naive + seasonality", 29, 26, 41)]
+    rows = [("Flieber AI Blend", 24, 31, 38), ("Flieber AI", 25, 32, 36), ("Amazon Chronos 2", 26, 33, 37), ("Google TimesFM", 27, 30, 39),
+            ("Meta Prophet", 31, 34, 35), ("Seasonal ARIMA", 28, 29, 34), ("Exponential smoothing", 29, 26, 41)]
     best = [min(r[j] for r in rows) for j in (1, 2, 3)]
-    tr = "".join(f'<tr><td>{r[0]}</td>' + "".join(f'<td{" class=\"df-best\"" if r[j] == best[j - 1] else ""}>{r[j]}%</td>' for j in (1, 2, 3)) + "</tr>" for r in rows)
+    tr = "".join(f'<tr><td>{r[0]}{" <i class=\"df-own\">Flieber</i>" if r[0].startswith("Flieber") else ""}</td>' + "".join(f'<td{" class=\"df-best\"" if r[j] == best[j - 1] else ""}>{r[j]}%</td>' for j in (1, 2, 3)) + "</tr>" for r in rows)
     return f'''<div class="df-view">
               <div class="df-view-h"><b>Model</b><small>every model tested on your sales · error a month ahead</small></div>
               <table class="df-table"><tr><th>Model</th><th>Amazon US</th><th>Shopify US</th><th>Wholesale US</th></tr>{tr}</table>
@@ -370,14 +372,25 @@ def drift_view() -> str:
 
 DF_FAQ = [
     ("Which models does Flieber use?",
-     "A library that includes Flieber’s own AI blend, Amazon Chronos 2, Google TimesFM, Meta Prophet, ARIMA, Croston and simpler baselines such as naive with seasonality. Each is tested on your own sales, and each product and store uses the one with the lowest error."),
+     "A mix of Flieber’s proprietary models, Flieber AI and Flieber AI Blend, developed with Nixtla, and industry-standard models such as Amazon Chronos 2, Google TimesFM, Meta Prophet, ARIMA, Seasonal ARIMA, Croston and exponential smoothing. Each is tested on your own sales, and each product and store uses the one with the lowest error."),
     ("Can we use our own forecasts?",
      "Yes. Import your own forecasts or adjust any product, store, channel or group, and every change is logged with who made it and why."),
     ("What about products with no sales history?",
-     "New products are forecast from similar products or from a curve you set, until they have enough history of their own."),
+     "Flieber has a tool built to find proxy products in your own portfolio: it weighs 8 parameters to find the closest matches. New products are forecast from those matches, or from a curve you set, until they have enough history of their own."),
     ("Do I have to approve every forecast?",
-     "Your team approves the forecast before it drives purchase plans. After that, Flieber watches it and flags drift, so you decide whether to keep it or update it."),
+     "Your team approves the forecast before it drives purchase plans. After that, Flieber monitors drift and flags the product when it appears, so you decide whether to keep the forecast or update it."),
 ]
+
+
+def models_extra() -> str:
+    own = "".join(f'<span class="pv-chip pv-chip-own">{m}</span>' for m in MODELS_OWN)
+    std = "".join(f'<span class="pv-chip">{m}</span>' for m in MODELS_STD)
+    return f'''
+            <p class="pv-chips-l">Proprietary, developed with Nixtla</p>
+            <div class="pv-integ pv-integ-tight">{own}</div>
+            <p class="pv-chips-l">Industry standard</p>
+            <div class="pv-integ pv-integ-tight">{std}</div>
+            <p class="pv-cite">{NIXTLA}</p>'''
 
 
 def df_main() -> str:
@@ -385,7 +398,6 @@ def df_main() -> str:
     tailor = "\n".join(card(t, b) for t, b in TAILOR)
     plans = "\n".join(card(n, b) for n, b in DF_PLANS)
     feats = "\n".join(f'            <div class="pv-feat"><b>{t}</b><span>{b}</span></div>' for t, b in FEATURES)
-    chips = "".join(f'<span class="pv-chip">{m}</span>' for m in MODELS)
     return f'''  <main id="main">
 
     <section class="page-head pv-phead" aria-labelledby="df-title">
@@ -408,7 +420,7 @@ def df_main() -> str:
 
     <section class="section section-soft" id="how-it-works" aria-labelledby="steps-title">
       <div class="wrap">
-{head("How it works", "A process, not a number", "steps-title", "A forecast is only as good as the process behind it. Flieber follows the same five steps for every product, on every channel.")}
+{head("How it works", "A process, not a number", "steps-title", "A forecast is only as good as the process behind it. Flieber follows the same six steps for every product, on every channel.")}
         <div class="pv-build">
           <ol class="pv-steps5 reveal">
 {steps}
@@ -421,23 +433,9 @@ def df_main() -> str:
       </div>
     </section>
 
-    <section class="section" id="models" aria-labelledby="models-title">
-      <div class="wrap">
-        <div class="pv-build">
-          <div class="reveal">
-            <span class="kicker">Models</span>
-            <h2 class="h2" id="models-title" style="margin-top:20px">The best model for each product, store by store</h2>
-            <p class="lead">No single model wins everywhere. Flieber tests every model in its library on your own sales and picks the one with the lowest error for each product and store, then checks again as your sales change.</p>
-            <div class="pv-integ">{chips}</div>
-            <p class="pv-cite">{NIXTLA}</p>
-          </div>
-          <div class="reveal">
-            {model_view()}
-            <p class="pv-demo">{DEMO_NOTE}</p>
-          </div>
-        </div>
-      </div>
-    </section>
+{split("models", "Models", "The best model for each product, store by store", "models-title",
+       "No single model wins everywhere. Flieber tests a library of proprietary and industry-standard models on your own sales and picks the one with the lowest error for each product and store, then checks again as your sales change.",
+       model_view(), extra=models_extra())}
 
     <section class="section section-soft" id="tailored" aria-labelledby="tailor-title">
       <div class="wrap">
@@ -458,21 +456,9 @@ def df_main() -> str:
       </div>
     </section>
 
-    <section class="section section-soft" id="after-approval" aria-labelledby="drift-title">
-      <div class="wrap">
-        <div class="pv-build">
-          <div class="reveal">
-            <span class="kicker">After approval</span>
-            <h2 class="h2" id="drift-title" style="margin-top:20px">Watched week by week, not set and forgotten</h2>
-            <p class="lead">Once your team approves a forecast, Flieber keeps comparing it with what really sells and with what the models now say. When they drift apart, it flags the product so you can keep the forecast or review it before it reaches a purchase order.</p>
-          </div>
-          <div class="reveal">
-            {drift_view()}
-            <p class="pv-demo">{DEMO_NOTE}</p>
-          </div>
-        </div>
-      </div>
-    </section>
+{split("after-approval", "Monitor drift", "Course-correct before the month is over", "drift-title",
+       "Once your team approves a forecast, Flieber starts watching two gaps: between what was approved and what is actually selling, and between what was approved and what the models now forecast from today. Either one flags the product early, so you can correct course well before a full accuracy review and before it reaches a purchase order.",
+       drift_view(), soft=True, flip=True)}
 
     <section class="section" id="your-specialists" aria-labelledby="spec-title">
       <div class="wrap">
@@ -536,22 +522,20 @@ def hero(kicker, h1, hid, lead, video: bool, alt_href="#how-it-works", alt="See 
 
 
 def split(sid, kicker, h2, hid, lead, view, soft=False, extra="", flip=False) -> str:
-    text = f'''<div class="reveal">
-            <span class="kicker">{kicker}</span>
-            <h2 class="h2" id="{hid}" style="margin-top:20px">{h2}</h2>
-            <p class="lead">{lead}</p>{extra}
-          </div>'''
-    pic = f'''<div class="reveal">
-            {view}
-            <p class="pv-demo">{DEMO_NOTE}</p>
-          </div>'''
-    a, b = (pic, text) if flip else (text, pic)
+    """Text and a product view side by side; the kicker sits above, so the view lines up with the heading."""
     return f'''
     <section class="section{' section-soft' if soft else ''}" id="{sid}" aria-labelledby="{hid}">
       <div class="wrap">
-        <div class="pv-build">
-          {a}
-          {b}
+        <div class="pv-split{' flip' if flip else ''}">
+          <span class="kicker pv-k reveal">{kicker}</span>
+          <div class="pv-t reveal">
+            <h2 class="h2" id="{hid}">{h2}</h2>
+            <p class="lead">{lead}</p>{extra}
+          </div>
+          <div class="pv-pic reveal">
+            {view}
+            <p class="pv-demo">{DEMO_NOTE}</p>
+          </div>
         </div>
       </div>
     </section>'''

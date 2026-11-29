@@ -24,7 +24,7 @@
 
   <link rel="preload" href="../../assets/fonts/open-sauce-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/open-sauce-one-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/css/site.css?v=70">
+  <link rel="stylesheet" href="../../assets/css/site.css?v=71">
 
   <script>document.documentElement.classList.remove('no-js');</script>
   <!-- Google Tag Manager (GTM-5FS8NPG) and HubSpot tracking (portal 5767502).
@@ -167,14 +167,14 @@
 
     <section class="section section-soft" id="how-it-works" aria-labelledby="order-title">
       <div class="wrap">
-        <div class="pv-build">
-          <div class="reveal">
-            <span class="kicker">How it works</span>
-            <h2 class="h2" id="order-title" style="margin-top:20px">Every order weighs everything at once</h2>
+        <div class="pv-split">
+          <span class="kicker pv-k reveal">How it works</span>
+          <div class="pv-t reveal">
+            <h2 class="h2" id="order-title">Every order weighs everything at once</h2>
             <p class="lead">One purchase order has to meet minimums, fill cartons and containers, reach price breaks, cover freight and tariffs, fit your cash and pass your approvals. Flieber weighs all of it before an order is drafted.</p>
             <div class="pv-integ"><span class="pv-chip">MOQs</span><span class="pv-chip">Cartons</span><span class="pv-chip">Containers</span><span class="pv-chip">Price breaks</span><span class="pv-chip">Freight</span><span class="pv-chip">Tariffs</span><span class="pv-chip">Cash</span><span class="pv-chip">Approvals</span></div>
           </div>
-          <div class="reveal">
+          <div class="pv-pic reveal">
             <div class="df-view">
               <div class="df-view-h"><b>Supplier 1 · Dec 2026</b><small>14 products · one purchase order</small><span class="df-ok" style="margin-left:auto">Ready to send</span></div>
               <div class="df-vars"><div><small>MOQs</small><b>all met</b></div><div><small>Cartons</small><b>full cartons</b></div><div><small>Container</small><b>40' HC · 96% full</b></div><div><small>Price breaks</small><b>$4.50 tier reached</b></div><div><small>Landed cost</small><b>$47,750</b></div><div><small>Cash out</small><b>Dec 30% · Feb 70%</b></div><div><small>Approvals</small><b>Ops ✓ · Finance ✓</b></div></div>
@@ -187,8 +187,13 @@
 
     <section class="section" id="rules" aria-labelledby="rules-title">
       <div class="wrap">
-        <div class="pv-build">
-          <div class="reveal">
+        <div class="pv-split flip">
+          <span class="kicker pv-k reveal">Every cycle</span>
+          <div class="pv-t reveal">
+            <h2 class="h2" id="rules-title">Plans drafted by your rules, on schedule</h2>
+            <p class="lead">Your buying rules are written in your own words, supplier by supplier and route by route. On every cycle, Flieber drafts the plans and lets you know in Flieber, Slack, email or Claude.</p>
+          </div>
+          <div class="pv-pic reveal">
             <div class="df-view">
               <div class="df-view-h"><b>Your buying rules</b><small>in your own words</small></div>
               <div class="df-rules"><div><b>Supplier 1</b><span>every 4 weeks · cover 120 days · full cartons · round up to MOQ if within 10%</span></div><div><b>Supplier 2</b><span>every 6 weeks · cover 90 days · full containers</span></div><div><b>3PL US → FBA US</b><span>weekly · by the pallet</span></div></div>
@@ -196,24 +201,19 @@
             </div>
             <p class="pv-demo">Illustration · Flieber Demo Account · fictional products and people</p>
           </div>
-          <div class="reveal">
-            <span class="kicker">Every cycle</span>
-            <h2 class="h2" id="rules-title" style="margin-top:20px">Plans drafted by your rules, on schedule</h2>
-            <p class="lead">Your buying rules are written in your own words, supplier by supplier and route by route. On every cycle, Flieber drafts the plans and lets you know in Flieber, Slack, email or Claude.</p>
-          </div>
         </div>
       </div>
     </section>
 
     <section class="section section-soft" id="exceptions" aria-labelledby="exc-title">
       <div class="wrap">
-        <div class="pv-build">
-          <div class="reveal">
-            <span class="kicker">Exceptions</span>
-            <h2 class="h2" id="exc-title" style="margin-top:20px">Your team reviews only what needs a decision</h2>
+        <div class="pv-split">
+          <span class="kicker pv-k reveal">Exceptions</span>
+          <div class="pv-t reveal">
+            <h2 class="h2" id="exc-title">Your team reviews only what needs a decision</h2>
             <p class="lead">Lines that follow your rules are ready. What doesn’t fit, a product below its MOQ, a container not yet full, a price break within reach, comes to your team with the option and its cost.</p>
           </div>
-          <div class="reveal">
+          <div class="pv-pic reveal">
             <div class="df-view">
               <div class="df-view-h"><b>Supplier 1 · Dec 2026</b><small>drafted by rule · only the exceptions need you</small></div>
               <div class="df-alerts"><div><span><b>Order by Dec 2, 2026</b><small>in 3 days</small></span></div><div><span><b>ALMN-CRON-LUGG below MOQ 500</b><small>no rounding rule · round up: +$1,440, +32 days of cover</small></span><em class="df-btn y">Round up</em></div><div><span><b>Container 78% full · 40' HC</b><small>top up with 3 products → 96%</small></span><em class="df-btn y">Top up</em></div><div><span><b>BLCK-CFEE-MAKR · +120 units</b><small>reaches $4.50 · saves $1,140</small></span><em class="df-btn y">Add 120</em></div></div>
@@ -226,8 +226,13 @@
 
     <section class="section" id="cash" aria-labelledby="cash-title">
       <div class="wrap">
-        <div class="pv-build">
-          <div class="reveal">
+        <div class="pv-split flip">
+          <span class="kicker pv-k reveal">Cash and approvals</span>
+          <div class="pv-t reveal">
+            <h2 class="h2" id="cash-title">Every plan checked against your cash before money goes out</h2>
+            <p class="lead">Planned purchases are compared with your budget month by month, and each plan moves through your approval stages before an order is sent.</p>
+          </div>
+          <div class="pv-pic reveal">
             <div class="df-view">
               <div class="df-view-h"><b>Cash out by month</b><small>$ thousands · purchases planned vs budget</small></div>
               <svg viewBox="0 0 300 120" fill="none" aria-hidden="true"><rect class="df-c1" x="18.0" y="82.1" width="16" height="19.9" rx="2"/><rect class="df-c2" x="36.0" y="86.7" width="16" height="15.3" rx="2"/><text x="38.0" y="116" text-anchor="middle" class="df-t">Dec</text><rect class="df-c1" x="74.0" y="49.9" width="16" height="52.1" rx="2"/><rect class="df-c2" x="92.0" y="71.5" width="16" height="30.5" rx="2"/><text x="94.0" y="116" text-anchor="middle" class="df-t">Jan</text><rect class="df-c1" x="130.0" y="18.3" width="16" height="83.7" rx="2"/><rect class="df-c2" x="148.0" y="47.3" width="16" height="54.7" rx="2"/><text x="150.0" y="116" text-anchor="middle" class="df-t">Feb</text><rect class="df-c1" x="186.0" y="72.0" width="16" height="30.0" rx="2"/><rect class="df-c2" x="204.0" y="60.7" width="16" height="41.3" rx="2"/><text x="206.0" y="116" text-anchor="middle" class="df-t">Mar</text><rect class="df-c1" x="242.0" y="76.8" width="16" height="25.2" rx="2"/><rect class="df-c2" x="260.0" y="73.4" width="16" height="28.6" rx="2"/><text x="262.0" y="116" text-anchor="middle" class="df-t">Apr</text><path d="M10 102 H290" class="df-base"/></svg>
@@ -235,11 +240,6 @@
               <div class="df-stg"><span class="on">Draft</span><span class="on">In review</span><span class="on">Ops</span><span class="on">Finance</span><span>Approved</span></div>
             </div>
             <p class="pv-demo">Illustration · Flieber Demo Account · fictional products and people</p>
-          </div>
-          <div class="reveal">
-            <span class="kicker">Cash and approvals</span>
-            <h2 class="h2" id="cash-title" style="margin-top:20px">Every plan checked against your cash before money goes out</h2>
-            <p class="lead">Planned purchases are compared with your budget month by month, and each plan moves through your approval stages before an order is sent.</p>
           </div>
         </div>
       </div>

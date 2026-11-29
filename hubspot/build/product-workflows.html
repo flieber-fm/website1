@@ -1881,6 +1881,22 @@ a.int-tile:hover { border-color: var(--black); }
 .df-wf small{display:block;font:500 10.5px ui-monospace,monospace;color:var(--gray-dark)}
 .df-wf b{font-weight:600;font-size:13px}
 .df-wf.stop{background:var(--yellow-light);border-left-color:var(--yellow)}
+.pv-split{display:grid;grid-template-columns:1fr;column-gap:clamp(24px,4vw,56px)}
+.pv-split>.pv-k{margin-bottom:20px}
+.pv-split>.pv-pic{margin-top:32px}
+.pv-split .lead{margin-top:22px}
+@media(min-width:900px){
+  .pv-split{grid-template-columns:1fr 1fr;align-items:start}
+  .pv-split>.pv-k{grid-row:1;grid-column:1}
+  .pv-split>.pv-t{grid-row:2;grid-column:1}
+  .pv-split>.pv-pic{grid-row:2;grid-column:2;margin-top:0}
+  .pv-split.flip>.pv-k,.pv-split.flip>.pv-t{grid-column:2}
+  .pv-split.flip>.pv-pic{grid-column:1}
+}
+.pv-chips-l{margin:26px 0 0;font:500 12px/1.2 ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--gray-dark)}
+.pv-integ-tight{margin-top:10px}
+.pv-chip-own{background:var(--yellow);border-color:var(--yellow);font-weight:600}
+.df-own{font-style:normal;margin-left:6px;font:600 9.5px/1 ui-monospace,monospace;background:var(--yellow);border-radius:4px;padding:2px 5px;vertical-align:1px}
 
 </style>
 
@@ -2031,13 +2047,13 @@ a.int-tile:hover { border-color: var(--black); }
 
     <section class="section" id="how-it-works" aria-labelledby="wf2-title">
       <div class="wrap">
-        <div class="pv-build">
-          <div class="reveal">
-            <span class="kicker">In plain language</span>
-            <h2 class="h2" id="wf2-title" style="margin-top:20px">Describe the job, set where it stops</h2>
+        <div class="pv-split">
+          <span class="kicker pv-k reveal">In plain language</span>
+          <div class="pv-t reveal">
+            <h2 class="h2" id="wf2-title">Describe the job, set where it stops</h2>
             <p class="lead">Write a recurring job the way you would explain it to a colleague. Flieber runs it on schedule, across its own data and your connected apps, and stops for approval where you asked it to.</p>
           </div>
-          <div class="reveal">
+          <div class="pv-pic reveal">
             <div class="df-view">
               <div class="df-view-h"><b>Weekly FBA transfers</b><small>a workflow described in plain language</small></div>
               <div class="df-wfs"><div class="df-wf"><small>Every Monday · 8 am</small><b>Draft the transfers from 3PL US to FBA US</b></div><div class="df-wf"><small>Check</small><b>Full pallets · ground unless a product runs out first</b></div><div class="df-wf stop"><small>Ask for approval</small><b>Maya Chen, in Slack</b></div><div class="df-wf"><small>When approved</small><b>Create the inbound shipment in Amazon</b></div><div class="df-wf"><small>Then</small><b>Follow it to delivery and flag any delay</b></div></div>
@@ -2050,8 +2066,13 @@ a.int-tile:hover { border-color: var(--black); }
 
     <section class="section section-soft" id="other-systems" aria-labelledby="mcp-title">
       <div class="wrap">
-        <div class="pv-build">
-          <div class="reveal">
+        <div class="pv-split flip">
+          <span class="kicker pv-k reveal">Other systems</span>
+          <div class="pv-t reveal">
+            <h2 class="h2" id="mcp-title">Act where the decision lands</h2>
+            <p class="lead">Inventory shapes your ads, promotions and cash flow. Flieber connects to any system with an MCP server, so a stock risk can become a paused campaign or a supplier confirmation, always with your approval.</p>
+          </div>
+          <div class="pv-pic reveal">
             <div class="df-view df-chat">
               <div class="df-view-h"><b>Flieber</b><small>connected to your other systems</small></div>
               <p class="df-u">BLCK-SPRT-JRSY will run out on FBA US before the next shipment lands. Pause its ad campaign until Dec 18?</p>
@@ -2059,11 +2080,6 @@ a.int-tile:hover { border-color: var(--black); }
               <div class="df-act"><span>Nothing changes until your team approves</span><em class="df-btn">Not now</em><em class="df-btn y">Approve</em></div>
             </div>
             <p class="pv-demo">Illustration · Flieber Demo Account · fictional products and people</p>
-          </div>
-          <div class="reveal">
-            <span class="kicker">Other systems</span>
-            <h2 class="h2" id="mcp-title" style="margin-top:20px">Act where the decision lands</h2>
-            <p class="lead">Inventory shapes your ads, promotions and cash flow. Flieber connects to any system with an MCP server, so a stock risk can become a paused campaign or a supplier confirmation, always with your approval.</p>
           </div>
         </div>
       </div>
