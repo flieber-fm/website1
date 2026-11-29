@@ -68,19 +68,31 @@ STEPS = [
      "Your Flieber specialists stay with your account, learning from the different people in your team. Each cycle, new opportunities are detected and more of the routine moves onto automations. Every plan is reviewed with your team before money goes out, and every month you get a scorecard on the measures that show your progress."),
 ]
 
-MOMENTS = [
-    ("A planner leaves or changes roles", "“The person who knew how all this works is gone.”",
-     "What they knew is captured in your system, so the intelligence stays when people change."),
-    ("A new channel, retailer or wholesale account", "“We just added Amazon, TikTok Shop, a big retailer.”",
-     "We plan every channel from one picture, including wholesale and launches with no sales history."),
+MOMENTS = [  # (moment, the prospect's words, problem, why Flieber, what to expect): Fabricio, Nov 29
+    ("Planners keep changing", "“We keep hiring planners, and none of them seem to work out.”",
+     "The gap is rarely the person. It’s the missing systems and processes around them.",
+     "Time-tested software with a team at the intersection of planning, operations and technology.",
+     "A planning process set up in your platform, so every planner starts from a system, not a blank sheet."),
+    ("A new channel, retailer or wholesale account", "“We just added Amazon, TikTok Shop and a big retailer.”",
+     "Each channel plans in its own spreadsheet, and stock gets split by guesswork.",
+     "Every channel planned from one picture, including wholesale and launches with no sales history.",
+     "New channels added to your platform as they come, with stock allocated by the rules you set."),
     ("A system dies or changes", "“Our planning tool shut down.” “We’re moving ERP or warehouse.”",
-     "We set up around your new systems and keep planning running through the switch."),
+     "Planning stalls while data, rules and history are rebuilt somewhere else.",
+     "Your new systems connected, with your history, rules and settings carried across.",
+     "Planning kept running through the switch, without starting from zero on the other side."),
     ("Fast growth", "“We’re aiming to double, and the way we plan won’t hold.”",
-     "Planning scales with you: the routine runs on its own, and your team stays focused on the calls."),
+     "Planning that depends on a few people’s time doesn’t grow with sales.",
+     "Each new situation becomes an automation, so the work doesn’t grow as fast as you do.",
+     "Your team focused on the decisions while more of the routine runs on its own every cycle."),
     ("An inventory scare", "“We ran out of our bestseller.” “We’re sitting on months of stock.”",
-     "Risks are flagged before they hit your shelves or your cash, and every plan is checked before money goes out."),
+     "Risks show up after the fact, when the shelf is empty or the cash is tied up.",
+     "Stock projected at every location, with risks flagged while there’s still time to act.",
+     "A second set of eyes on every plan before money goes out, and the noise cut to what matters."),
     ("A push to use AI", "“The board asked what we’re doing with AI.”",
-     "A clear path into AI for your operation, with people who’ve done it for more than 1,000 brands."),
+     "Nobody has the time or the map to bring AI into how the business plans.",
+     "AI that makes sense of all your context, with people who’ve seen how more than 1,000 brands plan.",
+     "A clear path into AI for your planning, starting from your own data, context and decisions."),
 ]
 
 FAQ = [
@@ -240,8 +252,10 @@ def main_html() -> str:
     moments = "\n".join(f'''          <article class="pv-card pv-moment">
             <span class="pv-tag">{m}</span>
             <blockquote>{q}</blockquote>
-            <p>{a}</p>
-          </article>''' for m, q, a in MOMENTS)
+            <div class="pv-mp"><b>The problem</b><p>{pr}</p></div>
+            <div class="pv-mp"><b>Why Flieber</b><p>{wy}</p></div>
+            <div class="pv-mp pv-mp-x"><b>What to expect</b><p>{ex}</p></div>
+          </article>''' for m, q, pr, wy, ex in MOMENTS)
     faq = "\n".join(f'''          <details>
             <summary>{q}<span class="plus" aria-hidden="true"></span></summary>
             <p>{a}</p>
@@ -336,7 +350,7 @@ def main_html() -> str:
     <section class="section section-soft" id="when-brands-bring-us-in" aria-labelledby="moments-title">
       <div class="wrap">
 {head("When brands bring us in", "Is this for me?", "moments-title")}
-        <div class="pv-moments pv-row pv-span3 reveal-stagger">
+        <div class="pv-moments pv-row pv-span5 reveal-stagger">
 {moments}
         </div>
       </div>
