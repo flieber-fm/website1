@@ -253,8 +253,7 @@ def main_html() -> str:
                       for arrow, n, l in RESULTS)
     quotes = live_part('        <div class="quotes reveal" id="quotes"', "            </div>\n          </div>\n        </div>")
     team = "".join(f'<div class="pv-team-i"><b>{n}</b><span>{d}</span></div>' for n, d in TEAM)
-    buttons = f'''<a class="btn btn-primary" href="{BOOK}">Talk to a specialist {ARROW}</a>
-              <a class="btn btn-ghost" href="{BOOK}">Book a demo</a>'''
+    buttons = f'''<a class="btn btn-primary" href="{BOOK}">Talk to a specialist {ARROW}</a>'''  # one call to action (Fabricio, Nov 28)
     return f'''  <main id="main">
 
     <!-- Hero -->
