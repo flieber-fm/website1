@@ -1897,6 +1897,32 @@ a.int-tile:hover { border-color: var(--black); }
 .pv-integ-tight{margin-top:10px}
 .pv-chip-own{background:var(--yellow);border-color:var(--yellow);font-weight:600}
 .df-own{font-style:normal;margin-left:6px;font:600 9.5px/1 ui-monospace,monospace;background:var(--yellow);border-radius:4px;padding:2px 5px;vertical-align:1px}
+.pv-tn{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:820px){.pv-tn{grid-template-columns:1fr 1fr}}
+.pv-tn>div{border-radius:20px;padding:clamp(22px,3vw,32px)}
+.pv-tn-old{background:var(--gray-light);color:var(--charcoal)}
+.pv-tn-new{background:var(--black);color:#fff}
+.pv-tn-h{margin:0 0 16px;font:600 12px/1.2 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
+.pv-tn-old .pv-tn-h{color:var(--gray-dark)}
+.pv-tn-new .pv-tn-h{color:var(--yellow)}
+.pv-tn ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.pv-tn li{display:grid;grid-template-columns:18px 1fr;gap:12px;font-size:17px;line-height:1.45}
+.pv-tn li svg{margin-top:4px}
+.pv-tn-old li svg{color:var(--gray-dark)}
+.pv-tn-old li span{text-decoration:line-through;text-decoration-color:rgba(117,127,130,.5)}
+.pv-tn-new li svg{color:var(--yellow)}
+.pv-cx{border-top:1px solid var(--line)}
+.pv-cx-r{display:grid;grid-template-columns:1fr;gap:6px 32px;padding:20px 0;border-bottom:1px solid var(--line)}
+@media(min-width:900px){.pv-cx-r{grid-template-columns:220px 1fr 1fr;align-items:start}}
+.pv-cx-hd{display:none;padding:12px 0;font:600 12px/1.2 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-dark)}
+@media(min-width:900px){.pv-cx-hd{display:grid}}
+.pv-cx-t{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.pv-cx-o{margin:0;color:var(--gray-dark);font-size:16px;line-height:1.5}
+.pv-cx-n{margin:0;color:var(--black);font-size:16px;line-height:1.5;font-weight:500;padding-left:14px;border-left:3px solid var(--yellow)}
+@media(max-width:899px){.pv-cx-o::before{content:"Before: ";font-weight:600}}
+.pv-cat-intro{padding-bottom:0}
+.pv-cat-intro .section-head{margin-bottom:0}
+.pv-cat-intro+.feat-group{padding-top:clamp(32px,4vw,48px)}
 
 </style>
 
@@ -2026,6 +2052,19 @@ a.int-tile:hover { border-color: var(--black); }
           <span class="pv-play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M5 3l14 8-14 8z" fill="#1B1C1C"/></svg></span>
           <p><span class="pv-ph">Video placeholder</span><br><b>The approved module video goes here</b> once its closing card is re-cut for the new offer.</p>
         </figure>
+      </div>
+    </section>
+
+    <section class="section pv-tn-sec" id="then-and-now" aria-labelledby="tn-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker">Then and now</span>
+          <h2 class="h2" id="tn-title" style="margin-top:20px">From checking stock to being told where it matters</h2>
+        </div>
+        <div class="pv-tn reveal-stagger">
+          <div class="pv-tn-old"><p class="pv-tn-h">The old way</p><ul><li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="1.6"/></svg><span>Stock checked location by location in spreadsheets</span></li><li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="1.6"/></svg><span>Missing lead times quietly breaking the numbers</span></li><li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="1.6"/></svg><span>Problems found when the shelf is already empty</span></li></ul></div>
+          <div class="pv-tn-new"><p class="pv-tn-h">Your Flieber</p><ul><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.3l3.2 3.2L13 4.7" stroke="currentColor" stroke-width="1.7"/></svg><span>Stock projected for every product at every location, every day</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.3l3.2 3.2L13 4.7" stroke="currentColor" stroke-width="1.7"/></svg><span>Gaps flagged and filled by the rules you agreed</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.3l3.2 3.2L13 4.7" stroke="currentColor" stroke-width="1.7"/></svg><span>Risks brought to you while there’s still time to act</span></li></ul></div>
+        </div>
       </div>
     </section>
 

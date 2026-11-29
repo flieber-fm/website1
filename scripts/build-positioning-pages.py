@@ -418,6 +418,10 @@ def df_main() -> str:
       </div>
     </section>
 
+{then_now("From one model and a spreadsheet to a forecast that learns", "tn-title",
+          ["One model for every product", "Adjusted by hand in spreadsheets", "Accuracy checked once a month, if at all"],
+          ["Every model tested on your own sales, store by store", "Your team’s context added as it happens, every change logged", "Drift watched every week after you approve"])}
+
     <section class="section section-soft" id="how-it-works" aria-labelledby="steps-title">
       <div class="wrap">
 {head("How it works", "A process, not a number", "steps-title", "A forecast is only as good as the process behind it. Flieber follows the same six steps for every product, on every channel.")}
@@ -489,6 +493,26 @@ def df_main() -> str:
     </section>
 {final("See what demand forecasting looks like for your brand", "final-title")}
   </main>'''
+
+
+# ---------- then and now (Fabricio, Nov 29: show what changed, not a better version of the old way) ----------
+
+X_ICON = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="1.6"/></svg>'
+
+
+def then_now(h2: str, hid: str, then, now, soft=False) -> str:
+    t = "".join(f"<li>{X_ICON}<span>{x}</span></li>" for x in then)
+    n = "".join(f"<li>{CHECK}<span>{x}</span></li>" for x in now)
+    return f'''
+    <section class="section{' section-soft' if soft else ''} pv-tn-sec" id="then-and-now" aria-labelledby="{hid}">
+      <div class="wrap">
+{head("Then and now", h2, hid)}
+        <div class="pv-tn reveal-stagger">
+          <div class="pv-tn-old"><p class="pv-tn-h">The old way</p><ul>{t}</ul></div>
+          <div class="pv-tn-new"><p class="pv-tn-h">Your Flieber</p><ul>{n}</ul></div>
+        </div>
+      </div>
+    </section>'''
 
 
 # ---------- module page skeleton ----------
@@ -718,6 +742,9 @@ def if_main() -> str:
     return f'''  <main id="main">
 {hero("Product · Inventory forecasting", "See stockouts and overstock before they happen", "if-title",
       "Flieber projects stock for every product at every location, from your supplier to every channel, using on-hand inventory, inbound shipments and forecast demand. Risks show up while there is still time to act, and your team decides what to do.", True)}
+{then_now("From checking stock to being told where it matters", "tn-title",
+          ["Stock checked location by location in spreadsheets", "Missing lead times quietly breaking the numbers", "Problems found when the shelf is already empty"],
+          ["Stock projected for every product at every location, every day", "Gaps flagged and filled by the rules you agreed", "Risks brought to you while there’s still time to act"])}
 {split("how-it-works", "How it works", "Every product, at every location", "products-title",
        "Each product gets its days of cover, its status and the next action, location by location. Inventory sits at the center of every decision, from what to buy to what to promote.",
        if_products_view(), soft=True, extra=decisions)}
@@ -837,6 +864,9 @@ def rp_main() -> str:
     return f'''  <main id="main">
 {hero("Product · Replenishment", "Know what to buy, how much and when", "rp-title",
       "Flieber drafts purchase and transfer plans on every cycle, within your MOQs, cartons, containers, price breaks, lead times and cash. Your team reviews only the exceptions and approves every order.", True)}
+{then_now("From rebuilding every order to approving the exceptions", "tn-title",
+          ["Every order rebuilt in a spreadsheet each cycle", "MOQs, cartons, containers and cash checked by hand", "Every line reviewed, even the obvious ones"],
+          ["Plans drafted by your rules on every cycle", "Constraints, price breaks and cash weighed before a draft", "Your team reviews only the exceptions and approves every order"])}
 {split("how-it-works", "How it works", "Every order weighs everything at once", "order-title",
        "One purchase order has to meet minimums, fill cartons and containers, reach price breaks, cover freight and tariffs, fit your cash and pass your approvals. Flieber weighs all of it before an order is drafted.",
        rp_order_view(), soft=True, extra=juggle)}
@@ -919,6 +949,10 @@ def wf_main() -> str:
       "Once your team approves a decision, Flieber carries it into the systems where it lands: your suppliers, your ERP, Amazon, your 3PLs and the tools you already use. You decide how much runs on its own and where it stops for approval.", False,
       alt_href="#where", alt="See where decisions go")}
 
+{then_now("From retyping decisions to seeing them done", "tn-title",
+          ["Orders retyped into supplier emails and portals", "Shipments created by hand in Amazon and 3PLs", "Updates chased by email and spreadsheets"],
+          ["Approved orders sent in each supplier’s own format", "Inbound shipments created from the approved plan", "Jobs described in plain language, run on schedule, stopping for approval where you want"])}
+
     <section class="section section-soft" id="where" aria-labelledby="where-title">
       <div class="wrap">
 {head("Where decisions go", "Approved in Flieber, done where it lands", "where-title", "The work after a decision is where time goes: sending orders, creating shipments, chasing updates. Workflows take it on, on your terms.")}
@@ -957,6 +991,16 @@ FEAT_OVERRIDE = {  # title: (new title, new description)
         "Native integrations with Amazon, Shopify, Walmart, NetSuite, Flexport and Google Sheets. Other systems connect through assisted integrations your specialists set up, Google Sheets or custom scripts, plus MCP and API. Documents, plans and what the web says about your brand add the context."),
     "Reports and dashboards": ("Answers on demand",
         "Sales by product and channel, inventory history and value, projected revenue and forecast performance, ready when you ask, with live alerts and scheduled delivery."),
+    "Cross-channel SKU mapping": ("Cross-channel SKU mapping",
+        "Listings matched across channels to one product automatically, so every channel plans as one. Your specialists keep the matches current."),
+    "Product configuration and classification": ("Products ranked by what matters",
+        "Status, attributes, costs, prices and packaging units, with ABCD tiers by sales, units or profit on your thresholds, so attention goes where it pays."),
+    "Supply chain map": ("Supply chain map",
+        "Suppliers, warehouses, 3PLs and channels, with fallback locations, transfer routes, lead times and ordering cadence, so every plan follows how stock really moves."),
+    "Forecast overrides and uploads": ("Your team’s knowledge in the forecast",
+        "Add what no system knows, a retailer’s promotion, a launch, a target, by product, store, channel or group, or import your own forecasts. Every change logged with who and why."),
+    "Planning parameters": ("Planning rules",
+        "Safety stock, target cover, overstock thresholds, lead times and order frequency, written as rules for products, categories and channels and kept current by your specialists."),
     "Organizations and users": ("Organizations and users",
         "Manage several organizations from one place, with unlimited users and Admin and Member roles."),
     "AI demand forecasts": ("AI demand forecasts",
@@ -969,20 +1013,20 @@ FEAT_OVERRIDE = {  # title: (new title, new description)
         "Approved purchase orders pushed into NetSuite, or into other ERPs through assisted integrations."),
     "Alerts and scheduled reports": ("Alerts and scheduled updates",
         "Scheduled checks for stockout risk, excess inventory and orders due, delivered by email, Slack, Microsoft Teams or Google Sheets."),
-    "Flieber app": ("Flieber app", "Planning screens, saved views and exports to CSV, with your logo and colors."),
+    "Flieber app": ("Your Flieber app", "Your own Flieber, with your logo and colors: planning screens, saved views and exports to CSV."),
     "Ask in plain language": ("Ask in plain language",
         "Ask questions about your data and get answers, tables and charts. Save them, refresh them and keep the conversation going."),
 }
 
 GROUP_TEXT = {  # id: (label, h2, lead, link)
     "data-layer": ("Data and context", "Your data and context, consolidated and current",
-                   "Everything your platform plans from: every channel, warehouse and supplier reconciled, plus the context your team and the web add.", None),
+                   "Your platform plans from everything your business knows, not only what your systems record: every channel, warehouse and supplier reconciled, plus the context your team and the web add.", None),
     "demand-forecasting": ("Demand forecasting", "Forecast what would have sold, not just what did",
-                           "Forecasts for every product on every channel, corrected for stockouts and promotions.", "product/demand-forecasting/"),
+                           "Every model tested on your own sales, your context added as it happens and drift watched every week after you approve.", "product/demand-forecasting/"),
     "inventory-forecasting": ("Inventory forecasting", "See stockouts and overstock before they happen",
-                              "Stockouts, overstock and lost sales by product and location, while there’s still time to act.", "product/inventory-forecasting/"),
+                              "Stock projected for every product at every location, from your supplier to every channel, with risks brought to you while there’s still time to act.", "product/inventory-forecasting/"),
     "replenishment": ("Replenishment", "Know what to buy, how much and when",
-                      "Purchase and transfer plans within MOQs, case packs, lead times and cash, checked before you commit.", "product/replenishment/"),
+                      "Plans drafted by your rules on every cycle, within your constraints and cash. Your team reviews only the exceptions.", "product/replenishment/"),
     "workflows": ("Workflows", "From approved decision to done",
                   "Approved decisions carried into suppliers, ERPs, Amazon, 3PLs and your own tools, with approval wherever you want it.", "product/workflows/"),
     "access": ("Ways to work", "Use it your way",
@@ -1009,9 +1053,53 @@ def _esc(text: str) -> str:
     return _h.escape(text, quote=False).replace("'", "’")
 
 
+
+CONTRASTS = [
+    ("Set up around you",
+     "One tool for every customer. You adapt to the software and fill the gaps with spreadsheets.",
+     "A platform set up around your catalog, channels, suppliers and rules. The software adapts to you."),
+    ("Context without limits",
+     "Plans built only from what your systems record: sales, inventory and orders.",
+     "Plans that also weigh marketing plans, cash, past decisions and what the web says about your brand and market."),
+    ("Automations that learn",
+     "Rules and settings your team maintains by hand, going stale as the business changes.",
+     "Automations that take routine work off your team and get smarter every cycle."),
+    ("Decisions brought to you",
+     "Screens your team has to check to find what needs attention.",
+     "Flieber flags what needs a decision and prepares it, in Flieber, Slack, email or Claude."),
+    ("Specialists, not tickets",
+     "A support queue and a long wait on someone else’s roadmap when you need something new.",
+     "Specialists who know your operation and build what you need into your platform."),
+    ("Intelligence that compounds",
+     "Knowledge that lives in a few people’s heads and leaves when they do.",
+     "Every decision and its reason kept, so each season starts from what was learned."),
+]
+
+
+def contrasts_html() -> str:
+    rows = "".join(f'''
+          <div class="pv-cx-r"><b class="pv-cx-t">{t}</b><p class="pv-cx-o">{o}</p><p class="pv-cx-n">{n}</p></div>''' for t, o, n in CONTRASTS)
+    return f'''
+    <section class="section" id="what-changed" aria-labelledby="changed-title">
+      <div class="wrap">
+{head("What changed", "Not another planning tool", "changed-title", "For years, planning software was built to fit every customer the same way. Here is what is different about your Flieber.")}
+        <div class="pv-cx reveal">
+          <div class="pv-cx-r pv-cx-hd" aria-hidden="true"><span></span><span>Software built for everyone</span><span>Your Flieber</span></div>{rows}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft pv-cat-intro" id="catalog" aria-labelledby="catalog-title">
+      <div class="wrap">
+{head("For reference", "Every capability, module by module", "catalog-title", "What your platform does, module by module. Features marked “on request” are switched on for your account when you need them. Read and Write show what your AI tools can do through MCP.")}
+      </div>
+    </section>
+'''
+
+
 def features_main():
     C, W = _load_content()
-    jump = [(g["id"], GROUP_TEXT[g["id"]][0]) for g in C.GROUPS] + [("control-and-approval", "Approval"), ("examples", "Examples"), ("questions", "Questions")]
+    jump = [("what-changed", "What changed")] + [(g["id"], GROUP_TEXT[g["id"]][0]) for g in C.GROUPS] + [("control-and-approval", "Approval"), ("examples", "Examples"), ("questions", "Questions")]
     out = [f'''  <main id="main">
 
     <section class="page-head pv-phead feat-head" aria-labelledby="features-title">
@@ -1020,7 +1108,6 @@ def features_main():
           <span class="kicker">Features</span>
           <h1 class="h1" id="features-title">Everything your Flieber platform does</h1>
           <p class="lead">Your Flieber is tailored to your brand, and it starts from the same foundation as every other: your data and context, four modules and the ways your team and your AI tools work with them. Your specialists set it up around how you operate and keep it right as your business changes.</p>
-          <p class="feat-note">Features marked “on request” are switched on for your account when you need them. Read and Write show what your AI tools can do through MCP.</p>
           <div class="pv-actions">
             <a class="btn btn-primary" href="{BOOK}">Talk to a specialist {ARROW}</a>
           </div>
@@ -1034,6 +1121,7 @@ def features_main():
       </div>
     </nav>
 ''']
+    out.append(contrasts_html())
     for n, g in enumerate(C.GROUPS):
         label, h2, lead, link = GROUP_TEXT[g["id"]]
         soft = " section-soft" if n % 2 == 0 else ""

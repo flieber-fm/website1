@@ -1897,6 +1897,32 @@ a.int-tile:hover { border-color: var(--black); }
 .pv-integ-tight{margin-top:10px}
 .pv-chip-own{background:var(--yellow);border-color:var(--yellow);font-weight:600}
 .df-own{font-style:normal;margin-left:6px;font:600 9.5px/1 ui-monospace,monospace;background:var(--yellow);border-radius:4px;padding:2px 5px;vertical-align:1px}
+.pv-tn{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:820px){.pv-tn{grid-template-columns:1fr 1fr}}
+.pv-tn>div{border-radius:20px;padding:clamp(22px,3vw,32px)}
+.pv-tn-old{background:var(--gray-light);color:var(--charcoal)}
+.pv-tn-new{background:var(--black);color:#fff}
+.pv-tn-h{margin:0 0 16px;font:600 12px/1.2 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
+.pv-tn-old .pv-tn-h{color:var(--gray-dark)}
+.pv-tn-new .pv-tn-h{color:var(--yellow)}
+.pv-tn ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.pv-tn li{display:grid;grid-template-columns:18px 1fr;gap:12px;font-size:17px;line-height:1.45}
+.pv-tn li svg{margin-top:4px}
+.pv-tn-old li svg{color:var(--gray-dark)}
+.pv-tn-old li span{text-decoration:line-through;text-decoration-color:rgba(117,127,130,.5)}
+.pv-tn-new li svg{color:var(--yellow)}
+.pv-cx{border-top:1px solid var(--line)}
+.pv-cx-r{display:grid;grid-template-columns:1fr;gap:6px 32px;padding:20px 0;border-bottom:1px solid var(--line)}
+@media(min-width:900px){.pv-cx-r{grid-template-columns:220px 1fr 1fr;align-items:start}}
+.pv-cx-hd{display:none;padding:12px 0;font:600 12px/1.2 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-dark)}
+@media(min-width:900px){.pv-cx-hd{display:grid}}
+.pv-cx-t{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.pv-cx-o{margin:0;color:var(--gray-dark);font-size:16px;line-height:1.5}
+.pv-cx-n{margin:0;color:var(--black);font-size:16px;line-height:1.5;font-weight:500;padding-left:14px;border-left:3px solid var(--yellow)}
+@media(max-width:899px){.pv-cx-o::before{content:"Before: ";font-weight:600}}
+.pv-cat-intro{padding-bottom:0}
+.pv-cat-intro .section-head{margin-bottom:0}
+.pv-cat-intro+.feat-group{padding-top:clamp(32px,4vw,48px)}
 
 </style>
 
