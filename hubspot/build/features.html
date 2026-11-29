@@ -1923,6 +1923,25 @@ a.int-tile:hover { border-color: var(--black); }
 .pv-cat-intro{padding-bottom:0}
 .pv-cat-intro .section-head{margin-bottom:0}
 .pv-cat-intro+.feat-group{padding-top:clamp(32px,4vw,48px)}
+.cap-layout{display:grid;grid-template-columns:1fr;gap:24px}
+.cap-nav{position:sticky;top:64px;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px 0;margin:0 -16px;padding-left:16px;padding-right:16px;background:var(--gray-light);scrollbar-width:none}
+.cap-nav a{flex:none;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:14px;color:var(--charcoal);text-decoration:none}
+.cap-nav a:hover{color:var(--black);border-color:var(--black)}
+@media(min-width:1000px){
+  .cap-layout{grid-template-columns:200px 1fr;gap:48px;align-items:start}
+  .cap-nav{top:96px;flex-direction:column;gap:2px;margin:0;padding:0;background:none;overflow:visible}
+  .cap-nav a{border:0;background:none;border-left:2px solid var(--line);border-radius:0;padding:9px 14px;font-size:15px}
+  .cap-nav a:hover{border-left-color:var(--black)}
+}
+.cap-group{scroll-margin-top:110px}
+.cap-group+.cap-group{margin-top:clamp(48px,6vw,72px)}
+.cap-group-h{display:grid;gap:8px;margin-bottom:22px;padding-bottom:18px;border-bottom:2px solid var(--black)}
+.cap-group-h h3{margin:0;font-size:clamp(24px,2.4vw,30px);line-height:1.15;letter-spacing:-.025em;font-weight:500}
+.cap-group-h p{margin:0;max-width:640px;color:var(--charcoal);font-size:16px;line-height:1.5}
+.cap-group-h .link-arrow{font-size:15px}
+.cap-group .feat-grid{margin-top:0}
+.cap-group .feat-card h4{margin:0}
+.cap-group-h .link-arrow{justify-self:start;width:auto;border:0;padding:0;margin-top:2px}
 
 </style>
 
@@ -2109,16 +2128,11 @@ a.int-tile:hover { border-color: var(--black); }
           <p class="lead">Your Flieber is tailored to your brand, and it starts from the same foundation as every other: your data and context, four modules and the ways your team and your AI tools work with them. Your specialists set it up around how you operate and keep it right as your business changes.</p>
           <div class="pv-actions">
             <a class="btn btn-primary" href="https://www.flieber.com/book-a-demo">Talk to a specialist <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="pv-alt" href="#capabilities">Jump to the capabilities</a>
           </div>
         </div>
       </div>
     </section>
-
-    <nav class="feat-jump" aria-label="On this page">
-      <div class="wrap">
-        <a href="#what-changed">What changed</a><a href="#data-layer">Data and context</a><a href="#demand-forecasting">Demand forecasting</a><a href="#inventory-forecasting">Inventory forecasting</a><a href="#replenishment">Replenishment</a><a href="#workflows">Workflows</a><a href="#access">Ways to work</a><a href="#control-and-approval">Approval</a><a href="#examples">Examples</a><a href="#questions">Questions</a>
-      </div>
-    </nav>
 
     <section class="section" id="what-changed" aria-labelledby="changed-title">
       <div class="wrap">
@@ -2129,311 +2143,288 @@ a.int-tile:hover { border-color: var(--black); }
         </div>
         <div class="pv-cx reveal">
           <div class="pv-cx-r pv-cx-hd" aria-hidden="true"><span></span><span>Software built for everyone</span><span>Your Flieber</span></div>
-          <div class="pv-cx-r"><b class="pv-cx-t">Set up around you</b><p class="pv-cx-o">One tool for every customer. You adapt to the software and fill the gaps with spreadsheets.</p><p class="pv-cx-n">A platform set up around your catalog, channels, suppliers and rules. The software adapts to you.</p></div>
-          <div class="pv-cx-r"><b class="pv-cx-t">Context without limits</b><p class="pv-cx-o">Plans built only from what your systems record: sales, inventory and orders.</p><p class="pv-cx-n">Plans that also weigh marketing plans, cash, past decisions and what the web says about your brand and market.</p></div>
-          <div class="pv-cx-r"><b class="pv-cx-t">Automations that learn</b><p class="pv-cx-o">Rules and settings your team maintains by hand, going stale as the business changes.</p><p class="pv-cx-n">Automations that take routine work off your team and get smarter every cycle.</p></div>
-          <div class="pv-cx-r"><b class="pv-cx-t">Decisions brought to you</b><p class="pv-cx-o">Screens your team has to check to find what needs attention.</p><p class="pv-cx-n">Flieber flags what needs a decision and prepares it, in Flieber, Slack, email or Claude.</p></div>
-          <div class="pv-cx-r"><b class="pv-cx-t">Specialists, not tickets</b><p class="pv-cx-o">A support queue and a long wait on someone else’s roadmap when you need something new.</p><p class="pv-cx-n">Specialists who know your operation and build what you need into your platform.</p></div>
-          <div class="pv-cx-r"><b class="pv-cx-t">Intelligence that compounds</b><p class="pv-cx-o">Knowledge that lives in a few people’s heads and leaves when they do.</p><p class="pv-cx-n">Every decision and its reason kept, so each season starts from what was learned.</p></div>
+          <div class="pv-cx-r"><b class="pv-cx-t">Tailored to you</b><p class="pv-cx-o">One tool for every customer. You adapt to the software and fill the gaps with spreadsheets.</p><p class="pv-cx-n">A platform tailored to your needs, use cases and preferences, and adjusted to how your company operates. The software adapts to you.</p></div>
+          <div class="pv-cx-r"><b class="pv-cx-t">Context without limits</b><p class="pv-cx-o">Plans built only from structured data: sales, inventory and orders.</p><p class="pv-cx-n">AI reads what was unusable before, from spreadsheets, decks and notes to past decisions and what the web says about your brand, and finds the connections that shape your demand and supply.</p></div>
+          <div class="pv-cx-r"><b class="pv-cx-t">Efficiency that accrues</b><p class="pv-cx-o">The same exceptions handled by hand, cycle after cycle.</p><p class="pv-cx-n">Each new situation becomes an automation, so it never has to be handled by hand again. Efficiency builds on itself every cycle.</p></div>
+          <div class="pv-cx-r"><b class="pv-cx-t">Only what matters</b><p class="pv-cx-o">Screens full of numbers your team has to sift to find what needs attention.</p><p class="pv-cx-n">Flieber cuts the noise and highlights only what needs your review, so your team focuses on what really matters.</p></div>
+          <div class="pv-cx-r"><b class="pv-cx-t">Specialists, not tickets</b><p class="pv-cx-o">A support queue and a long wait on someone else’s roadmap when you need something new.</p><p class="pv-cx-n">Specialists who help your team take inventory planning to the next level, with what works across more than 1,000 brands.</p></div>
+          <div class="pv-cx-r"><b class="pv-cx-t">Intelligence that compounds</b><p class="pv-cx-o">Knowledge that lives in a few people’s heads and leaves when they do.</p><p class="pv-cx-n">Every decision and its reason kept, so each cycle starts from what was learned.</p></div>
         </div>
       </div>
     </section>
 
-    <section class="section section-soft pv-cat-intro" id="catalog" aria-labelledby="catalog-title">
+    <section class="section section-soft cap-sec" id="capabilities" aria-labelledby="cap-title">
       <div class="wrap">
         <div class="section-head reveal">
-          <span class="kicker">For reference</span>
-          <h2 class="h2" id="catalog-title" style="margin-top:20px">Every capability, module by module</h2>
-          <p class="lead">What your platform does, module by module. Features marked “on request” are switched on for your account when you need them. Read and Write show what your AI tools can do through MCP.</p>
+          <span class="kicker">Capabilities</span>
+          <h2 class="h2" id="cap-title" style="margin-top:20px">What your Flieber does, module by module</h2>
+          <p class="lead">Features marked “on request” are switched on for your account when you need them. Read and Write show what your AI tools can do through MCP.</p>
         </div>
-      </div>
-    </section>
-
-    <section class="section section-soft feat-group" id="data-layer" aria-labelledby="data-layer-title">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="kicker">Data and context</span>
-          <h2 class="h2" id="data-layer-title" style="margin-top:20px">Your data and context, consolidated and current</h2>
-          <p class="lead">Your platform plans from everything your business knows, not only what your systems record: every channel, warehouse and supplier reconciled, plus the context your team and the web add.</p>
-        </div>
-        <div class="feat-grid">
-            <article class="feat-card" id="connect-your-sales-channels-and-inventory">
-              <h3 class="h3">Connect your channels, systems and context</h3>
-              <p>Native integrations with Amazon, Shopify, Walmart, NetSuite, Flexport and Google Sheets. Other systems connect through assisted integrations your specialists set up, Google Sheets or custom scripts, plus MCP and API. Documents, plans and what the web says about your brand add the context.</p>
-              <p class="feat-tag">Read</p>
-            </article>
-            <article class="feat-card" id="data-health">
-              <h3 class="h3">Data health</h3>
-              <p>Checks your account for issues, gaps and anomalies, applies the fixes it can and flags the ones that need a person.</p>
-              <p class="feat-tag">Read and write</p>
-            </article>
-            <article class="feat-card" id="cross-channel-sku-mapping">
-              <h3 class="h3">Cross-channel SKU mapping</h3>
-              <p>Listings matched across channels to one product automatically, so every channel plans as one. Your specialists keep the matches current.</p>
-              <p class="feat-tag">Write</p>
-            </article>
-            <article class="feat-card" id="sales-order-routing">
-              <h3 class="h3">Sales order routing</h3>
-              <p>Route sales orders from any store to the regions or warehouses you choose, so one Shopify account can be planned as several regional markets.</p>
-              <p class="feat-tag">Write</p>
-              <p class="feat-uc"><a href="/use-cases/shopify-inventory-forecasting">Use case: Shopify inventory forecasting <span class="arrow" aria-hidden="true">→</span></a></p>
-            </article>
-            <article class="feat-card" id="kits-bundles-and-components">
-              <h3 class="h3">Kits, bundles and components</h3>
-              <p>Turns demand for bundles into component requirements. Buy at component level and transfer inventory as finished products.</p>
-              <p class="feat-tag">Write</p>
-              <p class="feat-uc"><a href="/use-cases/kits-and-bundles">Use case: Kits and bundles <span class="arrow" aria-hidden="true">→</span></a></p>
-            </article>
-            <article class="feat-card" id="product-configuration-and-classification">
-              <h3 class="h3">Products ranked by what matters</h3>
-              <p>Status, attributes, costs, prices and packaging units, with ABCD tiers by sales, units or profit on your thresholds, so attention goes where it pays.</p>
-              <p class="feat-tag">Write</p>
-            </article>
-            <article class="feat-card" id="supply-chain-map">
-              <h3 class="h3">Supply chain map</h3>
-              <p>Suppliers, warehouses, 3PLs and channels, with fallback locations, transfer routes, lead times and ordering cadence, so every plan follows how stock really moves.</p>
-              <p class="feat-tag">Write</p>
-              <p class="feat-uc"><a href="/use-cases/multi-warehouse-3pl-inventory">Use case: Multi-warehouse and 3PL planning <span class="arrow" aria-hidden="true">→</span></a></p>
-            </article>
-            <article class="feat-card" id="sales-history-adjusted-for-anomalies">
-              <h3 class="h3">Sales history adjusted for anomalies</h3>
-              <p>Corrects history distorted by stockouts, spikes and promotions, and shows actual sales next to the adjusted demand used for forecasting.</p>
-              <p class="feat-tag">Read</p>
-              <p class="feat-uc"><a href="/use-cases/ai-demand-forecasting">Use case: AI demand forecasting <span class="arrow" aria-hidden="true">→</span></a></p>
-            </article>
-            <article class="feat-card" id="inventory-history-and-balances">
-              <h3 class="h3">Inventory history and balances</h3>
-              <p>Snapshots and balances across every connected location, including inbound and in-transit stock.</p>
-              <p class="feat-tag">Read</p>
-            </article>
-            <article class="feat-card" id="reports-and-dashboards">
-              <h3 class="h3">Answers on demand</h3>
-              <p>Sales by product and channel, inventory history and value, projected revenue and forecast performance, ready when you ask, with live alerts and scheduled delivery.</p>
-              <p class="feat-tag">Read</p>
-            </article>
-            <article class="feat-card" id="uploads-and-google-sheets">
-              <h3 class="h3">Uploads and Google Sheets</h3>
-              <p>Bulk updates to catalog, forecasts, shipments, bundles and wholesale data through CSV files or Google Sheets, with a preview before anything is saved.</p>
-              <p class="feat-tag">Write</p>
-            </article>
-            <article class="feat-card" id="organizations-and-users">
-              <h3 class="h3">Organizations and users</h3>
-              <p>Manage several organizations from one place, with unlimited users and Admin and Member roles.</p>
-              <p class="feat-tag">Write</p>
-            </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section feat-group" id="demand-forecasting" aria-labelledby="demand-forecasting-title">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="kicker">Demand forecasting</span>
-          <h2 class="h2" id="demand-forecasting-title" style="margin-top:20px">Forecast what would have sold, not just what did</h2>
-          <p class="lead">Every model tested on your own sales, your context added as it happens and drift watched every week after you approve.</p>
-        </div>
-        <div class="feat-grid">
-            <article class="feat-card" id="ai-demand-forecasts">
-              <h3 class="h3">AI demand forecasts</h3>
-              <p>Product and channel forecasts across marketplaces, DTC and wholesale, from proprietary and industry-standard models tested on your own sales. Flieber’s proprietary models were developed with Nixtla and are 36% more accurate than our previous portfolio of 16 forecasting models, tested on 46,000 products.</p>
-              <p class="feat-tag">Read</p>
-              <p class="feat-uc"><a href="/use-cases/ai-demand-forecasting">Use case: AI demand forecasting <span class="arrow" aria-hidden="true">→</span></a></p>
-            </article>
-            <article class="feat-card" id="forecast-overrides-and-uploads">
-              <h3 class="h3">Your team’s knowledge in the forecast</h3>
-              <p>Add what no system knows, a retailer’s promotion, a launch, a target, by product, store, channel or group, or import your own forecasts. Every change logged with who and why.</p>
-              <p class="feat-tag">Write</p>
-            </article>
-            <article class="feat-card" id="targets-and-new-products">
-              <h3 class="h3">Targets and new products</h3>
-              <p>Growth percentages, unit or revenue targets across selected products. New products are forecast from the closest matches in your portfolio, found by a tool that weighs 8 parameters, or from a curve you set.</p>
-              <p class="feat-tag">Write</p>
-            </article>
-            <article class="feat-card" id="forecast-accuracy-and-bias">
-              <h3 class="h3">Forecast accuracy and bias</h3>
-              <p>Error and bias by month, with past forecast versions kept so predictions can be compared with what actually sold. Analyses of whether reviews improved the forecast on request.</p>
-              <p class="feat-tag">Read</p>
-            </article>
-            <article class="feat-card" id="wholesale-forecast-reconciliation">
-              <h3 class="h3">Wholesale forecast reconciliation</h3>
-              <p>Finds wholesale demand parked on dates that passed without a sale and suggests where to move it. On request.</p>
-              <p class="feat-tag">Read and write · On request</p>
-              <p class="feat-uc"><a href="/use-cases/wholesale-edi-demand-planning">Use case: Wholesale and EDI demand planning <span class="arrow" aria-hidden="true">→</span></a></p>
-            </article>
-        </div>
-        <p class="link-row"><a class="link-arrow" href="/product/demand-forecasting">Demand forecasting <span class="arrow" aria-hidden="true">→</span></a></p>
-      </div>
-    </section>
-
-    <section class="section section-soft feat-group" id="inventory-forecasting" aria-labelledby="inventory-forecasting-title">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="kicker">Inventory forecasting</span>
-          <h2 class="h2" id="inventory-forecasting-title" style="margin-top:20px">See stockouts and overstock before they happen</h2>
-          <p class="lead">Stock projected for every product at every location, from your supplier to every channel, with risks brought to you while there’s still time to act.</p>
-        </div>
-        <div class="feat-grid">
-            <article class="feat-card" id="inventory-projections">
-              <h3 class="h3">Inventory projections</h3>
-              <p>Stock by product, channel and location from on-hand, inbound and forecast demand, with days of cover and consolidated warehouse needs.</p>
-              <p class="feat-tag">Read</p>
-            </article>
-            <article class="feat-card" id="stockouts-overstock-and-lost-sales">
-              <h3 class="h3">Stockouts, overstock and lost sales</h3>
-              <p>Projected stockout dates, products below safety stock, excess inventory and the sales lost to unavailable stock or late shipments.</p>
-              <p class="feat-tag">Read</p>
-            </article>
-            <article class="feat-card" id="backorders-and-preorders">
-              <h3 class="h3">Backorders and preorders</h3>
-              <p>Counts accumulated backorder demand in inventory and replenishment calculations, with settings at the product and store level, and plans for products sold before they arrive.</p>
-              <p class="feat-tag">Read</p>
-              <p class="feat-uc"><a href="/use-cases/backorders-preorders">Use case: Backorders and preorders <span class="arrow" aria-hidden="true">→</span></a></p>
-            </article>
-        </div>
-        <p class="link-row"><a class="link-arrow" href="/product/inventory-forecasting">Inventory forecasting <span class="arrow" aria-hidden="true">→</span></a></p>
-      </div>
-    </section>
-
-    <section class="section feat-group" id="replenishment" aria-labelledby="replenishment-title">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="kicker">Replenishment</span>
-          <h2 class="h2" id="replenishment-title" style="margin-top:20px">Know what to buy, how much and when</h2>
-          <p class="lead">Plans drafted by your rules on every cycle, within your constraints and cash. Your team reviews only the exceptions.</p>
-        </div>
-        <div class="feat-grid">
-            <article class="feat-card" id="purchase-and-transfer-recommendations">
-              <h3 class="h3">Purchase and transfer recommendations</h3>
-              <p>What to order or transfer, how much and when, by product and location, including replenishment from warehouses or 3PLs to fulfillment locations such as FBA.</p>
-              <p class="feat-tag">Read</p>
-              <p class="feat-uc"><a href="/use-cases/amazon-fba-replenishment">Use case: Amazon FBA replenishment <span class="arrow" aria-hidden="true">→</span></a></p>
-            </article>
-            <article class="feat-card" id="planning-parameters">
-              <h3 class="h3">Planning rules</h3>
-              <p>Safety stock, target cover, overstock thresholds, lead times and order frequency, written as rules for products, categories and channels and kept current by your specialists.</p>
-              <p class="feat-tag">Write</p>
-            </article>
-            <article class="feat-card" id="order-and-shipping-constraints">
-              <h3 class="h3">Order and shipping constraints</h3>
-              <p>Minimum order quantities and supplier constraints, container planning and rounding to case packs, cartons or pallets.</p>
-              <p class="feat-tag">Read</p>
-              <p class="feat-uc"><a href="/use-cases/moq-container-planning">Use case: MOQ, case pack and container planning <span class="arrow" aria-hidden="true">→</span></a></p>
-            </article>
-            <article class="feat-card" id="decision-simulations">
-              <h3 class="h3">Decision simulations</h3>
-              <p>Test changes to order quantities, demand, arrival dates or lead times and see the effect on inventory, revenue, margin and cash before anything is committed.</p>
-              <p class="feat-tag">Write</p>
-            </article>
-            <article class="feat-card" id="multi-month-purchase-planning">
-              <h3 class="h3">Multi-month purchase planning</h3>
-              <p>Splits a long buying horizon into seasonally weighted purchase orders, with cartons, MOQs and lead times applied and periods already covered by stock left at zero.</p>
-              <p class="feat-tag">Write</p>
-            </article>
-            <article class="feat-card" id="ai-order-quantity-adjustments">
-              <h3 class="h3">AI order-quantity adjustments</h3>
-              <p>Rebalances planned quantities across destinations and fits orders to container capacity, budget and cash-flow limits, following notes you write in plain language.</p>
-              <p class="feat-tag">Write</p>
-              <p class="feat-uc"><a href="/use-cases/moq-container-planning">Use case: MOQ, case pack and container planning <span class="arrow" aria-hidden="true">→</span></a></p>
-            </article>
-            <article class="feat-card" id="saved-plans-and-purchase-orders">
-              <h3 class="h3">Saved plans and purchase orders</h3>
-              <p>Replenishment plans by supplier and date, with costs. Create and track POs, group them under master POs and record placed-order status.</p>
-              <p class="feat-tag">Write</p>
-              <p class="feat-uc"><a href="/use-cases/purchase-order-automation">Use case: Purchase order automation <span class="arrow" aria-hidden="true">→</span></a></p>
-            </article>
-        </div>
-        <p class="link-row"><a class="link-arrow" href="/product/replenishment">Replenishment <span class="arrow" aria-hidden="true">→</span></a></p>
-      </div>
-    </section>
-
-    <section class="section section-soft feat-group" id="workflows" aria-labelledby="workflows-title">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="kicker">Workflows</span>
-          <h2 class="h2" id="workflows-title" style="margin-top:20px">From approved decision to done</h2>
-          <p class="lead">Approved decisions carried into suppliers, ERPs, Amazon, 3PLs and your own tools, with approval wherever you want it.</p>
-        </div>
-        <div class="feat-grid">
-            <article class="feat-card" id="purchase-orders-to-suppliers">
-              <h3 class="h3">Purchase orders to suppliers</h3>
-              <p>Sends each PO straight into the supplier’s system or as an email, CSV file or Google Sheet in the supplier’s own format, with products identified by SKU or product name.</p>
-              <p class="feat-tag">Write</p>
-              <p class="feat-uc"><a href="/use-cases/purchase-order-automation">Use case: Purchase order automation <span class="arrow" aria-hidden="true">→</span></a></p>
-            </article>
-            <article class="feat-card" id="purchase-orders-to-erps">
-              <h3 class="h3">Purchase orders to ERPs</h3>
-              <p>Approved purchase orders pushed into NetSuite, or into other ERPs through assisted integrations.</p>
-              <p class="feat-tag">Write</p>
-              <p class="feat-uc"><a href="/use-cases/purchase-order-automation">Use case: Purchase order automation <span class="arrow" aria-hidden="true">→</span></a></p>
-            </article>
-            <article class="feat-card" id="inbound-shipments-in-amazon-and-3pls">
-              <h3 class="h3">Inbound shipments in Amazon and 3PLs</h3>
-              <p>Creates inbound shipments in Amazon and in connected 3PL and warehouse systems from an approved plan.</p>
-              <p class="feat-tag">Write</p>
-              <p class="feat-uc"><a href="/use-cases/amazon-fba-replenishment">Use case: Amazon FBA replenishment <span class="arrow" aria-hidden="true">→</span></a></p>
-            </article>
-            <article class="feat-card" id="inbound-shipment-tracking">
-              <h3 class="h3">Inbound shipment tracking</h3>
-              <p>Follows POs and shipments through delivery, with manual entry, Google Sheets sync and automatic import of connected inbound shipments such as Amazon FBA.</p>
-              <p class="feat-tag">Read</p>
-            </article>
-            <article class="feat-card" id="alerts-and-scheduled-reports">
-              <h3 class="h3">Alerts and scheduled updates</h3>
-              <p>Scheduled checks for stockout risk, excess inventory and orders due, delivered by email, Slack, Microsoft Teams or Google Sheets.</p>
-              <p class="feat-tag">Write</p>
-            </article>
-            <article class="feat-card" id="custom-workflows-and-agents">
-              <h3 class="h3">Custom workflows and agents</h3>
-              <p>Describe a recurring job in plain language and Flieber runs it on schedule, across its own data and your connected apps.</p>
-              <p class="feat-tag">Write</p>
-            </article>
-            <article class="feat-card" id="actions-in-other-systems">
-              <h3 class="h3">Actions in other systems</h3>
-              <p>Flieber is also an MCP client, so it can connect to any system with an MCP server and act where the decision lands: adjust an ad campaign, update a price, confirm with a supplier.</p>
-              <p class="feat-tag">Write</p>
-            </article>
-        </div>
-        <p class="link-row"><a class="link-arrow" href="/product/workflows">Workflows <span class="arrow" aria-hidden="true">→</span></a></p>
-      </div>
-    </section>
-
-    <section class="section feat-group" id="access" aria-labelledby="access-title">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="kicker">Ways to work</span>
-          <h2 class="h2" id="access-title" style="margin-top:20px">Use it your way</h2>
-          <p class="lead">Your team and your specialists work in the same platform, on screen, in plain language or from the AI tools you already use.</p>
-        </div>
-        <div class="feat-grid">
-            <article class="feat-card" id="flieber-app">
-              <h3 class="h3">Your Flieber app</h3>
-              <p>Your own Flieber, with your logo and colors: planning screens, saved views and exports to CSV.</p>
-            </article>
-            <article class="feat-card" id="ask-in-plain-language">
-              <h3 class="h3">Ask in plain language</h3>
-              <p>Ask questions about your data and get answers, tables and charts. Save them, refresh them and keep the conversation going.</p>
-            </article>
-            <article class="feat-card" id="slack">
-              <h3 class="h3">Slack</h3>
-              <p>Ask questions and receive alerts in Slack.</p>
-            </article>
-            <article class="feat-card" id="google-sheets-add-on">
-              <h3 class="h3">Google Sheets add-on</h3>
-              <p>Pulls Flieber data into your own sheets and refreshes it on a schedule.</p>
-            </article>
-            <article class="feat-card" id="mcp-server">
-              <h3 class="h3">MCP server</h3>
-              <p>Connect Claude Desktop, Claude Code, Cursor, Muse or your own agents through Flieber CLI, or Claude and ChatGPT in the browser through a custom connector. They get Flieber’s data and actions directly, and every change is previewed first, following your approval rules. Details in the developer reference.</p>
-              <p class="feat-uc"><a href="/use-cases/claude-amazon-shopify-inventory">Use case: Connect Claude to Amazon and Shopify <span class="arrow" aria-hidden="true">→</span></a></p>
-            </article>
-            <article class="feat-card" id="mcp-client-and-connected-apps">
-              <h3 class="h3">MCP client and connected apps</h3>
-              <p>Flieber connects out to Gmail, Outlook, Slack, Microsoft Teams, Google Sheets, OneDrive, Notion, Airtable, Meta Ads, Google Ads and NetSuite, and to any other system with an MCP server.</p>
-            </article>
-            <article class="feat-card" id="public-api">
-              <h3 class="h3">Public API</h3>
-              <p>Programmatic access to Flieber data for your own systems. Details in the MCP docs (customer login required).</p>
-            </article>
+        <div class="cap-layout">
+          <nav class="cap-nav" aria-label="Capabilities by module"><a href="#data-layer">Data and context</a><a href="#demand-forecasting">Demand forecasting</a><a href="#inventory-forecasting">Inventory forecasting</a><a href="#replenishment">Replenishment</a><a href="#workflows">Workflows</a><a href="#access">Ways to work</a></nav>
+          <div class="cap-body">
+          <div class="cap-group" id="data-layer">
+            <div class="cap-group-h">
+              <h3 id="data-layer-title">Data and context</h3>
+              <p>Your platform plans from everything your business knows, not only what your systems record: every channel, warehouse and supplier reconciled, plus the context your team and the web add.</p>
+            </div>
+            <div class="feat-grid">
+              <article class="feat-card" id="connect-your-sales-channels-and-inventory">
+                <h4 class="h3">Every source, structured or not</h4>
+                <p>Native integrations with Amazon, Shopify, Walmart, NetSuite, Flexport and Google Sheets, assisted integrations for the rest, and the spreadsheets, decks and notes your team shares. AI turns all of it into context your platform plans from.</p>
+                <p class="feat-tag">Read</p>
+              </article>
+              <article class="feat-card" id="data-health">
+                <h4 class="h3">Data that fixes itself</h4>
+                <p>Issues, gaps and anomalies are found automatically. The fixes Flieber can make are applied, and only what needs a person is flagged.</p>
+                <p class="feat-tag">Read and write</p>
+              </article>
+              <article class="feat-card" id="cross-channel-sku-mapping">
+                <h4 class="h3">Cross-channel SKU mapping</h4>
+                <p>Listings matched across channels to one product automatically, so every channel plans as one. Your specialists keep the matches current.</p>
+                <p class="feat-tag">Write</p>
+              </article>
+              <article class="feat-card" id="sales-order-routing">
+                <h4 class="h3">Sales order routing</h4>
+                <p>Route sales orders from any store to the regions or warehouses you choose, so one Shopify account can be planned as several regional markets.</p>
+                <p class="feat-tag">Write</p>
+                <p class="feat-uc"><a href="/use-cases/shopify-inventory-forecasting">Use case: Shopify inventory forecasting <span class="arrow" aria-hidden="true">→</span></a></p>
+              </article>
+              <article class="feat-card" id="kits-bundles-and-components">
+                <h4 class="h3">Kits, bundles and components</h4>
+                <p>Turns demand for bundles into component requirements. Buy at component level and transfer inventory as finished products.</p>
+                <p class="feat-tag">Write</p>
+                <p class="feat-uc"><a href="/use-cases/kits-and-bundles">Use case: Kits and bundles <span class="arrow" aria-hidden="true">→</span></a></p>
+              </article>
+              <article class="feat-card" id="product-configuration-and-classification">
+                <h4 class="h3">Products ranked by what matters</h4>
+                <p>Status, attributes, costs, prices and packaging units, with ABCD tiers by sales, units or profit on your thresholds, so attention goes where it pays.</p>
+                <p class="feat-tag">Write</p>
+              </article>
+              <article class="feat-card" id="supply-chain-map">
+                <h4 class="h3">Supply chain map</h4>
+                <p>Suppliers, warehouses, 3PLs and channels, with fallback locations, transfer routes, lead times and ordering cadence, so every plan follows how stock really moves.</p>
+                <p class="feat-tag">Write</p>
+                <p class="feat-uc"><a href="/use-cases/multi-warehouse-3pl-inventory">Use case: Multi-warehouse and 3PL planning <span class="arrow" aria-hidden="true">→</span></a></p>
+              </article>
+              <article class="feat-card" id="sales-history-adjusted-for-anomalies">
+                <h4 class="h3">Sales history adjusted for anomalies</h4>
+                <p>Corrects history distorted by stockouts, spikes and promotions, and shows actual sales next to the adjusted demand used for forecasting.</p>
+                <p class="feat-tag">Read</p>
+                <p class="feat-uc"><a href="/use-cases/ai-demand-forecasting">Use case: AI demand forecasting <span class="arrow" aria-hidden="true">→</span></a></p>
+              </article>
+              <article class="feat-card" id="inventory-history-and-balances">
+                <h4 class="h3">Inventory history and balances</h4>
+                <p>Snapshots and balances across every connected location, including inbound and in-transit stock.</p>
+                <p class="feat-tag">Read</p>
+              </article>
+              <article class="feat-card" id="reports-and-dashboards">
+                <h4 class="h3">Answers on demand</h4>
+                <p>Ask for sales by product and channel, inventory value, projected revenue or forecast performance in plain language, and get the answer, with live alerts and scheduled delivery.</p>
+                <p class="feat-tag">Read</p>
+              </article>
+              <article class="feat-card" id="uploads-and-google-sheets">
+                <h4 class="h3">Bulk changes, previewed</h4>
+                <p>Update catalog, forecasts, shipments, bundles and wholesale data from a file, a Google Sheet or a request in plain language, with a preview before anything is saved.</p>
+                <p class="feat-tag">Write</p>
+              </article>
+              <article class="feat-card" id="organizations-and-users">
+                <h4 class="h3">Organizations and users</h4>
+                <p>Manage several organizations from one place, with unlimited users and Admin and Member roles.</p>
+                <p class="feat-tag">Write</p>
+              </article>
+            </div>
+          </div>
+          <div class="cap-group" id="demand-forecasting">
+            <div class="cap-group-h">
+              <h3 id="demand-forecasting-title">Demand forecasting</h3>
+              <p>Every model tested on your own sales, your context added as it happens and drift watched every week after you approve.</p><a class="link-arrow" href="/product/demand-forecasting">Demand forecasting <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+            <div class="feat-grid">
+              <article class="feat-card" id="ai-demand-forecasts">
+                <h4 class="h3">AI demand forecasts</h4>
+                <p>Product and channel forecasts across marketplaces, DTC and wholesale, from proprietary and industry-standard models tested on your own sales. Flieber’s proprietary models were developed with Nixtla and are 36% more accurate than our previous portfolio of 16 forecasting models, tested on 46,000 products.</p>
+                <p class="feat-tag">Read</p>
+                <p class="feat-uc"><a href="/use-cases/ai-demand-forecasting">Use case: AI demand forecasting <span class="arrow" aria-hidden="true">→</span></a></p>
+              </article>
+              <article class="feat-card" id="forecast-overrides-and-uploads">
+                <h4 class="h3">Your team’s knowledge in the forecast</h4>
+                <p>Add what no system knows, a retailer’s promotion, a launch, a target, by product, store, channel or group, or import your own forecasts. Every change logged with who and why.</p>
+                <p class="feat-tag">Write</p>
+              </article>
+              <article class="feat-card" id="targets-and-new-products">
+                <h4 class="h3">Targets and new products</h4>
+                <p>Growth percentages, unit or revenue targets across selected products. New products are forecast from the closest matches in your portfolio, found by a tool that weighs 8 parameters, or from a curve you set.</p>
+                <p class="feat-tag">Write</p>
+              </article>
+              <article class="feat-card" id="forecast-accuracy-and-bias">
+                <h4 class="h3">Forecast accuracy and bias</h4>
+                <p>Error and bias by month, with past forecast versions kept so predictions can be compared with what actually sold. Analyses of whether reviews improved the forecast on request.</p>
+                <p class="feat-tag">Read</p>
+              </article>
+              <article class="feat-card" id="wholesale-forecast-reconciliation">
+                <h4 class="h3">Wholesale forecast reconciliation</h4>
+                <p>Finds wholesale demand parked on dates that passed without a sale and suggests where to move it. On request.</p>
+                <p class="feat-tag">Read and write · On request</p>
+                <p class="feat-uc"><a href="/use-cases/wholesale-edi-demand-planning">Use case: Wholesale and EDI demand planning <span class="arrow" aria-hidden="true">→</span></a></p>
+              </article>
+            </div>
+          </div>
+          <div class="cap-group" id="inventory-forecasting">
+            <div class="cap-group-h">
+              <h3 id="inventory-forecasting-title">Inventory forecasting</h3>
+              <p>Stock projected for every product at every location, from your supplier to every channel, with risks brought to you while there’s still time to act.</p><a class="link-arrow" href="/product/inventory-forecasting">Inventory forecasting <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+            <div class="feat-grid">
+              <article class="feat-card" id="inventory-projections">
+                <h4 class="h3">Inventory projections</h4>
+                <p>Stock by product, channel and location from on-hand, inbound and forecast demand, with days of cover and consolidated warehouse needs.</p>
+                <p class="feat-tag">Read</p>
+              </article>
+              <article class="feat-card" id="stockouts-overstock-and-lost-sales">
+                <h4 class="h3">Stockouts, overstock and lost sales</h4>
+                <p>Projected stockout dates, products below safety stock, excess inventory and the sales lost to unavailable stock or late shipments.</p>
+                <p class="feat-tag">Read</p>
+              </article>
+              <article class="feat-card" id="backorders-and-preorders">
+                <h4 class="h3">Backorders and preorders</h4>
+                <p>Counts accumulated backorder demand in inventory and replenishment calculations, with settings at the product and store level, and plans for products sold before they arrive.</p>
+                <p class="feat-tag">Read</p>
+                <p class="feat-uc"><a href="/use-cases/backorders-preorders">Use case: Backorders and preorders <span class="arrow" aria-hidden="true">→</span></a></p>
+              </article>
+            </div>
+          </div>
+          <div class="cap-group" id="replenishment">
+            <div class="cap-group-h">
+              <h3 id="replenishment-title">Replenishment</h3>
+              <p>Plans drafted by your rules on every cycle, within your constraints and cash. Your team reviews only the exceptions.</p><a class="link-arrow" href="/product/replenishment">Replenishment <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+            <div class="feat-grid">
+              <article class="feat-card" id="purchase-and-transfer-recommendations">
+                <h4 class="h3">Purchase and transfer recommendations</h4>
+                <p>What to order or transfer, how much and when, by product and location, including replenishment from warehouses or 3PLs to fulfillment locations such as FBA.</p>
+                <p class="feat-tag">Read</p>
+                <p class="feat-uc"><a href="/use-cases/amazon-fba-replenishment">Use case: Amazon FBA replenishment <span class="arrow" aria-hidden="true">→</span></a></p>
+              </article>
+              <article class="feat-card" id="planning-parameters">
+                <h4 class="h3">Planning rules</h4>
+                <p>Safety stock, target cover, overstock thresholds, lead times and order frequency, written as rules for products, categories and channels and kept current by your specialists.</p>
+                <p class="feat-tag">Write</p>
+              </article>
+              <article class="feat-card" id="order-and-shipping-constraints">
+                <h4 class="h3">Order and shipping constraints</h4>
+                <p>Minimum order quantities and supplier constraints, container planning and rounding to case packs, cartons or pallets.</p>
+                <p class="feat-tag">Read</p>
+                <p class="feat-uc"><a href="/use-cases/moq-container-planning">Use case: MOQ, case pack and container planning <span class="arrow" aria-hidden="true">→</span></a></p>
+              </article>
+              <article class="feat-card" id="decision-simulations">
+                <h4 class="h3">Decision simulations</h4>
+                <p>Test changes to order quantities, demand, arrival dates or lead times and see the effect on inventory, revenue, margin and cash before anything is committed.</p>
+                <p class="feat-tag">Write</p>
+              </article>
+              <article class="feat-card" id="multi-month-purchase-planning">
+                <h4 class="h3">Multi-month purchase planning</h4>
+                <p>Splits a long buying horizon into seasonally weighted purchase orders, with cartons, MOQs and lead times applied and periods already covered by stock left at zero.</p>
+                <p class="feat-tag">Write</p>
+              </article>
+              <article class="feat-card" id="ai-order-quantity-adjustments">
+                <h4 class="h3">AI order-quantity adjustments</h4>
+                <p>Rebalances planned quantities across destinations and fits orders to container capacity, budget and cash-flow limits, following notes you write in plain language.</p>
+                <p class="feat-tag">Write</p>
+                <p class="feat-uc"><a href="/use-cases/moq-container-planning">Use case: MOQ, case pack and container planning <span class="arrow" aria-hidden="true">→</span></a></p>
+              </article>
+              <article class="feat-card" id="saved-plans-and-purchase-orders">
+                <h4 class="h3">Saved plans and purchase orders</h4>
+                <p>Replenishment plans by supplier and date, with costs. Create and track POs, group them under master POs and record placed-order status.</p>
+                <p class="feat-tag">Write</p>
+                <p class="feat-uc"><a href="/use-cases/purchase-order-automation">Use case: Purchase order automation <span class="arrow" aria-hidden="true">→</span></a></p>
+              </article>
+            </div>
+          </div>
+          <div class="cap-group" id="workflows">
+            <div class="cap-group-h">
+              <h3 id="workflows-title">Workflows</h3>
+              <p>Approved decisions carried into suppliers, ERPs, Amazon, 3PLs and your own tools, with approval wherever you want it.</p><a class="link-arrow" href="/product/workflows">Workflows <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+            <div class="feat-grid">
+              <article class="feat-card" id="purchase-orders-to-suppliers">
+                <h4 class="h3">Purchase orders to suppliers</h4>
+                <p>Sends each PO straight into the supplier’s system or as an email, CSV file or Google Sheet in the supplier’s own format, with products identified by SKU or product name.</p>
+                <p class="feat-tag">Write</p>
+                <p class="feat-uc"><a href="/use-cases/purchase-order-automation">Use case: Purchase order automation <span class="arrow" aria-hidden="true">→</span></a></p>
+              </article>
+              <article class="feat-card" id="purchase-orders-to-erps">
+                <h4 class="h3">Purchase orders to ERPs</h4>
+                <p>Approved purchase orders pushed into NetSuite, or into other ERPs through assisted integrations.</p>
+                <p class="feat-tag">Write</p>
+                <p class="feat-uc"><a href="/use-cases/purchase-order-automation">Use case: Purchase order automation <span class="arrow" aria-hidden="true">→</span></a></p>
+              </article>
+              <article class="feat-card" id="inbound-shipments-in-amazon-and-3pls">
+                <h4 class="h3">Inbound shipments in Amazon and 3PLs</h4>
+                <p>Creates inbound shipments in Amazon and in connected 3PL and warehouse systems from an approved plan.</p>
+                <p class="feat-tag">Write</p>
+                <p class="feat-uc"><a href="/use-cases/amazon-fba-replenishment">Use case: Amazon FBA replenishment <span class="arrow" aria-hidden="true">→</span></a></p>
+              </article>
+              <article class="feat-card" id="inbound-shipment-tracking">
+                <h4 class="h3">Inbound shipment tracking</h4>
+                <p>Follows POs and shipments through delivery, with manual entry, Google Sheets sync and automatic import of connected inbound shipments such as Amazon FBA.</p>
+                <p class="feat-tag">Read</p>
+              </article>
+              <article class="feat-card" id="alerts-and-scheduled-reports">
+                <h4 class="h3">Alerts and scheduled updates</h4>
+                <p>Scheduled checks for stockout risk, excess inventory and orders due, delivered by email, Slack, Microsoft Teams or Google Sheets.</p>
+                <p class="feat-tag">Write</p>
+              </article>
+              <article class="feat-card" id="custom-workflows-and-agents">
+                <h4 class="h3">Custom workflows and agents</h4>
+                <p>Describe a recurring job in plain language and Flieber runs it on schedule, across its own data and your connected apps.</p>
+                <p class="feat-tag">Write</p>
+              </article>
+              <article class="feat-card" id="actions-in-other-systems">
+                <h4 class="h3">Actions in other systems</h4>
+                <p>Flieber is also an MCP client, so it can connect to any system with an MCP server and act where the decision lands: adjust an ad campaign, update a price, confirm with a supplier.</p>
+                <p class="feat-tag">Write</p>
+              </article>
+            </div>
+          </div>
+          <div class="cap-group" id="access">
+            <div class="cap-group-h">
+              <h3 id="access-title">Ways to work</h3>
+              <p>Your team and your specialists work in the same platform, on screen, in plain language or from the AI tools you already use.</p>
+            </div>
+            <div class="feat-grid">
+              <article class="feat-card" id="flieber-app">
+                <h4 class="h3">Your Flieber app</h4>
+                <p>Your own Flieber, with your logo and colors: planning screens, saved views and exports to CSV.</p>
+              </article>
+              <article class="feat-card" id="ask-in-plain-language">
+                <h4 class="h3">Ask in plain language</h4>
+                <p>Ask questions about your data and get answers, tables and charts. Save them, refresh them and keep the conversation going.</p>
+              </article>
+              <article class="feat-card" id="slack">
+                <h4 class="h3">Slack</h4>
+                <p>Ask questions and receive alerts in Slack.</p>
+              </article>
+              <article class="feat-card" id="google-sheets-add-on">
+                <h4 class="h3">Google Sheets add-on</h4>
+                <p>Pulls Flieber data into your own sheets and refreshes it on a schedule.</p>
+              </article>
+              <article class="feat-card" id="mcp-server">
+                <h4 class="h3">MCP server</h4>
+                <p>Connect Claude Desktop, Claude Code, Cursor, Muse or your own agents through Flieber CLI, or Claude and ChatGPT in the browser through a custom connector. They get Flieber’s data and actions directly, and every change is previewed first, following your approval rules. Details in the developer reference.</p>
+                <p class="feat-uc"><a href="/use-cases/claude-amazon-shopify-inventory">Use case: Connect Claude to Amazon and Shopify <span class="arrow" aria-hidden="true">→</span></a></p>
+              </article>
+              <article class="feat-card" id="mcp-client-and-connected-apps">
+                <h4 class="h3">MCP client and connected apps</h4>
+                <p>Flieber connects out to Gmail, Outlook, Slack, Microsoft Teams, Google Sheets, OneDrive, Notion, Airtable, Meta Ads, Google Ads and NetSuite, and to any other system with an MCP server.</p>
+              </article>
+              <article class="feat-card" id="public-api">
+                <h4 class="h3">Public API</h4>
+                <p>Programmatic access to Flieber data for your own systems. Details in the MCP docs (customer login required).</p>
+              </article>
+            </div>
+          </div>
+          </div>
         </div>
       </div>
     </section>

@@ -987,10 +987,14 @@ def _load_content():
 ACCESS_TAG = {"read": "Read", "write": "Write", "read_write": "Read and write", None: None}
 
 FEAT_OVERRIDE = {  # title: (new title, new description)
-    "Connect your sales channels and inventory": ("Connect your channels, systems and context",
-        "Native integrations with Amazon, Shopify, Walmart, NetSuite, Flexport and Google Sheets. Other systems connect through assisted integrations your specialists set up, Google Sheets or custom scripts, plus MCP and API. Documents, plans and what the web says about your brand add the context."),
+    "Connect your sales channels and inventory": ("Every source, structured or not",
+        "Native integrations with Amazon, Shopify, Walmart, NetSuite, Flexport and Google Sheets, assisted integrations for the rest, and the spreadsheets, decks and notes your team shares. AI turns all of it into context your platform plans from."),
+    "Data health": ("Data that fixes itself",
+        "Issues, gaps and anomalies are found automatically. The fixes Flieber can make are applied, and only what needs a person is flagged."),
+    "Uploads and Google Sheets": ("Bulk changes, previewed",
+        "Update catalog, forecasts, shipments, bundles and wholesale data from a file, a Google Sheet or a request in plain language, with a preview before anything is saved."),
     "Reports and dashboards": ("Answers on demand",
-        "Sales by product and channel, inventory history and value, projected revenue and forecast performance, ready when you ask, with live alerts and scheduled delivery."),
+        "Ask for sales by product and channel, inventory value, projected revenue or forecast performance in plain language, and get the answer, with live alerts and scheduled delivery."),
     "Cross-channel SKU mapping": ("Cross-channel SKU mapping",
         "Listings matched across channels to one product automatically, so every channel plans as one. Your specialists keep the matches current."),
     "Product configuration and classification": ("Products ranked by what matters",
@@ -1055,24 +1059,24 @@ def _esc(text: str) -> str:
 
 
 CONTRASTS = [
-    ("Set up around you",
+    ("Tailored to you",
      "One tool for every customer. You adapt to the software and fill the gaps with spreadsheets.",
-     "A platform set up around your catalog, channels, suppliers and rules. The software adapts to you."),
+     "A platform tailored to your needs, use cases and preferences, and adjusted to how your company operates. The software adapts to you."),
     ("Context without limits",
-     "Plans built only from what your systems record: sales, inventory and orders.",
-     "Plans that also weigh marketing plans, cash, past decisions and what the web says about your brand and market."),
-    ("Automations that learn",
-     "Rules and settings your team maintains by hand, going stale as the business changes.",
-     "Automations that take routine work off your team and get smarter every cycle."),
-    ("Decisions brought to you",
-     "Screens your team has to check to find what needs attention.",
-     "Flieber flags what needs a decision and prepares it, in Flieber, Slack, email or Claude."),
+     "Plans built only from structured data: sales, inventory and orders.",
+     "AI reads what was unusable before, from spreadsheets, decks and notes to past decisions and what the web says about your brand, and finds the connections that shape your demand and supply."),
+    ("Efficiency that accrues",
+     "The same exceptions handled by hand, cycle after cycle.",
+     "Each new situation becomes an automation, so it never has to be handled by hand again. Efficiency builds on itself every cycle."),
+    ("Only what matters",
+     "Screens full of numbers your team has to sift to find what needs attention.",
+     "Flieber cuts the noise and highlights only what needs your review, so your team focuses on what really matters."),
     ("Specialists, not tickets",
      "A support queue and a long wait on someone else’s roadmap when you need something new.",
-     "Specialists who know your operation and build what you need into your platform."),
+     "Specialists who help your team take inventory planning to the next level, with what works across more than 1,000 brands."),
     ("Intelligence that compounds",
      "Knowledge that lives in a few people’s heads and leaves when they do.",
-     "Every decision and its reason kept, so each season starts from what was learned."),
+     "Every decision and its reason kept, so each cycle starts from what was learned."),
 ]
 
 
@@ -1088,18 +1092,11 @@ def contrasts_html() -> str:
         </div>
       </div>
     </section>
-
-    <section class="section section-soft pv-cat-intro" id="catalog" aria-labelledby="catalog-title">
-      <div class="wrap">
-{head("For reference", "Every capability, module by module", "catalog-title", "What your platform does, module by module. Features marked “on request” are switched on for your account when you need them. Read and Write show what your AI tools can do through MCP.")}
-      </div>
-    </section>
 '''
 
 
 def features_main():
     C, W = _load_content()
-    jump = [("what-changed", "What changed")] + [(g["id"], GROUP_TEXT[g["id"]][0]) for g in C.GROUPS] + [("control-and-approval", "Approval"), ("examples", "Examples"), ("questions", "Questions")]
     out = [f'''  <main id="main">
 
     <section class="page-head pv-phead feat-head" aria-labelledby="features-title">
@@ -1110,40 +1107,48 @@ def features_main():
           <p class="lead">Your Flieber is tailored to your brand, and it starts from the same foundation as every other: your data and context, four modules and the ways your team and your AI tools work with them. Your specialists set it up around how you operate and keep it right as your business changes.</p>
           <div class="pv-actions">
             <a class="btn btn-primary" href="{BOOK}">Talk to a specialist {ARROW}</a>
+            <a class="pv-alt" href="#capabilities">Jump to the capabilities</a>
           </div>
         </div>
       </div>
     </section>
-
-    <nav class="feat-jump" aria-label="On this page">
-      <div class="wrap">
-        {"".join(f'<a href="#{i}">{_esc(l)}</a>' for i, l in jump)}
-      </div>
-    </nav>
 ''']
     out.append(contrasts_html())
-    for n, g in enumerate(C.GROUPS):
+    nav = "".join(f'<a href="#{g["id"]}">{_esc(GROUP_TEXT[g["id"]][0])}</a>' for g in C.GROUPS)
+    groups = []
+    for g in C.GROUPS:
         label, h2, lead, link = GROUP_TEXT[g["id"]]
-        soft = " section-soft" if n % 2 == 0 else ""
         cards = []
         for title, desc, access, avail in g["features"]:
             t2, d2 = FEAT_OVERRIDE.get(title, (title, desc))
             tags = [x for x in (ACCESS_TAG[access], "On request" if avail == "on_request" else None) if x]
-            tag_html = f'\n              <p class="feat-tag">{" · ".join(tags)}</p>' if tags else ""
+            tag_html = f'\n                <p class="feat-tag">{" · ".join(tags)}</p>' if tags else ""
             ucs = [u for u in C.USE_CASES if _slug(title) in u["features"]]
-            uc_html = "".join(f'\n              <p class="feat-uc"><a href="../use-cases/{u["slug"]}/">Use case: {_esc(u["name"])} {ARROW}</a></p>' for u in ucs)
-            cards.append(f'''            <article class="feat-card" id="{_slug(title)}">
-              <h3 class="h3">{_esc(t2)}</h3>
-              <p>{_esc(d2)}</p>{tag_html}{uc_html}
-            </article>''')
-        more = (f'\n        <p class="link-row"><a class="link-arrow" href="../{link}">{_esc(label)} {ARROW}</a></p>' if link else "")
-        out.append(f'''
-    <section class="section{soft} feat-group" id="{g["id"]}" aria-labelledby="{g["id"]}-title">
-      <div class="wrap">
-{head(_esc(label), _esc(h2), g["id"] + "-title", _esc(lead))}
-        <div class="feat-grid">
+            uc_html = "".join(f'\n                <p class="feat-uc"><a href="../use-cases/{u["slug"]}/">Use case: {_esc(u["name"])} {ARROW}</a></p>' for u in ucs)
+            cards.append(f'''              <article class="feat-card" id="{_slug(title)}">
+                <h4 class="h3">{_esc(t2)}</h4>
+                <p>{_esc(d2)}</p>{tag_html}{uc_html}
+              </article>''')
+        more = (f'<a class="link-arrow" href="../{link}">{_esc(label)} {ARROW}</a>' if link else "")
+        groups.append(f'''
+          <div class="cap-group" id="{g["id"]}">
+            <div class="cap-group-h">
+              <h3 id="{g["id"]}-title">{_esc(label)}</h3>
+              <p>{_esc(lead)}</p>{more}
+            </div>
+            <div class="feat-grid">
 {chr(10).join(cards)}
-        </div>{more}
+            </div>
+          </div>''')
+    out.append(f'''
+    <section class="section section-soft cap-sec" id="capabilities" aria-labelledby="cap-title">
+      <div class="wrap">
+{head("Capabilities", "What your Flieber does, module by module", "cap-title", "Features marked “on request” are switched on for your account when you need them. Read and Write show what your AI tools can do through MCP.")}
+        <div class="cap-layout">
+          <nav class="cap-nav" aria-label="Capabilities by module">{nav}</nav>
+          <div class="cap-body">{"".join(groups)}
+          </div>
+        </div>
       </div>
     </section>
 ''')
