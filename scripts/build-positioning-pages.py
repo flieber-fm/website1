@@ -85,7 +85,7 @@ def write(rel: str, title: str, desc: str, main: str, faq=None, extra_banned=())
     ld = '<script type="application/ld+json">\n' + json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=2, ensure_ascii=False) + "\n  </script>"
     top = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: ld, top, count=1, flags=re.S)
     page = top + main + bottom
-    body = main
+    body = re.sub(r' id="[^"]*"', "", main)  # anchors keep their old ids so existing links still land
     for bad in BANNED + tuple(extra_banned):
         assert bad not in body, f"{rel}: brief rule broken: {bad}"
     f.write_text(page, encoding="utf-8")
@@ -937,6 +937,163 @@ def wf_main() -> str:
   </main>'''
 
 
+# ---------- /features ----------
+# Built from the feature data in site_content.py (GROUPS, FAQ) and work_content.py (prompt ideas), with the brief's
+# fixes applied here: no free trial, no Self-Serve, no data layer sold on its own, no "dashboards" or "reports",
+# native integrations only from the brief's list.
+
+def _load_content():
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import site_content as C  # noqa: E402
+    import work_content as W  # noqa: E402
+    return C, W
+
+
+ACCESS_TAG = {"read": "Read", "write": "Write", "read_write": "Read and write", None: None}
+
+FEAT_OVERRIDE = {  # title: (new title, new description)
+    "Connect your sales channels and inventory": ("Connect your channels, systems and context",
+        "Native integrations with Amazon, Shopify, Walmart, NetSuite, Flexport and Google Sheets. Other systems connect through assisted integrations your specialists set up, Google Sheets or custom scripts, plus MCP and API. Documents, plans and what the web says about your brand add the context."),
+    "Reports and dashboards": ("Answers on demand",
+        "Sales by product and channel, inventory history and value, projected revenue and forecast performance, ready when you ask, with live alerts and scheduled delivery."),
+    "Organizations and users": ("Organizations and users",
+        "Manage several organizations from one place, with unlimited users and Admin and Member roles."),
+    "AI demand forecasts": ("AI demand forecasts",
+        "Product and channel forecasts across marketplaces, DTC and wholesale, from proprietary and industry-standard models tested on your own sales. Flieber’s proprietary models were developed with Nixtla and are 36% more accurate than our previous portfolio of 16 forecasting models, tested on 46,000 products."),
+    "Targets and new products": ("Targets and new products",
+        "Growth percentages, unit or revenue targets across selected products. New products are forecast from the closest matches in your portfolio, found by a tool that weighs 8 parameters, or from a curve you set."),
+    "Forecast accuracy and bias": ("Forecast accuracy and bias",
+        "Error and bias by month, with past forecast versions kept so predictions can be compared with what actually sold. Analyses of whether reviews improved the forecast on request."),
+    "Purchase orders to ERPs": ("Purchase orders to ERPs",
+        "Approved purchase orders pushed into NetSuite, or into other ERPs through assisted integrations."),
+    "Alerts and scheduled reports": ("Alerts and scheduled updates",
+        "Scheduled checks for stockout risk, excess inventory and orders due, delivered by email, Slack, Microsoft Teams or Google Sheets."),
+    "Flieber app": ("Flieber app", "Planning screens, saved views and exports to CSV, with your logo and colors."),
+    "Ask in plain language": ("Ask in plain language",
+        "Ask questions about your data and get answers, tables and charts. Save them, refresh them and keep the conversation going."),
+}
+
+GROUP_TEXT = {  # id: (label, h2, lead, link)
+    "data-layer": ("Data and context", "Your data and context, consolidated and current",
+                   "Everything your platform plans from: every channel, warehouse and supplier reconciled, plus the context your team and the web add.", None),
+    "demand-forecasting": ("Demand forecasting", "Forecast what would have sold, not just what did",
+                           "Forecasts for every product on every channel, corrected for stockouts and promotions.", "product/demand-forecasting/"),
+    "inventory-forecasting": ("Inventory forecasting", "See stockouts and overstock before they happen",
+                              "Stockouts, overstock and lost sales by product and location, while there’s still time to act.", "product/inventory-forecasting/"),
+    "replenishment": ("Replenishment", "Know what to buy, how much and when",
+                      "Purchase and transfer plans within MOQs, case packs, lead times and cash, checked before you commit.", "product/replenishment/"),
+    "workflows": ("Workflows", "From approved decision to done",
+                  "Approved decisions carried into suppliers, ERPs, Amazon, 3PLs and your own tools, with approval wherever you want it.", "product/workflows/"),
+    "access": ("Ways to work", "Use it your way",
+               "Your team and your specialists work in the same platform, on screen, in plain language or from the AI tools you already use.", None),
+}
+
+FAQ_DROP = {"Can I buy only the data layer?"}
+FAQ_OVERRIDE = {
+    "Does Flieber correct sales history for stockouts?":
+        "Yes. History distorted by stockouts, spikes and promotions is corrected before forecasting, and the actual sales stay visible next to it for your review.",
+    "Can Flieber send purchase orders to my ERP?":
+        "Yes, to NetSuite, and to other ERPs through assisted integrations, following your approval rules.",
+    "Will Flieber change anything without my approval?":
+        "No, unless you choose otherwise. Every change Flieber makes, in Flieber or in your other systems, waits for your approval by default. For scheduled workflows you can let routine updates run on their own and keep approval on purchase orders.",
+}
+
+
+def _slug(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
+def _esc(text: str) -> str:
+    import html as _h
+    return _h.escape(text, quote=False).replace("'", "’")
+
+
+def features_main():
+    C, W = _load_content()
+    jump = [(g["id"], GROUP_TEXT[g["id"]][0]) for g in C.GROUPS] + [("control-and-approval", "Approval"), ("examples", "Examples"), ("questions", "Questions")]
+    out = [f'''  <main id="main">
+
+    <section class="page-head pv-phead feat-head" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="section-head" style="margin-bottom:0">
+          <span class="kicker">Features</span>
+          <h1 class="h1" id="features-title">Everything your Flieber platform does</h1>
+          <p class="lead">Every Flieber platform is tailored to the brand it serves, and every one starts from the same foundation: your data and context, four modules and the ways your team and its AI tools work with them. Your specialists set it up around how you operate and keep it right as your business changes.</p>
+          <p class="feat-note">Features marked “on request” are switched on for your account when you need them. Read and Write show what your AI tools can do through MCP.</p>
+          <div class="pv-actions">
+            <a class="btn btn-primary" href="{BOOK}">Talk to a specialist {ARROW}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="feat-jump" aria-label="On this page">
+      <div class="wrap">
+        {"".join(f'<a href="#{i}">{_esc(l)}</a>' for i, l in jump)}
+      </div>
+    </nav>
+''']
+    for n, g in enumerate(C.GROUPS):
+        label, h2, lead, link = GROUP_TEXT[g["id"]]
+        soft = " section-soft" if n % 2 == 0 else ""
+        cards = []
+        for title, desc, access, avail in g["features"]:
+            t2, d2 = FEAT_OVERRIDE.get(title, (title, desc))
+            tags = [x for x in (ACCESS_TAG[access], "On request" if avail == "on_request" else None) if x]
+            tag_html = f'\n              <p class="feat-tag">{" · ".join(tags)}</p>' if tags else ""
+            ucs = [u for u in C.USE_CASES if _slug(title) in u["features"]]
+            uc_html = "".join(f'\n              <p class="feat-uc"><a href="../use-cases/{u["slug"]}/">Use case: {_esc(u["name"])} {ARROW}</a></p>' for u in ucs)
+            cards.append(f'''            <article class="feat-card" id="{_slug(title)}">
+              <h3 class="h3">{_esc(t2)}</h3>
+              <p>{_esc(d2)}</p>{tag_html}{uc_html}
+            </article>''')
+        more = (f'\n        <p class="link-row"><a class="link-arrow" href="../{link}">{_esc(label)} {ARROW}</a></p>' if link else "")
+        out.append(f'''
+    <section class="section{soft} feat-group" id="{g["id"]}" aria-labelledby="{g["id"]}-title">
+      <div class="wrap">
+{head(_esc(label), _esc(h2), g["id"] + "-title", _esc(lead))}
+        <div class="feat-grid">
+{chr(10).join(cards)}
+        </div>{more}
+      </div>
+    </section>
+''')
+    examples = "\n".join(f'          <li><a class="feat-q" href="../{W.PAGE["slug"]}/#{i}">“{_esc(W.BY_ID[i]["prompt"])}”</a></li>' for i in W.FEATURES)
+    faq_items = [(q, FAQ_OVERRIDE.get(q, a)) for q, a in C.FAQ if q not in FAQ_DROP]
+    faq = faq_html([(_esc(q), _esc(a)) for q, a in faq_items])
+    out.append(f'''
+    <section class="section" id="control-and-approval" aria-labelledby="approval-title">
+      <div class="wrap">
+{head("Approval", "Your team decides. Flieber prepares the work", "approval-title")}
+        <p class="feat-approval">Every change Flieber makes, in Flieber or in your other systems, waits for your team’s approval by default: you see a preview and confirm. When you ask for a change in a conversation, Flieber always shows the preview first. For scheduled workflows you choose: let a weekly export or a data update run on its own, and keep approval on purchase orders. Your specialists review plans with your team before money goes out, and nothing they prepare moves without your approval.</p>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="examples" aria-labelledby="examples-title">
+      <div class="wrap">
+{head("Examples", "What Flieber can do, whoever asks", "examples-title", "Requests brands run every day. Your team can ask Flieber directly, or your specialists can set them up for you. Each one uses the features above.")}
+        <ol class="feat-examples reveal">
+{examples}
+        </ol>
+        <p class="feat-note">Some need a connection or a workflow set up for your account. A specialist can show which ones run on your setup today.</p>
+        <p class="link-row"><a class="link-arrow" href="../{W.PAGE["slug"]}/">More prompt ideas {ARROW}</a></p>
+      </div>
+    </section>
+
+    <section class="section" id="questions" aria-labelledby="faq-title">
+      <div class="wrap">
+{head("Questions", "Does Flieber support...", "faq-title")}
+        <div class="faq reveal">
+{faq}
+        </div>
+      </div>
+    </section>
+{final("See what your Flieber platform would look like", "final-title")}
+  </main>''')
+    return "".join(out), [(q, a) for q, a in faq_items]
+
+
 def main() -> None:
     write("pricing/index.html", "Pricing: one offer, three plans | Flieber",
           "One offer in three plans, Lite, Core and Full: a platform tailored to your brand and Flieber specialists who work with your team. Priced monthly by your size and plan.",
@@ -950,6 +1107,10 @@ def main() -> None:
     write("product/replenishment/index.html", "Replenishment | Flieber",
           "Purchase and transfer plans drafted on every cycle, within your MOQs, cartons, containers, price breaks, lead times and cash. Your team approves every order.",
           rp_main(), RP_FAQ)
+    fmain, ffaq = features_main()
+    write("features/index.html", "Features: everything your Flieber platform does | Flieber",
+          "Everything a Flieber platform does: your data and context, demand forecasting, inventory forecasting, replenishment, workflows and the ways your team and its AI tools work with them.",
+          fmain, ffaq, extra_banned=("dashboard", "Dashboard", " report", "Report", "data layer", "Data layer"))
     write("product/workflows/index.html", "Workflows | Flieber",
           "Approved decisions carried into your suppliers, your ERP, Amazon, your 3PLs and the tools you already use, with approval wherever your team wants it.",
           wf_main(), WF_FAQ)
