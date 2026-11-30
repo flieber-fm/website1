@@ -262,7 +262,7 @@ def main_html() -> str:
           </details>''' for q, a in FAQ)
     logos = live_part('    <section class="logos-band"', "    </section>").replace(
         '<p class="logos-label" id="logos-label">Trusted by hundreds of brands</p>',
-        '<p class="logos-label" id="logos-label">Brands that plan with Flieber</p>')
+        '<p class="logos-label" id="logos-label">Trusted by brands like:</p>')
     results = "".join(f'<div class="pv-res-i"><span class="pv-res-n">{arrow}{n}</span><span class="pv-res-l">{l}</span></div>'
                       for arrow, n, l in RESULTS)
     quotes = live_part('        <div class="quotes reveal" id="quotes"', "            </div>\n          </div>\n        </div>")
