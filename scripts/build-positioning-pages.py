@@ -1676,12 +1676,14 @@ def mc_ask_view() -> str:
 def mc_main() -> str:
     C, W = _load_content()
     uc = {u["slug"]: u for u in C.USE_CASES}
-    qs = [C.QUOTES["zugu"], C.QUOTES["prime6"],
-          ("Flieber considers everything no other software picks up. It killed our Amazon stockouts.", "Tehsin Rashad", "Operations Manager, Lifepro Fitness")]  # approved homepage quote
+    qs = [C.QUOTES["zugu"],
+          ("Flieber considers everything no other software picks up. It killed our Amazon stockouts.", "Tehsin Rashad", "Operations Manager, Lifepro Fitness"),  # approved homepage quote
+          ("It connects all my sales channels and integrates smoothly with our 3PL system. This has made our inventory planning much more accurate and way less stressful.", "Cassian M.", "Operations manager, mid-market brand · Review on G2")]  # docs/g2-reviews.md #4, excerpt
     quotes = "\n".join(f'''          <article class="pv-card">
             <blockquote><p>{_esc(q)}</p></blockquote>
             <p class="pv-who"><b>{n}</b><br>{_esc(r)}</p>
           </article>''' for q, n, r in qs)
+    g2 = '\n        <p class="pv-cite"><a href="https://www.g2.com/products/flieber/reviews">Read more reviews on G2</a></p>'
     rel = "\n".join(f'          <a class="pv-card pv-link" href="../use-cases/{s}/"><h3>{_esc(uc[s]["name"])} {ARROW}</h3></a>' for s in MC_RELATED)
     return f'''  <main id="main">
 
@@ -1714,7 +1716,7 @@ def mc_main() -> str:
 {head("Customers", "In their words", "cust-title")}
         <div class="pv-3 reveal-stagger">
 {quotes}
-        </div>
+        </div>{g2}
       </div>
     </section>
 
