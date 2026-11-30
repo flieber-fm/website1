@@ -1954,6 +1954,11 @@ a.int-tile:hover { border-color: var(--black); }
 .pv-link{display:block;text-decoration:none;color:inherit;transition:border-color .2s}
 .pv-link:hover{border-color:var(--black)}
 .pv-link h3{margin:0 0 6px}
+.pv-kvs{margin:0;border-top:1px solid var(--line);max-width:900px}
+.pv-kv{display:grid;grid-template-columns:1fr;gap:4px 32px;padding:18px 0;border-bottom:1px solid var(--line)}
+@media(min-width:760px){.pv-kv{grid-template-columns:220px 1fr}}
+.pv-kv dt{font:600 12px/1.6 ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--gray-dark)}
+.pv-kv dd{margin:0;font-size:17px;line-height:1.5}
 
 </style>
 

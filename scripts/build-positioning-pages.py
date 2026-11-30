@@ -1349,6 +1349,218 @@ def build_use_cases() -> None:
               extra_banned=("data layer", "Data layer", "Cin7", "Brightpearl", "dashboard", "Dashboard"))
 
 
+# ---------- /integrations and /integrations/* (Nov 30) ----------
+# Directory data comes from site_content (NATIVE, ASSISTED, CONNECTED_APPS, INTEGRATIONS) and integ_content (logos, descriptions).
+# The new paradigm (Fabricio, Nov 30): every piece of data enhances your decisions; Flieber connects to every source and uses AI
+# to bring what matters into its business logic. Any system with an MCP server comes first.
+
+INTEG_PILLARS = [
+    ("Every source counts",
+     "Orders, stock and shipments from your systems, plus spreadsheets, decks, notes and what the web says about your brand. Nothing is too small or too messy to matter."),
+    ("AI decides what matters",
+     "AI reads each source and builds what matters into your forecasts, plans and alerts, from a supplier’s new lead time in an email to a promotion in a deck."),
+    ("Two-way, on your approval",
+     "Flieber also acts where decisions land, in your ERP, Amazon, your 3PLs or any system with an MCP server, and every change waits for your approval."),
+]
+
+INTEG_AVAIL = {
+    "amazon": "Native, one click. OAuth, so Flieber never sees your password.",
+    "shopify": "Native, one click, through OAuth.",
+    "walmart": "Native, one click.",
+    "tiktok-shop": "Native, one click.",
+    "netsuite": "Assisted, set up by your specialists.",
+    "sps-commerce": "Assisted, set up by your specialists.",
+}
+
+
+def integrations_index():
+    import html as _h
+    C, W = _load_content()
+    import integ_content as IC
+    p = "../"
+    pages = {x["match"]: x["slug"] for x in C.INTEGRATIONS}
+
+    def tags_html(name):
+        tags = IC.LOGOS.get(name, (None, []))[1]
+        return f'<p class="int-tags">{"".join(f"<span>{t}</span>" for t in tags)}</p>' if tags else ""
+
+    def logo_html(name):
+        logo = IC.LOGOS.get(name)
+        if logo and name not in IC.NO_LOGO:
+            return f'<span class="int-logo"><img src="{p}{logo[0]}" alt="" loading="lazy"></span>'
+        return ""
+
+    def attr(name, kind, cat=""):
+        return f'data-kind="{kind}" data-search="{_h.escape((name + " " + cat).lower())}"'
+
+    pillars = "\n".join(card(t, b) for t, b in INTEG_PILLARS)
+    total = len(C.NATIVE) + sum(len(x) for _, x in C.ASSISTED) + len(C.CONNECTED_APPS)
+    apps = "".join(f'<div class="int-tile int-tile-app" {attr(a, "mcp", "connected app mcp")}><span class="int-name">{_esc(a)}</span></div>' for a in C.CONNECTED_APPS)
+    native = []
+    for n in C.NATIVE:
+        link = (f'\n              <a class="link-arrow int-more" href="{p}integrations/{pages[n]}/">Flieber + {_esc(n.split(" (")[0].replace(" Seller Central", ""))} {ARROW}</a>'
+                if n in pages else "")
+        native.append(f'''          <article class="int-card" {attr(n, "native", "native marketplace channel")}>
+            {logo_html(n)}
+            <h3 class="h3">{_esc(n)}</h3>
+            <p>{_esc(IC.NATIVE_DESC[n])}</p>
+            {tags_html(n)}{link}
+          </article>''')
+    cats = []
+    for cat, items in C.ASSISTED:
+        tiles = []
+        for n in items:
+            inner = f'{logo_html(n)}<span class="int-name">{_esc(n)}</span>{tags_html(n)}'
+            if n in pages:
+                tiles.append(f'<a class="int-tile" href="{p}integrations/{pages[n]}/" {attr(n, "assisted", cat)}>{inner}</a>')
+            else:
+                tiles.append(f'<div class="int-tile" {attr(n, "assisted", cat)}>{inner}</div>')
+        cats.append(f'''          <div class="int-cat" data-cat>
+            <h4 class="int-cat-title">{_esc(cat)}</h4>
+            <div class="int-tiles">{"".join(tiles)}</div>
+          </div>''')
+    return f'''  <main id="main">
+
+    <section class="page-head pv-phead" aria-labelledby="int-title">
+      <div class="wrap">
+        <div class="section-head" style="margin-bottom:0">
+          <span class="kicker">Integrations</span>
+          <h1 class="h1" id="int-title">Every source makes your decisions better</h1>
+          <p class="lead">Flieber connects to the systems you run on, from marketplaces and ERPs to any tool with an MCP server, and uses AI to bring what matters from each one into how your platform decides.</p>
+          <div class="pv-actions">
+            <a class="btn btn-primary" href="{BOOK}">Talk to a specialist {ARROW}</a>
+            <a class="pv-alt" href="#directory">Find your system</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="data" aria-labelledby="data-title">
+      <div class="wrap">
+{head("Context without limits", "Every piece of data enhances your decisions", "data-title")}
+        <div class="pv-3 pv-row pv-span2 reveal-stagger">
+{pillars}
+        </div>
+      </div>
+    </section>
+
+    <section class="section int-dir" id="directory" aria-labelledby="directory-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Directory</span>
+          <h2 class="h2" id="directory-title" style="margin-top:20px">Find your system</h2>
+        </div>
+        <div class="int-search" hidden>
+          <label class="int-search-box"><span class="sr-only">Search integrations</span>
+            <input type="search" placeholder="{_esc(IC.SEARCH_PLACEHOLDER)}" autocomplete="off" aria-controls="mcp-systems native assisted">
+          </label>
+          <div class="int-chips" role="group" aria-label="Filter by type">
+            <button type="button" class="is-on" data-kind="">All ({total})</button><button type="button" data-kind="mcp">MCP</button><button type="button" data-kind="native">Native</button><button type="button" data-kind="assisted">Assisted</button>
+          </div>
+          <p class="int-count" aria-live="polite"></p>
+        </div>
+        <div class="int-block" id="mcp-systems">
+          <div class="int-block-head"><h3 class="h3">Any system with an MCP server</h3><p>Flieber’s MCP client connects to any system with an MCP server, so your platform can read from it and act in it, with your approval. Built-in connections include Gmail, Outlook, Slack, Microsoft Teams, Google Sheets, OneDrive, Notion, Airtable, Meta Ads, Google Ads and NetSuite. In the other direction, Claude, ChatGPT and your own agents connect to Flieber through its MCP server, and your systems can use the public API.</p></div>
+          <div class="int-tiles">{apps}<div class="int-tile int-tile-app int-tile-any" {attr("any system with an MCP server", "mcp", "mcp server api custom")}><span class="int-name">Any system with an MCP server</span></div></div>
+          <p class="link-row"><a class="link-arrow" href="{p}mcp/">MCP and AI agents {ARROW}</a></p>
+        </div>
+        <div class="int-block" id="native">
+          <div class="int-block-head"><h3 class="h3">Native integrations</h3><p>One click, and your data starts flowing in.</p></div>
+          <div class="int-cards">
+{chr(10).join(native)}
+          </div>
+        </div>
+        <div class="int-block" id="assisted">
+          <div class="int-block-head"><h3 class="h3">Assisted integrations</h3><p>Set up and kept running by your specialists, with data modeling and AI-based mapping.</p></div>
+{chr(10).join(cats)}
+        </div>
+        <div class="int-none" hidden>
+          <h3 class="h3">No match for <span class="int-q"></span></h3>
+          <p>Talk to a specialist and we’ll tell you how we’d connect it.</p>
+          <p class="link-row"><a class="btn btn-primary" href="{BOOK}">Talk to a specialist {ARROW}</a></p>
+        </div>
+      </div>
+    </section>
+{final("Don’t see your system? Talk to a specialist and we’ll tell you how we’d connect it", "final-title")}
+  </main>'''
+
+
+def integration_page(x):
+    C, W = _load_content()
+    name = x["name"]
+    uc = {u["slug"]: u for u in C.USE_CASES}
+    reads = x["reads"]
+    sends = x["sends"]
+    rows = [("What Flieber reads", reads + ".")]
+    if sends:
+        rows.append(("What Flieber sends", sends + ", on your approval."))
+    rows.append(("Connection", INTEG_AVAIL[x["slug"]]))
+    dl = "".join(f'<div class="pv-kv"><dt>{k}</dt><dd>{_esc(v)}</dd></div>' for k, v in rows)
+    uses = "\n".join(f'          <a class="pv-card pv-link" href="../../use-cases/{s}/"><h3>{_esc(uc[s]["name"])} {ARROW}</h3></a>' for s in x["uses"])
+    kind = "native, one-click" if x["native"] else "assisted"
+    faq = [(f"Is the {name} integration native?",
+            f"Yes. {INTEG_AVAIL[x['slug']]}" if x["native"] else f"No. It’s an assisted integration, set up and kept running by your specialists."),
+           (f"What does Flieber do with {name} data?",
+            f"It reads {reads[0].lower() + reads[1:]}" + (f" and sends {sends[0].lower() + sends[1:]}, on your approval." if sends else ".")
+            + f" AI brings what matters from {name} into your forecasts, plans and alerts, together with every other channel, warehouse and supplier you use.")]
+    main = f'''  <main id="main">
+
+    <section class="page-head pv-phead" aria-labelledby="ip-title">
+      <div class="wrap">
+        <div class="section-head" style="margin-bottom:0">
+          <span class="kicker">Integrations · {kind}</span>
+          <h1 class="h1" id="ip-title">Flieber + {name}</h1>
+          <p class="lead">{name} is one source among many. Flieber connects to it, uses AI to bring what matters into your forecasts, plans and alerts, and plans it together with every other channel, warehouse and supplier you use.</p>
+          <div class="pv-actions">
+            <a class="btn btn-primary" href="{BOOK}">Talk to a specialist {ARROW}</a>
+            <a class="pv-alt" href="../">All integrations</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+{head("How it works", f"How Flieber works with {name}", "how-title")}
+        <dl class="pv-kvs reveal">{dl}</dl>
+      </div>
+    </section>
+
+    <section class="section" id="use-cases" aria-labelledby="uc-title">
+      <div class="wrap">
+{head("Use cases", "Where it helps", "uc-title")}
+        <div class="pv-3 reveal-stagger">
+{uses}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+{head("Questions", "Asked often", "faq-title")}
+        <div class="faq reveal">
+{faq_html([(_esc(q), _esc(a)) for q, a in faq])}
+        </div>
+      </div>
+    </section>
+{final(f"See how {name} would work in your Flieber", "final-title")}
+  </main>'''
+    return main, faq
+
+
+def build_integrations() -> None:
+    C, W = _load_content()
+    banned = ("Book a demo", "free trial", "Free trial", "paid plan", "Paid plan", "Cin7 and", "dashboard")
+    write("integrations/index.html", "Integrations: every source makes your decisions better | Flieber",
+          "Flieber connects to any system with an MCP server, native marketplaces and assisted integrations, and uses AI to bring what matters from each one into your decisions.",
+          integrations_index(), extra_banned=banned)
+    for x in C.INTEGRATIONS:
+        main, faq = integration_page(x)
+        write(f"integrations/{x['slug']}/index.html", f"Flieber + {x['name']} | Flieber",
+              f"How Flieber works with {x['name']}: what it reads and sends, and how AI brings what matters into your forecasts, plans and alerts.",
+              main, faq, extra_banned=banned)
+
+
 def main() -> None:
     write("pricing/index.html", "Pricing: one offer, three plans | Flieber",
           "One offer in three plans, Lite, Core and Full: a platform tailored to your brand and Flieber specialists who work with your team. Priced monthly by your size and plan.",
@@ -1363,6 +1575,7 @@ def main() -> None:
           "Purchase and transfer plans drafted on every cycle, within your MOQs, cartons, containers, price breaks, lead times and cash. Your team approves every order.",
           rp_main(), RP_FAQ)
     build_use_cases()
+    build_integrations()
     fmain, ffaq = features_main()
     write("features/index.html", "Features: everything your Flieber platform does | Flieber",
           "Everything a Flieber platform does: your data and context, demand forecasting, inventory forecasting, replenishment, workflows and the ways your team and its AI tools work with them.",
