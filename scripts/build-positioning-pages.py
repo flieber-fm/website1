@@ -1300,7 +1300,7 @@ UC = {
     "ai-demand-forecasting": dict(
         lead="When a product stocks out, its sales history shows what you sold, not what you could have sold. Flieber corrects history for stockouts, spikes and promotions, then tests proprietary and industry-standard models on your own sales for each product and channel.",
         then=["History pulled down by stockouts and spikes", "One model for every product", "Promotions and launches added by hand, if at all"],
-        now=["History corrected, with actual sales kept visible", "The best model for each product and store", "Promotions, launches and targets built into the forecast"],
+        now=["History corrected, with actual sales kept visible", "The best model for each product and store", "Promotions and launches picked up from the plans and decks your team shares"],
         points={3: "Your team’s knowledge added for promotions, launches and targets"},
         faq={0: ("How accurate are Flieber’s forecasts?", "Flieber’s proprietary models were developed with Nixtla and are 36% more accurate than our previous portfolio of 16 forecasting models, tested on 46,000 products. Each product and store uses whichever model, proprietary or industry standard, has the lowest error on your own sales.")},
         spec="Your Flieber specialists review forecast drift once you approve and, on Core and Full, review forecasts with your team every cycle."),
@@ -1617,6 +1617,125 @@ def build_integrations() -> None:
               main, faq, extra_banned=banned)
 
 
+
+# ---------- /multichannel (Nov 30) ----------
+# Facts only from site_content (SOLUTIONS, QUOTES, USE_CASES), the product pages and the native list in the brief.
+
+MC_CHANNELS = [
+    ("Marketplaces", "Amazon, Walmart, TikTok Shop, eBay and Etsy connected natively, each product forecast on its own channel’s sales, corrected for stockouts."),
+    ("Your own stores", "Shopify and BigCommerce forecast store by store, with one store routed into regional markets, each served by its own warehouse."),
+    ("Wholesale", "Orders from Google Sheets, file uploads or SPS Commerce EDI counted as allocated, then checked against what actually shipped."),
+    ("Amazon FBA", "Transfers from your warehouses and 3PLs to FBA drafted every cycle within case packs and lead times, and shipments created once you approve."),
+    ("One stock, your priorities", "Which channels get stock first, where to fall back when a location runs low and how backorders count, set once and applied every day."),
+    ("New channels and launches", "A new channel or product starts from the closest matches in your portfolio, found by a tool that weighs 8 parameters, before it has sales."),
+]
+
+MC_SPEC = [
+    ("Rules for shared stock", "They set how your channels share inventory with your team, and keep those rules current as you add channels, stores and warehouses."),
+    ("Every channel connected", "Native channels connect in one click. Your Flieber specialists set up assisted integrations, wholesale feeds and 3PLs and keep them running."),
+    ("Every cycle reviewed", "On Core and Full, they review the plan with your team every cycle and in your S&amp;OP meetings, before any money goes out."),
+]
+
+MC_RELATED = ["shopify-inventory-forecasting", "wholesale-edi-demand-planning", "amazon-fba-replenishment",
+              "multi-warehouse-3pl-inventory", "kits-and-bundles", "backorders-preorders"]
+
+MC_FAQ = [
+    ("Which channels does Flieber connect to?",
+     "Amazon, Shopify, Walmart, TikTok Shop, eBay, Etsy and BigCommerce natively, plus Google Sheets. Other marketplaces, ERPs, 3PLs and wholesale feeds connect through assisted integrations your Flieber specialists set up, or through any system with an MCP server."),
+    ("Is each channel forecast on its own?",
+     "Yes. Each product is forecast store by store and channel by channel, from history corrected for stockouts and promotions, with whichever model has the lowest error on your own sales, and then planned together with every other channel drawing on the same stock."),
+    ("How is wholesale handled?",
+     "Wholesale orders come in through Google Sheets, file uploads or SPS Commerce EDI and are counted as allocated units, so no other channel plans on stock that’s already promised. Wholesale forecasts are checked against what actually shipped."),
+    ("How do channels share stock?",
+     "By the priorities you set: which channels and stores get stock first, where to fall back when a location runs low and how backorders count. Your Flieber specialists set these rules with your team and keep them current."),
+    ("Can one Shopify store be split into regions?",
+     "Yes. Orders from one store can be routed into regional markets, each served by its own warehouse, and each region is planned on its own."),
+    ("Can we test a promotion on one channel first?",
+     "Yes. Add it as an event or test it as a scenario, and see what it does to stock across every channel and location before the campaign starts. Every change is logged and can be undone."),
+    ("How do you plan a channel with no sales history?",
+     "From the closest matches in your portfolio, found by a tool that weighs 8 parameters, or from a curve you set. The forecast moves to the product’s own sales as they come in."),
+    ("What do my Flieber specialists do for a multichannel brand?",
+     "On every plan, they connect your channels, keep integrations and settings current and set the rules for how channels share stock. On Core and Full, they also review the plan with your team every cycle and in your S&amp;OP meetings."),
+    ("Can I ask Claude across all my channels?",
+     "Yes. Connect Claude to your Flieber and ask what runs out on Amazon first or what a wholesale order does to Shopify stock, and get answers from data mapped across every channel. Changes requested from Claude follow your approval rules."),
+]
+
+
+def mc_ask_view() -> str:
+    qs = ["Which products run out on Amazon before their next purchase order lands?",
+          "What does the new wholesale order do to Shopify stock next month?",
+          "If we run the TikTok Shop promotion in March, which channels run short?",
+          "Split last week’s Shopify orders by region and show what each warehouse needs."]
+    rows = "\n".join(f'              <p class="df-u">{q}</p>' for q in qs)
+    return f'''<div class="df-view df-chat">
+              <div class="df-view-h"><b>Ask Flieber</b><small>in Flieber, Slack or Claude · your team or your Flieber specialists</small></div>
+{rows}
+            </div>'''
+
+
+def mc_main() -> str:
+    C, W = _load_content()
+    uc = {u["slug"]: u for u in C.USE_CASES}
+    quotes = "\n".join(f'''          <article class="pv-card">
+            <blockquote><p>{_esc(C.QUOTES[k][0])}</p></blockquote>
+            <p class="pv-who"><b>{C.QUOTES[k][1]}</b><br>{_esc(C.QUOTES[k][2])}</p>
+          </article>''' for k in ("zugu", "prime6"))
+    rel = "\n".join(f'          <a class="pv-card pv-link" href="../use-cases/{s}/"><h3>{_esc(uc[s]["name"])} {ARROW}</h3></a>' for s in MC_RELATED)
+    return f'''  <main id="main">
+
+    <section class="page-head pv-phead" aria-labelledby="mc-title">
+      <div class="wrap">
+        <div class="section-head" style="margin-bottom:0">
+          <span class="kicker">Solutions · Multichannel brands</span>
+          <h1 class="h1" id="mc-title">Every channel on its own terms, from one stock</h1>
+          <p class="lead">Amazon, Shopify, Walmart, TikTok Shop and wholesale each sell differently, and all of them draw on the same inventory. Flieber forecasts each channel on its own behavior, uses AI to bring in what your team plans for each one, from promotions to wholesale orders, and plans them together, so stock goes where your priorities say and only the decisions that need you reach your team.</p>
+          <div class="pv-actions">
+            <a class="btn btn-primary" href="{BOOK}">Talk to a specialist {ARROW}</a>
+            <a class="pv-alt" href="#channels">See how it works</a>
+          </div>
+        </div>
+      </div>
+    </section>
+{then_now("From a plan per channel to one stock, planned together", "tn-title",
+          ["Each channel planned in its own spreadsheet", "Wholesale orders draining marketplace stock by surprise", "Promotions on one channel planned without checking the others", "What each channel’s team knows lost in emails and decks"],
+          ["Every channel forecast on its own behavior and planned together", "Wholesale orders counted as allocated, so no channel plans on promised units", "Promotions and campaigns tested against stock on every channel before you commit", "Plans, notes and decks from every channel brought into your forecast by AI"], soft=True)}
+{cards_section("channels", "How it works", "Built for how each channel sells", "ch-title",
+               "Each channel keeps its own forecast, lead times and replenishment path. Flieber plans them as one business, by the rules you set.", MC_CHANNELS)}
+{split("ask", "Ask it", "One question, every channel", "ask-title",
+       "Ask in Flieber, Slack or Claude and get answers from data mapped across every channel, warehouse and supplier. Your team can ask, and so can your Flieber specialists.",
+       mc_ask_view(), soft=True)}
+{cards_section("your-specialists", "Your Flieber specialists", "Specialists who keep every channel in step", "spec-title", "", MC_SPEC,
+               after='\n        <p class="pv-cite"><a href="../pricing/#plans">Compare the plans</a></p>')}
+
+    <section class="section section-soft" id="customers" aria-labelledby="cust-title">
+      <div class="wrap">
+{head("Customers", "In their words", "cust-title")}
+        <div class="pv-3 reveal-stagger">
+{quotes}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="use-cases" aria-labelledby="uc-title">
+      <div class="wrap">
+{head("Use cases", "Where multichannel brands start", "uc-title")}
+        <div class="pv-3 reveal-stagger">
+{rel}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+{head("Questions", "Asked often", "faq-title")}
+        <div class="faq reveal">
+{faq_html(MC_FAQ)}
+        </div>
+      </div>
+    </section>
+{final("See what every channel, planned together, looks like for your brand", "final-title")}
+  </main>'''
+
 def main() -> None:
     write("pricing/index.html", "Pricing: one offer, three plans | Flieber",
           "One offer in three plans, Lite, Core and Full: a platform tailored to your brand and Flieber specialists who work with your team. Priced monthly by your size and plan.",
@@ -1639,6 +1758,9 @@ def main() -> None:
     write("product/workflows/index.html", "Workflows | Flieber",
           "Approved decisions carried into your suppliers, your ERP, Amazon, your 3PLs and the tools you already use, with approval wherever your team wants it.",
           wf_main(), WF_FAQ)
+    write("multichannel/index.html", "Multichannel brands: every channel on its own terms | Flieber",
+          "Flieber forecasts each channel on its own behavior, brings in what your team plans for each one and plans them together from one stock, with Flieber specialists who keep every channel in step.",
+          mc_main(), MC_FAQ, extra_banned=("dashboard", "Dashboard", "Cin7"))
 
 
 if __name__ == "__main__":
