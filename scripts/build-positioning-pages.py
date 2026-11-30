@@ -102,12 +102,12 @@ INCLUDED = [
     ("Smarter every cycle",
      "Each new case becomes an automation, an alert or a simpler step, and the context gathered over time makes every forecast and plan sharper."),
     ("A monthly scorecard",
-     "Every month, a scorecard on the measures you agree with us for your needs, from how your brand is doing to what your specialists did."),
+     "Every month, a scorecard on the measures you agree with us for your needs, from how your brand is doing to what your Flieber specialists did."),
 ]
 
 PLANS = [
     ("lite", "Lite", "A second set of eyes on your data and plans",
-     "Your team plans, decides and runs operations, in Flieber or by asking it from Claude. Your specialists watch everything so nothing slips.",
+     "Your team plans, decides and runs operations, in Flieber or by asking it from Claude. Your Flieber specialists watch everything so nothing slips.",
      ["Flieber kept current: data, SKU mappings, new products, stores, lead times and MOQs",
       "Integration issues followed until they’re fixed, not only flagged",
       "Early flags on what needs your attention and the decisions only you can make",
@@ -115,14 +115,14 @@ PLANS = [
       "Context from your team, your documents and the web added to Flieber",
       "Reviews every two weeks, plus a monthly management meeting"]),
     ("core", "Core", "Planning, together with your team",
-     "Everything in Lite, plus your specialists plan with your team every week.",
+     "Everything in Lite, plus your Flieber specialists plan with your team every week.",
      ["A weekly working session to plan together",
       "Thorough forecast reviews",
       "Purchase and replenishment plans built with you, and approved plans turned into purchase-order files",
-      "Your specialists in your S&amp;OP",
+      "Your Flieber specialists in your S&amp;OP",
       "You approve every plan and order, send the orders and run operations"]),
     ("full", "Full", "Planning and operations, followed through",
-     "Everything in Core, plus your specialists follow execution all the way to your warehouse.",
+     "Everything in Core, plus your Flieber specialists follow execution all the way to your warehouse.",
      ["Purchase orders placed on your approval, with supplier follow-up until production is done",
       "Freight quotes and bookings, with shipments and customs followed with your forwarder and broker",
       "Logistics followed to the warehouse, and received quantities reconciled",
@@ -134,7 +134,7 @@ HOW_PRICED = [
     ("Your size",
      "Your price follows your annual sales, sales orders and number of products, reviewed every month from the last 12 months."),
     ("Your plan",
-     "Lite, Core or Full, set by how much your specialists take on. You can move up or down as your needs change."),
+     "Lite, Core or Full, set by how much your Flieber specialists take on. You can move up or down as your needs change."),
     ("Your proposal",
      "After a first conversation about your operation, you get a proposal with your plan, your price and your first 90 days."),
 ]
@@ -188,7 +188,7 @@ def pricing_main() -> str:
         <div class="section-head" style="margin-bottom:0">
           <span class="kicker">Pricing</span>
           <h1 class="h1" id="pricing-title">One offer, three levels of involvement</h1>
-          <p class="lead">Every plan gives you a Flieber platform tailored to your brand and specialists who work with your team. The plans differ in how much your specialists take on. In all three, your team keeps every call.</p>
+          <p class="lead">Every plan gives you a Flieber platform tailored to your brand and specialists who work with your team. The plans differ in how much your Flieber specialists take on. In all three, your team keeps every call.</p>
           <div class="pv-actions">
             <a class="btn btn-primary" href="{BOOK}">Talk to a specialist {ARROW}</a>
             <a class="pv-alt" href="#plans">Compare the plans</a>
@@ -208,7 +208,7 @@ def pricing_main() -> str:
 
     <section class="section" id="plans" aria-labelledby="plans-title">
       <div class="wrap">
-{head("Plans", "Choose how much your specialists take on", "plans-title", "Start with the plan that fits your operation today, and move up or down as your needs change.")}
+{head("Plans", "Choose how much your Flieber specialists take on", "plans-title", "Start with the plan that fits your operation today, and move up or down as your needs change.")}
         <div class="pv-3 pv-plans reveal-stagger">
 {plans}
         </div>
@@ -226,10 +226,10 @@ def pricing_main() -> str:
 
     <section class="section" id="scorecard" aria-labelledby="score-title">
       <div class="wrap">
-{head("Monthly scorecard", "Measures you agree on with us", "score-title", "Every month you see how your brand is doing and what your specialists did. We choose the measures with you at the start, for your needs. Some examples:")}
+{head("Monthly scorecard", "Measures you agree on with us", "score-title", "Every month you see how your brand is doing and what your Flieber specialists did. We choose the measures with you at the start, for your needs. Some examples:")}
         <div class="pv-2 reveal-stagger">
           <article class="pv-card pv-score"><h3>How your brand is doing</h3><ul>{brand}</ul></article>
-          <article class="pv-card pv-score"><h3>What your specialists did</h3><ul>{work}</ul></article>
+          <article class="pv-card pv-score"><h3>What your Flieber specialists did</h3><ul>{work}</ul></article>
         </div>
         <p class="pv-cite">On Full, inbound timing against plan is added. Examples, not a fixed list: your scorecard follows what matters to your brand.</p>
       </div>
@@ -264,25 +264,27 @@ MODELS_STD = ["Amazon Chronos 2", "Google TimesFM", "Meta Prophet", "ARIMA", "Se
 TAILOR = [
     ("Your products, your structure",
      "Forecasts follow how your catalog really works, such as style, color and size in apparel. New products are forecast from the closest matches in your portfolio until they have their own history."),
-    ("Every channel in one forecast",
-     "Amazon, Shopify, Walmart and wholesale are forecast product by product and store by store, with wholesale demand reconciled when orders land on dates that passed."),
+    ("Each product and store on its own terms",
+     "Amazon, Shopify, Walmart and wholesale each get their own forecast, product by product and store by store, rolled up into one plan, with wholesale orders on past dates reconciled."),
     ("Context without limits",
-     "Marketing plans, cash, past decisions and what the web says about your brand and market go in with your data, so the forecast reflects how your business works."),
+     "AI reads marketing plans, cash, past decisions and what the web says about your brand and market, and finds what really moves your demand, beyond what your systems record."),
 ]
 
 DF_PLANS = [
-    ("Lite", "Your specialists keep products, stores and settings current, flag forecasts that look wrong and review drift closely once you approve."),
+    ("Lite", "Your Flieber specialists keep products, stores and settings current, flag forecasts that look wrong and review drift closely once you approve."),
     ("Core", "Everything in Lite, plus thorough forecast reviews with your team every cycle and your forecast reviewed in your S&amp;OP meetings."),
     ("Full", "Everything in Core, with your approved forecast carried through to purchase orders, suppliers and freight, always on your approval."),
 ]
 
-FEATURES = [
-    ("AI demand forecasts", "Product and channel forecasts across marketplaces, DTC and wholesale, built from corrected history and seasonality."),
-    ("Sales history corrected for anomalies", "Stockouts, spikes and promotions corrected, with actual sales shown next to the demand used for forecasting."),
-    ("Your forecasts and adjustments", "Import your own forecasts or adjust by product, store, channel or group, including planned promotions and events."),
-    ("Targets and new products", "Growth percentages, unit or revenue targets across selected products, and new products forecast from similar ones."),
-    ("Forecast accuracy and bias", "Error and bias by month, with past forecast versions kept so predictions can be compared with what sold."),
-    ("Wholesale forecast reconciliation", "Finds wholesale demand parked on dates that passed without a sale and suggests where to move it. On request."),
+FEATURES = [  # what Flieber does: software and specialists together (Fabricio, Nov 30)
+    ("Your context, read by AI", "AI reads sales, inventory, promotions, plans, notes and what the web says about your brand. Your Flieber specialists add what lives in people’s heads."),
+    ("History corrected, never hidden", "Stockouts, spikes and one-offs are corrected so the forecast reflects real demand, with the originals kept and flagged for your review."),
+    ("The best model for each product", "Proprietary and industry-standard models tested on your own sales, store by store, and rechecked as your sales change."),
+    ("Specialized tools for special cases", "New products forecast from the closest matches in your portfolio, found across 8 parameters, and wholesale orders on past dates reconciled."),
+    ("Drift watched, noise cut", "Approved forecasts compared with what sells and with the models’ new view. Alerts reach you only when something needs your review."),
+    ("Your knowledge, logged and reversible", "Promotions, launches and targets added by product, store, channel or group. Every change logged with who and why, and undone in one click."),
+    ("Accuracy you can check", "Error and bias by month against saved forecast versions, and analyses of whether reviews improved the forecast, on request."),
+    ("Specialists who keep it right", "Your Flieber specialists keep products and settings current, flag forecasts that look wrong and, on Core and Full, review them with your team."),
 ]
 
 WK = [52, 55, 50, 58, 61, 57, 63, 60, 0, 0, 0, 62, 66, 64, 128, 63, 67, 65, 70, 68]
@@ -371,14 +373,32 @@ def drift_view() -> str:
 
 
 DF_FAQ = [
+    ("What data does the forecast use?",
+     "Everything your business knows: sales from every channel, inventory, purchase and transfer orders, ads and promotions through native or assisted integrations, plus the spreadsheets, decks and notes your team shares and what the web says about your brand. AI reads it all and brings what matters into the forecast."),
     ("Which models does Flieber use?",
      "A mix of Flieber’s proprietary models, Flieber AI and Flieber AI Blend, developed with Nixtla, and industry-standard models such as Amazon Chronos 2, Google TimesFM, Meta Prophet, ARIMA, Seasonal ARIMA, Croston and exponential smoothing. Each is tested on your own sales, and each product and store uses the one with the lowest error."),
-    ("Can we use our own forecasts?",
-     "Yes. Import your own forecasts or adjust any product, store, channel or group, and every change is logged with who made it and why."),
+    ("How accurate is it?",
+     "Flieber’s proprietary models are 36% more accurate than our previous portfolio of 16 forecasting models, tested on 46,000 products. For your own catalog, error and bias are tracked every month against saved forecast versions, so you can see how the forecast performs."),
+    ("What happens when a product ran out of stock?",
+     "The weeks it was out of stock are corrected to the level before and after, so the forecast isn’t pulled down by sales you couldn’t make. The original history stays visible, and each correction is flagged for your review."),
+    ("How do promotions and events get in?",
+     "Add an event for the period it covers, such as a holiday promotion or an ad campaign, by product, store, channel or group. You can do it on screen, in plain language from Claude or through your Flieber specialists."),
     ("What about products with no sales history?",
      "Flieber has a tool built to find proxy products in your own portfolio: it weighs 8 parameters to find the closest matches. New products are forecast from those matches, or from a curve you set, until they have enough history of their own."),
+    ("How is wholesale handled?",
+     "Wholesale gets its own forecast, store by store, next to your other channels. When wholesale demand sits on dates that passed without an order, Flieber finds it and suggests where to move it."),
+    ("What is drift, and why does it matter?",
+     "Drift is the gap that opens after you approve a forecast. Flieber watches two: between what was approved and what is actually selling, and between what was approved and what the models now forecast. Either one flags the product early, so you can correct course before a full accuracy review."),
+    ("Will I get flooded with alerts?",
+     "No. Flieber cuts the noise and brings you only the products that need a decision, such as a forecast that drifted or one that needs a first approval. Everything on track stays out of your way."),
+    ("Can we use our own forecasts or adjust Flieber’s?",
+     "Yes. Import your own forecasts or adjust any product, store, channel or group. Every change is logged with who made it, when and why, and any change can be undone in one click."),
     ("Do I have to approve every forecast?",
      "Your team approves the forecast before it drives purchase plans. After that, Flieber monitors drift and flags the product when it appears, so you decide whether to keep the forecast or update it."),
+    ("What do my Flieber specialists do in demand forecasting?",
+     "On every plan, they keep your products, stores and settings current, flag forecasts that look wrong and review drift once you approve. On Core and Full, they also review forecasts with your team every cycle and in your S&amp;OP meetings."),
+    ("Can I ask Claude about my forecast?",
+     "Yes. Connect Claude to your Flieber and ask why a forecast changed or add a promotion in plain language. Changes made from Claude are logged like any other and can be undone."),
 ]
 
 
@@ -405,7 +425,7 @@ def df_main() -> str:
         <div>
           <span class="kicker">Product · Demand forecasting</span>
           <h1 class="h1" id="df-title">Forecast what would have sold, not just what did</h1>
-          <p class="lead">Stockouts, one-off spikes and promotions distort sales history. Flieber corrects them, tests every model in its library on your own sales and adds the context your team knows. Your Flieber specialists keep it right as your business changes, and your team approves every forecast.</p>
+          <p class="lead">Your forecast starts from everything your business knows, read by AI: sales corrected for stockouts and spikes, your team’s plans and what the web says about your brand. Each product and store gets the model that fits it, specialized tools handle new products and wholesale, and once you approve, drift is watched so only what needs your review reaches you.</p>
           <div class="pv-actions">
             <a class="btn btn-primary" href="{BOOK}">Talk to a specialist {ARROW}</a>
             <a class="pv-alt" href="#how-it-works">See how it works</a>
@@ -419,8 +439,8 @@ def df_main() -> str:
     </section>
 
 {then_now("From one model and a spreadsheet to a forecast that learns", "tn-title",
-          ["One model for every product", "Adjusted by hand in spreadsheets", "Accuracy checked once a month, if at all"],
-          ["Every model tested on your own sales, store by store", "Your team’s context added as it happens, every change logged", "Drift watched every week after you approve"])}
+          ["Sales history only, distorted by stockouts and spikes", "One model and a spreadsheet for every product", "New products and wholesale guessed by hand", "Accuracy checked once a month, alerts for everything or nothing"],
+          ["Every source read by AI, from corrected sales to plans and the web", "The best model for each product and store, rechecked as sales change", "Specialized tools for new products and wholesale", "Drift watched after approval, with alerts only for what needs your review"])}
 
     <section class="section section-soft" id="how-it-works" aria-labelledby="steps-title">
       <div class="wrap">
@@ -452,7 +472,7 @@ def df_main() -> str:
 
     <section class="section" id="your-call" aria-labelledby="call-title">
       <div class="wrap">
-{head("Your team keeps every call", "Every change visible, every change yours", "call-title", "Your team and your specialists work on the same forecast. Change it on screen or ask from Claude, and every change shows who made it, when and why.")}
+{head("Your team keeps every call", "Every change visible, every change reversible", "call-title", "Your team and your Flieber specialists work on the same forecast. Change it on screen or ask from Claude: every change shows who made it, when and why, and any change can be undone in one click.")}
         <div class="pv-2 reveal-stagger">
           <div>{changes_view()}<p class="pv-demo">{DEMO_NOTE}</p></div>
           <div>{claude_view()}<p class="pv-demo">{DEMO_NOTE}</p></div>
@@ -466,7 +486,7 @@ def df_main() -> str:
 
     <section class="section" id="your-specialists" aria-labelledby="spec-title">
       <div class="wrap">
-{head("Your specialists", "What your specialists do, plan by plan", "spec-title")}
+{head("Your Flieber specialists", "What your Flieber specialists do, plan by plan", "spec-title")}
         <div class="pv-3 pv-row pv-span2 reveal-stagger">
 {plans}
         </div>
@@ -476,7 +496,7 @@ def df_main() -> str:
 
     <section class="section section-soft" id="features" aria-labelledby="feat-title">
       <div class="wrap">
-{head("Features", "What’s included", "feat-title")}
+{head("What Flieber does", "Software and specialists, working on your forecast", "feat-title")}
         <div class="pv-feats reveal">
 {feats}
         </div>
@@ -581,7 +601,7 @@ def cards_section(sid, kicker, h2, hid, lead, items, soft=False, after="") -> st
 def tail(plans, features, faq, final_h2, soft_first=False) -> str:
     feats = "\n".join(f'            <div class="pv-feat"><b>{t}</b><span>{b}</span></div>' for t, b in features)
     a, b = ("section section-soft", "section") if soft_first else ("section", "section section-soft")
-    return f'''{cards_section("your-specialists", "Your specialists", "What your specialists do, plan by plan", "spec-title", "", plans, soft=soft_first,
+    return f'''{cards_section("your-specialists", "Your Flieber specialists", "What your Flieber specialists do, plan by plan", "spec-title", "", plans, soft=soft_first,
                       after='\n        <p class="pv-cite"><a href="../../pricing/#plans">Compare the plans</a></p>')}
 
     <section class="{b}" id="features" aria-labelledby="feat-title">
@@ -713,7 +733,7 @@ IF_TAILOR = [
 ]
 
 IF_PLANS = [
-    ("Lite", "Your specialists keep lead times, safety stock and settings current, fill gaps in the data and flag the products at risk before they reach you."),
+    ("Lite", "Your Flieber specialists keep lead times, safety stock and settings current, fill gaps in the data and flag the products at risk before they reach you."),
     ("Core", "Everything in Lite, plus the biggest risks walked through with your team in every weekly session and in your S&amp;OP meetings."),
     ("Full", "Everything in Core, with the purchases and transfers you approve followed through to suppliers, freight and your warehouses."),
 ]
@@ -729,7 +749,7 @@ IF_FAQ = [
     ("Which locations does Flieber cover?",
      "Every location in your supply chain that Flieber can see: origin and regional warehouses, 3PLs, Amazon fulfillment centers and the channels they serve, connected through native or assisted integrations."),
     ("What happens when data is missing?",
-     "Flieber flags it. Missing lead times or safety stock are filled by the rules you agree with your specialists, and anything that needs a decision is left for your review."),
+     "Flieber flags it. Missing lead times or safety stock are filled by the rules you agree with your Flieber specialists, and anything that needs a decision is left for your review."),
     ("Can we test a change before acting on it?",
      "Yes. Add a purchase, delay a shipment or raise demand for a period, and see the effect on projected stock before anything is committed."),
     ("Does it handle backorders and preorders?",
@@ -832,7 +852,7 @@ RP_TAILOR = [
 ]
 
 RP_PLANS = [
-    ("Lite", "Your specialists keep lead times, MOQs, case packs and buying rules current, so every plan Flieber drafts starts from the right settings."),
+    ("Lite", "Your Flieber specialists keep lead times, MOQs, case packs and buying rules current, so every plan Flieber drafts starts from the right settings."),
     ("Core", "Everything in Lite, plus purchase and replenishment plans built with your team every week and approved plans turned into purchase-order files."),
     ("Full", "Everything in Core, with the orders you approve placed and followed with suppliers, forwarders and your warehouse until they arrive."),
 ]
@@ -849,7 +869,7 @@ RP_FEATURES = [
 
 RP_FAQ = [
     ("Does Flieber send orders without us?",
-     "No. Flieber drafts the plans and your team approves every order. On Full, your specialists place the orders you approve and follow them through."),
+     "No. Flieber drafts the plans and your team approves every order. On Full, your Flieber specialists place the orders you approve and follow them through."),
     ("Can it handle combined MOQs and containers?",
      "Yes. Minimums can be combined across products, and orders are fitted to case packs, cartons, pallets and container capacity, with price breaks and freight weighed in."),
     ("Can we plan within a cash budget?",
@@ -917,7 +937,7 @@ def wf_mcp_view() -> str:
 
 
 WF_PLANS = [
-    ("Lite", "Your specialists keep your workflows running as your systems change, and follow every failed sync or missed step until it’s fixed."),
+    ("Lite", "Your Flieber specialists keep your workflows running as your systems change, and follow every failed sync or missed step until it’s fixed."),
     ("Core", "Everything in Lite, plus new workflows designed with your team every week, starting with the ones that save the most time."),
     ("Full", "Everything in Core, plus workflow automations for execution, from purchase orders and freight to logistics to your warehouse."),
 ]
@@ -938,7 +958,7 @@ WF_FAQ = [
     ("Which systems can workflows reach?",
      "Your suppliers by email, file or Google Sheet, NetSuite, Amazon, your 3PL and warehouse systems, the tools your team uses for alerts, and any system with an MCP server."),
     ("Do we need to build the workflows ourselves?",
-     "No. Describe the job in plain language. Your specialists help design the workflows that save your team the most time and keep them running as your systems change."),
+     "No. Describe the job in plain language. Your Flieber specialists help design the workflows that save your team the most time and keep them running as your systems change."),
 ]
 
 
@@ -996,7 +1016,7 @@ FEAT_OVERRIDE = {  # title: (new title, new description)
     "Reports and dashboards": ("Answers on demand",
         "Ask for sales by product and channel, inventory value, projected revenue or forecast performance in plain language, and get the answer, with live alerts and scheduled delivery."),
     "Cross-channel SKU mapping": ("Cross-channel SKU mapping",
-        "Listings matched across channels to one product automatically, so every channel plans as one. Your specialists keep the matches current."),
+        "Listings matched across channels to one product automatically, so every channel plans as one. Your Flieber specialists keep the matches current."),
     "Product configuration and classification": ("Products ranked by what matters",
         "Status, attributes, costs, prices and packaging units, with ABCD tiers by sales, units or profit on your thresholds, so attention goes where it pays."),
     "Supply chain map": ("Supply chain map",
@@ -1004,7 +1024,7 @@ FEAT_OVERRIDE = {  # title: (new title, new description)
     "Forecast overrides and uploads": ("Your team’s knowledge in the forecast",
         "Add what no system knows, a retailer’s promotion, a launch, a target, by product, store, channel or group, or import your own forecasts. Every change logged with who and why."),
     "Planning parameters": ("Planning rules",
-        "Safety stock, target cover, overstock thresholds, lead times and order frequency, written as rules for products, categories and channels and kept current by your specialists."),
+        "Safety stock, target cover, overstock thresholds, lead times and order frequency, written as rules for products, categories and channels and kept current by your Flieber specialists."),
     "Organizations and users": ("Organizations and users",
         "Manage several organizations from one place, with unlimited users and Admin and Member roles."),
     "AI demand forecasts": ("AI demand forecasts",
@@ -1034,7 +1054,7 @@ GROUP_TEXT = {  # id: (label, h2, lead, link)
     "workflows": ("Workflows", "From approved decision to done",
                   "Approved decisions carried into suppliers, ERPs, Amazon, 3PLs and your own tools, with approval wherever you want it.", "product/workflows/"),
     "access": ("Ways to work", "Use it your way",
-               "Your team and your specialists work in the same platform, on screen, in plain language or from the AI tools you already use.", None),
+               "Your team and your Flieber specialists work in the same platform, on screen, in plain language or from the AI tools you already use.", None),
 }
 
 FAQ_DROP = {"Can I buy only the data layer?"}
@@ -1104,7 +1124,7 @@ def features_main():
         <div class="section-head" style="margin-bottom:0">
           <span class="kicker">Features</span>
           <h1 class="h1" id="features-title">Everything your Flieber platform does</h1>
-          <p class="lead">Your Flieber is tailored to your brand, and it starts from the same foundation as every other: your data and context, four modules and the ways your team and your AI tools work with them. Your specialists set it up around how you operate and keep it right as your business changes.</p>
+          <p class="lead">Your Flieber is tailored to your brand, and it starts from the same foundation as every other: your data and context, four modules and the ways your team and your AI tools work with them. Your Flieber specialists set it up around how you operate and keep it right as your business changes.</p>
           <div class="pv-actions">
             <a class="btn btn-primary" href="{BOOK}">Talk to a specialist {ARROW}</a>
             <a class="pv-alt" href="#capabilities">Jump to the capabilities</a>
@@ -1159,13 +1179,13 @@ def features_main():
     <section class="section" id="control-and-approval" aria-labelledby="approval-title">
       <div class="wrap">
 {head("Approval", "Your team decides. Flieber prepares the work", "approval-title")}
-        <p class="feat-approval">Every change Flieber makes, in Flieber or in your other systems, waits for your team’s approval by default: you see a preview and confirm. When you ask for a change in a conversation, Flieber always shows the preview first. For scheduled workflows you choose: let a weekly export or a data update run on its own, and keep approval on purchase orders. Your specialists review plans with your team before money goes out, and nothing they prepare moves without your approval.</p>
+        <p class="feat-approval">Every change Flieber makes, in Flieber or in your other systems, waits for your team’s approval by default: you see a preview and confirm. When you ask for a change in a conversation, Flieber always shows the preview first. For scheduled workflows you choose: let a weekly export or a data update run on its own, and keep approval on purchase orders. Your Flieber specialists review plans with your team before money goes out, and nothing they prepare moves without your approval.</p>
       </div>
     </section>
 
     <section class="section section-soft" id="examples" aria-labelledby="examples-title">
       <div class="wrap">
-{head("Examples", "What Flieber can do, whoever asks", "examples-title", "Requests brands run every day. Your team can ask Flieber directly, or your specialists can set them up for you. Each one uses the features above.")}
+{head("Examples", "What Flieber can do, whoever asks", "examples-title", "Requests brands run every day. Your team can ask Flieber directly, or your Flieber specialists can set them up for you. Each one uses the features above.")}
         <ol class="feat-examples reveal">
 {examples}
         </ol>
@@ -1195,61 +1215,61 @@ UC = {
         lead="Keep FBA stocked without living in Seller Central. Flieber forecasts your Amazon demand, drafts what to send from your warehouses and 3PLs, creates the inbound shipments once you approve and follows them to delivery.",
         then=["Seller Central checked product by product", "Transfers rebuilt in a spreadsheet every week", "Shipments created and chased by hand"],
         now=["Amazon demand forecast from history corrected for stockouts", "Transfers drafted every cycle within case packs and lead times", "Inbound shipments created from the approved plan and followed to delivery"],
-        spec="Your specialists keep your FBA rules, case packs and lead times current, and on Core and Full review the weekly transfers with your team."),
+        spec="Your Flieber specialists keep your FBA rules, case packs and lead times current, and on Core and Full review the weekly transfers with your team."),
     "claude-amazon-shopify-inventory": dict(
         h1="Ask Claude about your Amazon and Shopify inventory",
-        lead="Ask Claude what’s running low, what to reorder and what a decision does to cash, and get answers from your Flieber: current data, mapped across Amazon, Shopify and every other channel. Your team can ask, and so can your specialists. ChatGPT and other AI tools connected through MCP work the same way.",
+        lead="Ask Claude what’s running low, what to reorder and what a decision does to cash, and get answers from your Flieber: current data, mapped across Amazon, Shopify and every other channel. Your team can ask, and so can your Flieber specialists. ChatGPT and other AI tools connected through MCP work the same way.",
         then=["Exports from each channel pasted into a chat", "Answers built on data nobody mapped or checked", "Every action carried out by hand afterwards"],
         now=["Claude connected to your Flieber once, with no code", "Answers from current data, mapped across every channel", "Purchase orders or FBA shipments requested in the chat, under your approval rules"],
         points={0: "Connect once through Flieber’s MCP server, with no code", 1: "Claude works from data mapped across every channel, not raw exports"},
         faq={1: ("How long does it take to connect?", "A few minutes. The steps are on the MCP page.")},
-        spec="Your specialists use the same connection to prepare plans and answers for your team, so everyone works from the same platform."),
+        spec="Your Flieber specialists use the same connection to prepare plans and answers for your team, so everyone works from the same platform."),
     "shopify-inventory-forecasting": dict(
         lead="Shopify sales rarely tell the whole story. Flieber forecasts each Shopify product together with Amazon, wholesale and every other channel drawing on the same stock, and flags where you’ll run out while there’s still time to act.",
         then=["Shopify planned on its own, apart from Amazon and wholesale", "Forecasts pulled down by past stockouts", "Regional stock split by guesswork"],
         now=["Shopify forecast with every channel drawing on the same stock", "History corrected for stockouts and promotions", "One store routed into regional markets, each with its own warehouse"],
         points={0: "One-click native Shopify connection"},
         faq={0: ("Does Flieber connect natively to Shopify?", "Yes, with a one-click native connection.")},
-        spec="Your specialists keep your Shopify mapping, regions and warehouses current, and review the biggest risks with your team."),
+        spec="Your Flieber specialists keep your Shopify mapping, regions and warehouses current, and review the biggest risks with your team."),
     "kits-and-bundles": dict(
         then=["Bundle sales tracked apart from their components", "Components running out without warning", "Assembly planned by hand"],
         now=["Bundle demand converted into component needs automatically", "Each component planned with its own demand plus the bundles’", "Components bought, finished goods transferred"],
-        spec="Your specialists map your bundles to their components and keep them current as your catalog changes."),
+        spec="Your Flieber specialists map your bundles to their components and keep them current as your catalog changes."),
     "wholesale-edi-demand-planning": dict(
         lead="Wholesale orders arrive in large, irregular batches that can drain the stock your DTC and marketplace channels depend on. Flieber plans wholesale in the same plan as every other channel, so you see what each order does to the rest of your stock.",
         then=["Wholesale orders in a separate spreadsheet", "Big orders draining DTC and Amazon stock by surprise", "Wholesale forecasts never checked against what shipped"],
         now=["Wholesale in the same plan as every other channel", "Wholesale orders counted as allocated, so no channel plans on promised units", "Forecasts reconciled against what actually shipped"],
         points={0: "Bring in wholesale orders through Google Sheets, file uploads or SPS Commerce EDI, an assisted integration"},
-        faq={0: ("Does Flieber connect to SPS Commerce?", "Yes, as an assisted integration your specialists set up.")},
-        spec="Your specialists set up your wholesale feeds and review big orders with your team before they put other channels at risk."),
+        faq={0: ("Does Flieber connect to SPS Commerce?", "Yes, as an assisted integration your Flieber specialists set up.")},
+        spec="Your Flieber specialists set up your wholesale feeds and review big orders with your team before they put other channels at risk."),
     "multi-warehouse-3pl-inventory": dict(
         then=["Each warehouse planned in its own sheet", "Transfers that fix one location and break another", "Orders split across warehouses by guesswork"],
         now=["Stock projected for every warehouse and 3PL in one plan", "Transfers checked against the origin before they’re suggested", "Orders routed to the regions or warehouses you choose"],
         points={0: "Connect 3PLs such as ShipBob, ShipHero and Extensiv through assisted integrations"},
         faq={0: ("Which 3PLs does Flieber connect to?", "More than 20, including ShipBob, ShipHero, Extensiv, Flexport and ShipMonk, as assisted integrations. The full list is on the integrations page.")},
-        spec="Your specialists connect your 3PLs, keep routes and lead times current, and on Full follow logistics through to the warehouse."),
+        spec="Your Flieber specialists connect your 3PLs, keep routes and lead times current, and on Full follow logistics through to the warehouse."),
     "purchase-order-automation": dict(
         lead="Flieber drafts what to buy from each supplier, with MOQs, case packs and lead times applied, and once you approve, sends the purchase orders where they need to go: your ERP, or straight to the supplier in their own format.",
         then=["Purchase orders rebuilt from a spreadsheet every cycle", "Retyped into the ERP and each supplier’s portal", "Approvals chased by email"],
         now=["Purchase orders drafted by supplier and date, with costs", "Approved orders sent to your ERP or each supplier in their own format", "Every order follows your approval rules"],
         points={1: "Push approved purchase orders into NetSuite, or into other ERPs through assisted integrations"},
         faq={1: ("Which ERPs does Flieber push purchase orders into?", "NetSuite, and other ERPs through assisted integrations.")},
-        spec="On Core, approved plans are turned into purchase-order files. On Full, your specialists place the orders you approve and follow up with suppliers."),
+        spec="On Core, approved plans are turned into purchase-order files. On Full, your Flieber specialists place the orders you approve and follow up with suppliers."),
     "ai-demand-forecasting": dict(
         lead="When a product stocks out, its sales history shows what you sold, not what you could have sold. Flieber corrects history for stockouts, spikes and promotions, then tests proprietary and industry-standard models on your own sales for each product and channel.",
         then=["History pulled down by stockouts and spikes", "One model for every product", "Accuracy checked once a month, if at all"],
         now=["History corrected, with actual sales kept visible", "The best model for each product and store", "Accuracy, bias and drift tracked every cycle"],
         points={3: "Your team’s knowledge added for promotions, launches and targets"},
         faq={0: ("How accurate are Flieber’s forecasts?", "Flieber’s proprietary models were developed with Nixtla and are 36% more accurate than our previous portfolio of 16 forecasting models, tested on 46,000 products. Each product and store uses whichever model, proprietary or industry standard, has the lowest error on your own sales.")},
-        spec="Your specialists review forecast drift once you approve and, on Core and Full, review forecasts with your team every cycle."),
+        spec="Your Flieber specialists review forecast drift once you approve and, on Core and Full, review forecasts with your team every cycle."),
     "moq-container-planning": dict(
         then=["Minimums and case packs applied by hand", "Containers filled by trial and error", "Budget checked after the order is built"],
         now=["MOQs and case packs applied to every recommendation", "Orders fitted to container capacity", "Quantities fitted to budget and cash before you approve"],
-        spec="Your specialists keep supplier minimums, case packs and container rules current, combined across products where your suppliers allow."),
+        spec="Your Flieber specialists keep supplier minimums, case packs and container rules current, combined across products where your suppliers allow."),
     "backorders-preorders": dict(
         then=["Backorders tracked outside the plan", "Reorders that ignore units already sold", "Preorders planned by hand"],
         now=["Backorder demand counted in inventory and replenishment", "Reorders that cover what’s already sold", "Preorders planned against incoming stock"],
-        spec="Your specialists set backorder rules by product and store with your team and keep them current."),
+        spec="Your Flieber specialists set backorder rules by product and store with your team and keep them current."),
 }
 
 MOD_LINK = {"data-layer": ("../../features/#data-layer", "Data and context", "Every channel, warehouse and supplier reconciled, plus the context your team and the web add."),
@@ -1304,10 +1324,10 @@ def uc_main(u) -> str:
             <span class="kicker">Ask it</span>
             <h2 class="h2" style="margin-top:20px">Whoever asks</h2>
             <div class="df-view df-chat" style="margin-top:28px">
-              <div class="df-view-h"><b>Ask Flieber</b><small>in Flieber, Slack or Claude · your team or your specialists</small></div>
+              <div class="df-view-h"><b>Ask Flieber</b><small>in Flieber, Slack or Claude · your team or your Flieber specialists</small></div>
 {asks}
             </div>
-            <div class="pv-spec"><b>Your specialists</b><p>{spec_text(x)}</p><a class="pv-alt" href="../../pricing/#plans">Compare the plans</a></div>
+            <div class="pv-spec"><b>Your Flieber specialists</b><p>{spec_text(x)}</p><a class="pv-alt" href="../../pricing/#plans">Compare the plans</a></div>
           </div>
         </div>
       </div>
@@ -1368,8 +1388,8 @@ INTEG_AVAIL = {
     "shopify": "Native, one click, through OAuth.",
     "walmart": "Native, one click.",
     "tiktok-shop": "Native, one click.",
-    "netsuite": "Assisted, set up by your specialists.",
-    "sps-commerce": "Assisted, set up by your specialists.",
+    "netsuite": "Assisted, set up by your Flieber specialists.",
+    "sps-commerce": "Assisted, set up by your Flieber specialists.",
 }
 
 
@@ -1471,7 +1491,7 @@ def integrations_index():
           </div>
         </div>
         <div class="int-block" id="assisted">
-          <div class="int-block-head"><h3 class="h3">Assisted integrations</h3><p>Set up and kept running by your specialists, with data modeling and AI-based mapping.</p></div>
+          <div class="int-block-head"><h3 class="h3">Assisted integrations</h3><p>Set up and kept running by your Flieber specialists, with data modeling and AI-based mapping.</p></div>
 {chr(10).join(cats)}
         </div>
         <div class="int-none" hidden>
@@ -1499,7 +1519,7 @@ def integration_page(x):
     uses = "\n".join(f'          <a class="pv-card pv-link" href="../../use-cases/{s}/"><h3>{_esc(uc[s]["name"])} {ARROW}</h3></a>' for s in x["uses"])
     kind = "native, one-click" if x["native"] else "assisted"
     faq = [(f"Is the {name} integration native?",
-            f"Yes. {INTEG_AVAIL[x['slug']]}" if x["native"] else f"No. It’s an assisted integration, set up and kept running by your specialists."),
+            f"Yes. {INTEG_AVAIL[x['slug']]}" if x["native"] else f"No. It’s an assisted integration, set up and kept running by your Flieber specialists."),
            (f"What does Flieber do with {name} data?",
             f"It reads {reads[0].lower() + reads[1:]}" + (f" and sends {sends[0].lower() + sends[1:]}, on your approval." if sends else ".")
             + f" AI brings what matters from {name} into your forecasts, plans and alerts, together with every other channel, warehouse and supplier you use.")]

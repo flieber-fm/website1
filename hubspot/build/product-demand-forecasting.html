@@ -1986,6 +1986,14 @@ a.int-tile:hover { border-color: var(--black); }
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "What data does the forecast use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Everything your business knows: sales from every channel, inventory, purchase and transfer orders, ads and promotions through native or assisted integrations, plus the spreadsheets, decks and notes your team shares and what the web says about your brand. AI reads it all and brings what matters into the forecast."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Which models does Flieber use?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -1994,10 +2002,26 @@ a.int-tile:hover { border-color: var(--black); }
         },
         {
           "@type": "Question",
-          "name": "Can we use our own forecasts?",
+          "name": "How accurate is it?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Import your own forecasts or adjust any product, store, channel or group, and every change is logged with who made it and why."
+            "text": "Flieber’s proprietary models are 36% more accurate than our previous portfolio of 16 forecasting models, tested on 46,000 products. For your own catalog, error and bias are tracked every month against saved forecast versions, so you can see how the forecast performs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens when a product ran out of stock?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The weeks it was out of stock are corrected to the level before and after, so the forecast isn’t pulled down by sales you couldn’t make. The original history stays visible, and each correction is flagged for your review."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do promotions and events get in?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Add an event for the period it covers, such as a holiday promotion or an ad campaign, by product, store, channel or group. You can do it on screen, in plain language from Claude or through your Flieber specialists."
           }
         },
         {
@@ -2010,10 +2034,58 @@ a.int-tile:hover { border-color: var(--black); }
         },
         {
           "@type": "Question",
+          "name": "How is wholesale handled?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wholesale gets its own forecast, store by store, next to your other channels. When wholesale demand sits on dates that passed without an order, Flieber finds it and suggests where to move it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is drift, and why does it matter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Drift is the gap that opens after you approve a forecast. Flieber watches two: between what was approved and what is actually selling, and between what was approved and what the models now forecast. Either one flags the product early, so you can correct course before a full accuracy review."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will I get flooded with alerts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Flieber cuts the noise and brings you only the products that need a decision, such as a forecast that drifted or one that needs a first approval. Everything on track stays out of your way."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can we use our own forecasts or adjust Flieber’s?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Import your own forecasts or adjust any product, store, channel or group. Every change is logged with who made it, when and why, and any change can be undone in one click."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Do I have to approve every forecast?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Your team approves the forecast before it drives purchase plans. After that, Flieber monitors drift and flags the product when it appears, so you decide whether to keep the forecast or update it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do my Flieber specialists do in demand forecasting?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On every plan, they keep your products, stores and settings current, flag forecasts that look wrong and review drift once you approve. On Core and Full, they also review forecasts with your team every cycle and in your S&OP meetings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I ask Claude about my forecast?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Connect Claude to your Flieber and ask why a forecast changed or add a promotion in plain language. Changes made from Claude are logged like any other and can be undone."
           }
         }
       ]
@@ -2079,7 +2151,7 @@ a.int-tile:hover { border-color: var(--black); }
         <div>
           <span class="kicker">Product · Demand forecasting</span>
           <h1 class="h1" id="df-title">Forecast what would have sold, not just what did</h1>
-          <p class="lead">Stockouts, one-off spikes and promotions distort sales history. Flieber corrects them, tests every model in its library on your own sales and adds the context your team knows. Your Flieber specialists keep it right as your business changes, and your team approves every forecast.</p>
+          <p class="lead">Your forecast starts from everything your business knows, read by AI: sales corrected for stockouts and spikes, your team’s plans and what the web says about your brand. Each product and store gets the model that fits it, specialized tools handle new products and wholesale, and once you approve, drift is watched so only what needs your review reaches you.</p>
           <div class="pv-actions">
             <a class="btn btn-primary" href="https://www.flieber.com/book-a-demo">Talk to a specialist <span class="arrow" aria-hidden="true">→</span></a>
             <a class="pv-alt" href="#how-it-works">See how it works</a>
@@ -2100,8 +2172,8 @@ a.int-tile:hover { border-color: var(--black); }
           <h2 class="h2" id="tn-title" style="margin-top:20px">From one model and a spreadsheet to a forecast that learns</h2>
         </div>
         <div class="pv-tn reveal-stagger">
-          <div class="pv-tn-old"><p class="pv-tn-h">The old way</p><ul><li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="1.6"/></svg><span>One model for every product</span></li><li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="1.6"/></svg><span>Adjusted by hand in spreadsheets</span></li><li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="1.6"/></svg><span>Accuracy checked once a month, if at all</span></li></ul></div>
-          <div class="pv-tn-new"><p class="pv-tn-h">Your Flieber</p><ul><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.3l3.2 3.2L13 4.7" stroke="currentColor" stroke-width="1.7"/></svg><span>Every model tested on your own sales, store by store</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.3l3.2 3.2L13 4.7" stroke="currentColor" stroke-width="1.7"/></svg><span>Your team’s context added as it happens, every change logged</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.3l3.2 3.2L13 4.7" stroke="currentColor" stroke-width="1.7"/></svg><span>Drift watched every week after you approve</span></li></ul></div>
+          <div class="pv-tn-old"><p class="pv-tn-h">The old way</p><ul><li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="1.6"/></svg><span>Sales history only, distorted by stockouts and spikes</span></li><li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="1.6"/></svg><span>One model and a spreadsheet for every product</span></li><li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="1.6"/></svg><span>New products and wholesale guessed by hand</span></li><li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="1.6"/></svg><span>Accuracy checked once a month, alerts for everything or nothing</span></li></ul></div>
+          <div class="pv-tn-new"><p class="pv-tn-h">Your Flieber</p><ul><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.3l3.2 3.2L13 4.7" stroke="currentColor" stroke-width="1.7"/></svg><span>Every source read by AI, from corrected sales to plans and the web</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.3l3.2 3.2L13 4.7" stroke="currentColor" stroke-width="1.7"/></svg><span>The best model for each product and store, rechecked as sales change</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.3l3.2 3.2L13 4.7" stroke="currentColor" stroke-width="1.7"/></svg><span>Specialized tools for new products and wholesale</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.3l3.2 3.2L13 4.7" stroke="currentColor" stroke-width="1.7"/></svg><span>Drift watched after approval, with alerts only for what needs your review</span></li></ul></div>
         </div>
       </div>
     </section>
@@ -2179,12 +2251,12 @@ a.int-tile:hover { border-color: var(--black); }
             <p>Forecasts follow how your catalog really works, such as style, color and size in apparel. New products are forecast from the closest matches in your portfolio until they have their own history.</p>
           </article>
           <article class="pv-card">
-            <h3>Every channel in one forecast</h3>
-            <p>Amazon, Shopify, Walmart and wholesale are forecast product by product and store by store, with wholesale demand reconciled when orders land on dates that passed.</p>
+            <h3>Each product and store on its own terms</h3>
+            <p>Amazon, Shopify, Walmart and wholesale each get their own forecast, product by product and store by store, rolled up into one plan, with wholesale orders on past dates reconciled.</p>
           </article>
           <article class="pv-card">
             <h3>Context without limits</h3>
-            <p>Marketing plans, cash, past decisions and what the web says about your brand and market go in with your data, so the forecast reflects how your business works.</p>
+            <p>AI reads marketing plans, cash, past decisions and what the web says about your brand and market, and finds what really moves your demand, beyond what your systems record.</p>
           </article>
         </div>
       </div>
@@ -2194,8 +2266,8 @@ a.int-tile:hover { border-color: var(--black); }
       <div class="wrap">
         <div class="section-head reveal">
           <span class="kicker">Your team keeps every call</span>
-          <h2 class="h2" id="call-title" style="margin-top:20px">Every change visible, every change yours</h2>
-          <p class="lead">Your team and your specialists work on the same forecast. Change it on screen or ask from Claude, and every change shows who made it, when and why.</p>
+          <h2 class="h2" id="call-title" style="margin-top:20px">Every change visible, every change reversible</h2>
+          <p class="lead">Your team and your Flieber specialists work on the same forecast. Change it on screen or ask from Claude: every change shows who made it, when and why, and any change can be undone in one click.</p>
         </div>
         <div class="pv-2 reveal-stagger">
           <div><div class="df-view">
@@ -2242,13 +2314,13 @@ a.int-tile:hover { border-color: var(--black); }
     <section class="section" id="your-specialists" aria-labelledby="spec-title">
       <div class="wrap">
         <div class="section-head reveal">
-          <span class="kicker">Your specialists</span>
-          <h2 class="h2" id="spec-title" style="margin-top:20px">What your specialists do, plan by plan</h2>
+          <span class="kicker">Your Flieber specialists</span>
+          <h2 class="h2" id="spec-title" style="margin-top:20px">What your Flieber specialists do, plan by plan</h2>
         </div>
         <div class="pv-3 pv-row pv-span2 reveal-stagger">
           <article class="pv-card">
             <h3>Lite</h3>
-            <p>Your specialists keep products, stores and settings current, flag forecasts that look wrong and review drift closely once you approve.</p>
+            <p>Your Flieber specialists keep products, stores and settings current, flag forecasts that look wrong and review drift closely once you approve.</p>
           </article>
           <article class="pv-card">
             <h3>Core</h3>
@@ -2266,16 +2338,18 @@ a.int-tile:hover { border-color: var(--black); }
     <section class="section section-soft" id="features" aria-labelledby="feat-title">
       <div class="wrap">
         <div class="section-head reveal">
-          <span class="kicker">Features</span>
-          <h2 class="h2" id="feat-title" style="margin-top:20px">What’s included</h2>
+          <span class="kicker">What Flieber does</span>
+          <h2 class="h2" id="feat-title" style="margin-top:20px">Software and specialists, working on your forecast</h2>
         </div>
         <div class="pv-feats reveal">
-            <div class="pv-feat"><b>AI demand forecasts</b><span>Product and channel forecasts across marketplaces, DTC and wholesale, built from corrected history and seasonality.</span></div>
-            <div class="pv-feat"><b>Sales history corrected for anomalies</b><span>Stockouts, spikes and promotions corrected, with actual sales shown next to the demand used for forecasting.</span></div>
-            <div class="pv-feat"><b>Your forecasts and adjustments</b><span>Import your own forecasts or adjust by product, store, channel or group, including planned promotions and events.</span></div>
-            <div class="pv-feat"><b>Targets and new products</b><span>Growth percentages, unit or revenue targets across selected products, and new products forecast from similar ones.</span></div>
-            <div class="pv-feat"><b>Forecast accuracy and bias</b><span>Error and bias by month, with past forecast versions kept so predictions can be compared with what sold.</span></div>
-            <div class="pv-feat"><b>Wholesale forecast reconciliation</b><span>Finds wholesale demand parked on dates that passed without a sale and suggests where to move it. On request.</span></div>
+            <div class="pv-feat"><b>Your context, read by AI</b><span>AI reads sales, inventory, promotions, plans, notes and what the web says about your brand. Your Flieber specialists add what lives in people’s heads.</span></div>
+            <div class="pv-feat"><b>History corrected, never hidden</b><span>Stockouts, spikes and one-offs are corrected so the forecast reflects real demand, with the originals kept and flagged for your review.</span></div>
+            <div class="pv-feat"><b>The best model for each product</b><span>Proprietary and industry-standard models tested on your own sales, store by store, and rechecked as your sales change.</span></div>
+            <div class="pv-feat"><b>Specialized tools for special cases</b><span>New products forecast from the closest matches in your portfolio, found across 8 parameters, and wholesale orders on past dates reconciled.</span></div>
+            <div class="pv-feat"><b>Drift watched, noise cut</b><span>Approved forecasts compared with what sells and with the models’ new view. Alerts reach you only when something needs your review.</span></div>
+            <div class="pv-feat"><b>Your knowledge, logged and reversible</b><span>Promotions, launches and targets added by product, store, channel or group. Every change logged with who and why, and undone in one click.</span></div>
+            <div class="pv-feat"><b>Accuracy you can check</b><span>Error and bias by month against saved forecast versions, and analyses of whether reviews improved the forecast, on request.</span></div>
+            <div class="pv-feat"><b>Specialists who keep it right</b><span>Your Flieber specialists keep products and settings current, flag forecasts that look wrong and, on Core and Full, review them with your team.</span></div>
         </div>
       </div>
     </section>
@@ -2288,20 +2362,56 @@ a.int-tile:hover { border-color: var(--black); }
         </div>
         <div class="faq reveal">
           <details>
+            <summary>What data does the forecast use?<span class="plus" aria-hidden="true"></span></summary>
+            <p>Everything your business knows: sales from every channel, inventory, purchase and transfer orders, ads and promotions through native or assisted integrations, plus the spreadsheets, decks and notes your team shares and what the web says about your brand. AI reads it all and brings what matters into the forecast.</p>
+          </details>
+          <details>
             <summary>Which models does Flieber use?<span class="plus" aria-hidden="true"></span></summary>
             <p>A mix of Flieber’s proprietary models, Flieber AI and Flieber AI Blend, developed with Nixtla, and industry-standard models such as Amazon Chronos 2, Google TimesFM, Meta Prophet, ARIMA, Seasonal ARIMA, Croston and exponential smoothing. Each is tested on your own sales, and each product and store uses the one with the lowest error.</p>
           </details>
           <details>
-            <summary>Can we use our own forecasts?<span class="plus" aria-hidden="true"></span></summary>
-            <p>Yes. Import your own forecasts or adjust any product, store, channel or group, and every change is logged with who made it and why.</p>
+            <summary>How accurate is it?<span class="plus" aria-hidden="true"></span></summary>
+            <p>Flieber’s proprietary models are 36% more accurate than our previous portfolio of 16 forecasting models, tested on 46,000 products. For your own catalog, error and bias are tracked every month against saved forecast versions, so you can see how the forecast performs.</p>
+          </details>
+          <details>
+            <summary>What happens when a product ran out of stock?<span class="plus" aria-hidden="true"></span></summary>
+            <p>The weeks it was out of stock are corrected to the level before and after, so the forecast isn’t pulled down by sales you couldn’t make. The original history stays visible, and each correction is flagged for your review.</p>
+          </details>
+          <details>
+            <summary>How do promotions and events get in?<span class="plus" aria-hidden="true"></span></summary>
+            <p>Add an event for the period it covers, such as a holiday promotion or an ad campaign, by product, store, channel or group. You can do it on screen, in plain language from Claude or through your Flieber specialists.</p>
           </details>
           <details>
             <summary>What about products with no sales history?<span class="plus" aria-hidden="true"></span></summary>
             <p>Flieber has a tool built to find proxy products in your own portfolio: it weighs 8 parameters to find the closest matches. New products are forecast from those matches, or from a curve you set, until they have enough history of their own.</p>
           </details>
           <details>
+            <summary>How is wholesale handled?<span class="plus" aria-hidden="true"></span></summary>
+            <p>Wholesale gets its own forecast, store by store, next to your other channels. When wholesale demand sits on dates that passed without an order, Flieber finds it and suggests where to move it.</p>
+          </details>
+          <details>
+            <summary>What is drift, and why does it matter?<span class="plus" aria-hidden="true"></span></summary>
+            <p>Drift is the gap that opens after you approve a forecast. Flieber watches two: between what was approved and what is actually selling, and between what was approved and what the models now forecast. Either one flags the product early, so you can correct course before a full accuracy review.</p>
+          </details>
+          <details>
+            <summary>Will I get flooded with alerts?<span class="plus" aria-hidden="true"></span></summary>
+            <p>No. Flieber cuts the noise and brings you only the products that need a decision, such as a forecast that drifted or one that needs a first approval. Everything on track stays out of your way.</p>
+          </details>
+          <details>
+            <summary>Can we use our own forecasts or adjust Flieber’s?<span class="plus" aria-hidden="true"></span></summary>
+            <p>Yes. Import your own forecasts or adjust any product, store, channel or group. Every change is logged with who made it, when and why, and any change can be undone in one click.</p>
+          </details>
+          <details>
             <summary>Do I have to approve every forecast?<span class="plus" aria-hidden="true"></span></summary>
             <p>Your team approves the forecast before it drives purchase plans. After that, Flieber monitors drift and flags the product when it appears, so you decide whether to keep the forecast or update it.</p>
+          </details>
+          <details>
+            <summary>What do my Flieber specialists do in demand forecasting?<span class="plus" aria-hidden="true"></span></summary>
+            <p>On every plan, they keep your products, stores and settings current, flag forecasts that look wrong and review drift once you approve. On Core and Full, they also review forecasts with your team every cycle and in your S&amp;OP meetings.</p>
+          </details>
+          <details>
+            <summary>Can I ask Claude about my forecast?<span class="plus" aria-hidden="true"></span></summary>
+            <p>Yes. Connect Claude to your Flieber and ask why a forecast changed or add a promotion in plain language. Changes made from Claude are logged like any other and can be undone.</p>
           </details>
         </div>
       </div>
