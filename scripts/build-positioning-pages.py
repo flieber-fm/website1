@@ -598,7 +598,7 @@ def cards_section(sid, kicker, h2, hid, lead, items, soft=False, after="") -> st
     </section>'''
 
 
-def tail(plans, features, faq, final_h2, soft_first=False) -> str:
+def tail(plans, features, faq, final_h2, soft_first=False, feat_h2="Software and specialists, working together") -> str:
     feats = "\n".join(f'            <div class="pv-feat"><b>{t}</b><span>{b}</span></div>' for t, b in features)
     a, b = ("section section-soft", "section") if soft_first else ("section", "section section-soft")
     return f'''{cards_section("your-specialists", "Your Flieber specialists", "What your Flieber specialists do, plan by plan", "spec-title", "", plans, soft=soft_first,
@@ -606,7 +606,7 @@ def tail(plans, features, faq, final_h2, soft_first=False) -> str:
 
     <section class="{b}" id="features" aria-labelledby="feat-title">
       <div class="wrap">
-{head("Features", "What’s included", "feat-title")}
+{head("What Flieber does", feat_h2, "feat-title")}
         <div class="pv-feats reveal">
 {feats}
         </div>
@@ -739,21 +739,39 @@ IF_PLANS = [
 ]
 
 IF_FEATURES = [
-    ("Inventory projections", "Stock by product, channel and location from on-hand, inbound and forecast demand, with days of cover and warehouse needs."),
-    ("Stockouts, overstock and lost sales", "Projected stockout dates, products below safety stock, excess inventory and the sales at stake."),
-    ("Backorders and preorders", "Backorder demand counted in inventory and replenishment, with settings by product and store, and plans for preorders."),
-    ("Inventory history and balances", "Snapshots and balances across every connected location, including inbound and in-transit stock."),
+    ("Your whole supply chain, modeled", "Factory, origin and regional warehouses, fulfillment centers and channels, with the lead time of every route between them."),
+    ("Everything that moves stock", "On-hand, inbound shipments, forecast demand, backorders and preorders, plus the promotions and campaigns your team plans."),
+    ("Gaps found and filled", "Missing lead times or safety stock flagged and filled by the rules you agreed, and anything that needs a decision left for your review."),
+    ("Only the risks that matter", "Stockouts, products below safety stock and overstock brought to you with the next action. Everything healthy stays out of your way."),
+    ("Scenarios before commitments", "Add a purchase, delay a shipment or raise demand for a promotion, and see projected stock and lost sales before money goes out."),
+    ("Your rules, built in", "Which stores get stock first, where to fall back when a location runs low and how backorders count, set once and applied every day."),
+    ("Every change logged and reversible", "Scenarios, settings and rules changed on screen or from Claude, each logged with who and why, and undone in one click."),
+    ("Specialists who keep it right", "Your Flieber specialists keep lead times and safety stock current, fill gaps and, on Core and Full, walk through the biggest risks with your team."),
 ]
 
 IF_FAQ = [
+    ("What data does the projection use?",
+     "On-hand stock at every location, inbound purchase and transfer orders, the demand forecast, backorders and preorders, plus the promotions, campaigns and context your team adds. AI brings what matters into the projection."),
     ("Which locations does Flieber cover?",
      "Every location in your supply chain that Flieber can see: origin and regional warehouses, 3PLs, Amazon fulfillment centers and the channels they serve, connected through native or assisted integrations."),
     ("What happens when data is missing?",
      "Flieber flags it. Missing lead times or safety stock are filled by the rules you agree with your Flieber specialists, and anything that needs a decision is left for your review."),
+    ("Will I get flooded with alerts?",
+     "No. Flieber cuts the noise and brings you only the products that need a decision, such as a stockout on the way or a product below safety stock, each with its next action. Healthy products stay out of your way."),
+    ("How are promotions and ad campaigns handled?",
+     "Add them as events for the period they cover, or test them as scenarios first. You see what they do to projected stock at every location before the campaign starts."),
     ("Can we test a change before acting on it?",
-     "Yes. Add a purchase, delay a shipment or raise demand for a period, and see the effect on projected stock before anything is committed."),
+     "Yes. Add a purchase, delay a shipment or raise demand for a period, and see the effect on projected stock before anything is committed. Every change is logged and can be undone."),
+    ("Does it show lost sales?",
+     "Yes. Projected stockout dates come with the sales at stake, so you can weigh what a late shipment or a missed transfer would cost."),
+    ("Does it recommend transfers between locations?",
+     "Yes. When one location runs low and another has stock, Flieber recommends the transfer, checking that it doesn’t create a new risk at the origin."),
     ("Does it handle backorders and preorders?",
      "Yes. Backorder demand counts in inventory and replenishment calculations, with settings by product and store, and products sold before they arrive have their own plans."),
+    ("What do my Flieber specialists do in inventory forecasting?",
+     "On every plan, they keep lead times, safety stock and settings current and fill gaps in the data. On Core and Full, they also walk through the biggest risks with your team every cycle and in your S&amp;OP meetings."),
+    ("Can I ask Claude about my stock?",
+     "Yes. Connect Claude to your Flieber and ask which products need replenishing, where stock runs out first or what a delay would do. Changes made from Claude are logged like any other."),
 ]
 
 
@@ -761,10 +779,10 @@ def if_main() -> str:
     decisions = chips(["Replenishments", "Transfers", "Advertising", "Promotions", "Cash flow"])
     return f'''  <main id="main">
 {hero("Product · Inventory forecasting", "See stockouts and overstock before they happen", "if-title",
-      "Flieber projects stock for every product at every location, from your supplier to every channel, using on-hand inventory, inbound shipments and forecast demand. Risks show up while there is still time to act, and your team decides what to do.", True)}
+      "Flieber projects stock for every product at every location, from your supplier to every channel, using everything that moves it: inbound shipments, forecast demand and the promotions and campaigns your team plans. Gaps in the data are flagged and filled by your rules, and only the risks that need a decision reach you.", True)}
 {then_now("From checking stock to being told where it matters", "tn-title",
-          ["Stock checked location by location in spreadsheets", "Missing lead times quietly breaking the numbers", "Problems found when the shelf is already empty"],
-          ["Stock projected for every product at every location, every day", "Gaps flagged and filled by the rules you agreed", "Risks brought to you while there’s still time to act"])}
+          ["Stock checked location by location in spreadsheets", "Missing lead times quietly breaking the numbers", "Promotions and campaigns planned without checking stock", "Problems found when the shelf is already empty"],
+          ["Stock projected for every product at every location, every day", "Gaps flagged and filled by the rules you agreed", "Promotions, campaigns and purchases tested against stock before you commit", "Only the risks that need a decision reach you, while there’s time to act"])}
 {split("how-it-works", "How it works", "Every product, at every location", "products-title",
        "Each product gets its days of cover, its status and the next action, location by location. Inventory sits at the center of every decision, from what to buy to what to promote.",
        if_products_view(), soft=True, extra=decisions)}
@@ -775,11 +793,11 @@ def if_main() -> str:
        "A missing lead time or safety stock quietly breaks a projection. Flieber flags each gap, fills it by the rules agreed with your team and leaves the rest for your review.",
        if_flags_view(), soft=True)}
 {split("scenarios", "Scenarios", "Test a change before you commit", "sc-title",
-       "Add a purchase, delay a shipment or raise demand for a promotion, and see what happens to projected stock before any money goes out. Every change is logged with who made it and why.",
+       "Add a purchase, delay a shipment or raise demand for a promotion, and see what happens to projected stock before any money goes out. Every change is logged with who made it and why, and can be undone in one click.",
        if_scenario_view(), flip=True)}
 {cards_section("tailored", "Tailored to your brand", "Built around how you operate", "tailor-title",
                "You don’t adapt to the software. Your inventory forecast follows your supply chain, your rules and everything your team knows.", IF_TAILOR, soft=True)}
-{tail(IF_PLANS, IF_FEATURES, IF_FAQ, "See what inventory forecasting looks like for your brand")}
+{tail(IF_PLANS, IF_FEATURES, IF_FAQ, "See what inventory forecasting looks like for your brand", feat_h2="Software and specialists, watching your stock")}
   </main>'''
 
 
@@ -858,24 +876,37 @@ RP_PLANS = [
 ]
 
 RP_FEATURES = [
-    ("Purchase and transfer recommendations", "What to order or transfer, how much and when, by product and location, including warehouse to FBA."),
-    ("Planning parameters", "Safety stock, target days of cover, overstock thresholds, lead times and order frequency, by product, category or channel."),
-    ("Order and shipping constraints", "MOQs and supplier constraints, container planning and rounding to case packs, cartons or pallets."),
-    ("Decision simulations", "Test changes to quantities, demand, arrival dates or lead times and see the effect on stock, revenue, margin and cash."),
-    ("Multi-month purchase planning", "A long buying horizon split into seasonally weighted orders, with cartons, MOQs and lead times applied."),
-    ("AI order-quantity adjustments", "Quantities rebalanced across destinations and fitted to containers, budget and cash, following notes in plain language."),
-    ("Saved plans and purchase orders", "Plans by supplier and date, with costs. Create and track purchase orders and group them under master orders."),
+    ("Buying rules in your words", "Cycles, coverage and rounding for each supplier and route, written the way your team talks about them and applied every cycle."),
+    ("Drafts on every cycle", "Plans drafted on schedule and announced in Flieber, Slack, email or Claude, so the work is ready before your team sits down."),
+    ("Every constraint weighed", "MOQs combined across products, case packs, cartons, pallets and containers, price breaks, freight and tariffs, before a line is drafted."),
+    ("Only the exceptions", "A product below its MOQ, a container not yet full, a price break within reach, each brought to you with the option and what it costs."),
+    ("Cash before commitment", "Planned purchases compared with your budget month by month, with quantities fitted to your cash limits before anything is approved."),
+    ("Transfers in your format", "Transfers to FBA and other fulfillment locations planned by product and location, by pallet, carton or the format you ship in."),
+    ("Your approval stages", "From draft to review, operations and finance to approved: the path your team already uses, before any money goes out."),
+    ("Specialists who keep it right", "Your Flieber specialists keep lead times, MOQs and rules current. On Core they build plans with your team, and on Full they place approved orders."),
 ]
 
 RP_FAQ = [
     ("Does Flieber send orders without us?",
      "No. Flieber drafts the plans and your team approves every order. On Full, your Flieber specialists place the orders you approve and follow them through."),
+    ("How are the buying rules set?",
+     "In your own words, supplier by supplier and route by route: how often you buy, how many days you cover and how quantities are rounded. Your Flieber specialists set them up with you and keep them current."),
+    ("Where do I find the drafts?",
+     "In Flieber, with a notice in Slack, by email or in Claude, depending on where your team works. Each draft says what it covers and what needs your attention."),
+    ("What counts as an exception?",
+     "Anything that doesn’t follow your rules on its own: a product below its MOQ with no rounding rule, a container not yet full, a price break within reach. Each comes with the option and its cost."),
     ("Can it handle combined MOQs and containers?",
      "Yes. Minimums can be combined across products, and orders are fitted to case packs, cartons, pallets and container capacity, with price breaks and freight weighed in."),
     ("Can we plan within a cash budget?",
      "Yes. Purchases are planned against your cash by month, and quantities can be fitted to budget and cash-flow limits before anything is approved."),
+    ("Can it plan several months of orders at once?",
+     "Yes. A long buying horizon is split into seasonally weighted orders, with cartons, MOQs and lead times applied and periods already covered by stock left at zero."),
     ("Does it plan transfers to Amazon too?",
      "Yes. Transfers from your warehouses or 3PLs to fulfillment locations such as FBA are planned by product and location, in the format you ship in."),
+    ("What do my Flieber specialists do in replenishment?",
+     "On every plan, they keep lead times, MOQs, case packs and buying rules current. On Core, they build purchase and replenishment plans with your team every week and turn approved plans into purchase-order files. On Full, they also place the orders you approve and follow up with suppliers."),
+    ("Can I ask Claude to draft an order?",
+     "Yes. Ask which products need replenishing this week and create the order from the answer. It lands in Flieber as a draft and follows your approval stages like any other."),
 ]
 
 
@@ -883,10 +914,10 @@ def rp_main() -> str:
     juggle = chips(["MOQs", "Cartons", "Containers", "Price breaks", "Freight", "Tariffs", "Cash", "Approvals"])
     return f'''  <main id="main">
 {hero("Product · Replenishment", "Know what to buy, how much and when", "rp-title",
-      "Flieber drafts purchase and transfer plans on every cycle, within your MOQs, cartons, containers, price breaks, lead times and cash. Your team reviews only the exceptions and approves every order.", True)}
+      "Flieber drafts purchase and transfer plans on every cycle, by buying rules written in your own words, weighing MOQs, cartons, containers, price breaks, freight, lead times and cash. Lines that follow your rules are ready, only the exceptions reach your team, and nothing goes out without your approval.", True)}
 {then_now("From rebuilding every order to approving the exceptions", "tn-title",
-          ["Every order rebuilt in a spreadsheet each cycle", "MOQs, cartons, containers and cash checked by hand", "Every line reviewed, even the obvious ones"],
-          ["Plans drafted by your rules on every cycle", "Constraints, price breaks and cash weighed before a draft", "Your team reviews only the exceptions and approves every order"])}
+          ["Every order rebuilt in a spreadsheet each cycle", "MOQs, cartons, containers and cash checked by hand", "Every line reviewed, even the obvious ones", "Approvals chased by email"],
+          ["Plans drafted by your rules on every cycle, announced where you work", "Constraints, price breaks and cash weighed before a draft", "Only the exceptions reach your team, each with its option and cost", "Each plan moves through your approval stages before an order goes out"])}
 {split("how-it-works", "How it works", "Every order weighs everything at once", "order-title",
        "One purchase order has to meet minimums, fill cartons and containers, reach price breaks, cover freight and tariffs, fit your cash and pass your approvals. Flieber weighs all of it before an order is drafted.",
        rp_order_view(), soft=True, extra=juggle)}
@@ -901,7 +932,7 @@ def rp_main() -> str:
        rp_cash_view(), flip=True)}
 {cards_section("tailored", "Tailored to your brand", "Built around how you buy", "tailor-title",
                "You don’t adapt to the software. Your replenishment follows your suppliers, your constraints and your approval process.", RP_TAILOR, soft=True)}
-{tail(RP_PLANS, RP_FEATURES, RP_FAQ, "See what replenishment looks like for your brand")}
+{tail(RP_PLANS, RP_FEATURES, RP_FAQ, "See what replenishment looks like for your brand", feat_h2="Software and specialists, preparing every order")}
   </main>'''
 
 
@@ -943,22 +974,33 @@ WF_PLANS = [
 ]
 
 WF_FEATURES = [
-    ("Purchase orders to suppliers", "Each order sent into the supplier’s system or as an email, file or Google Sheet in their own format."),
-    ("Purchase orders to ERPs", "Approved orders pushed into NetSuite, or into other ERPs through assisted integrations."),
-    ("Inbound shipments in Amazon and 3PLs", "Inbound shipments created in Amazon and in connected 3PL and warehouse systems from an approved plan."),
-    ("Inbound shipment tracking", "Orders and shipments followed through delivery, by manual entry, Google Sheets or automatic import."),
-    ("Alerts and scheduled reports", "Checks for stockout risk, excess inventory and orders due, by email, Slack, Microsoft Teams or Google Sheets."),
-    ("Custom workflows and agents", "Describe a recurring job in plain language and Flieber runs it on schedule, across its data and your apps."),
-    ("Actions in other systems", "Flieber connects to systems with an MCP server, so it can act where a decision lands, with your approval."),
+    ("Orders where they land", "Purchase orders sent into each supplier’s system or by email, file or Google Sheet in their format, and into NetSuite or other ERPs."),
+    ("Shipments created and followed", "Inbound shipments created in Amazon and in your 3PL and warehouse systems from the approved plan, then followed through delivery."),
+    ("Alerts where you work", "Stockout risk, excess inventory and orders due, by email, Slack, Microsoft Teams or Google Sheets, and only when something needs attention."),
+    ("Jobs in plain language", "Describe a recurring job the way you would to a colleague, and Flieber runs it on schedule across its data and your connected apps."),
+    ("Action in other systems", "Through MCP, a stock risk can become a paused ad campaign, a price update or a supplier confirmation, always with your approval."),
+    ("Approval where you want it", "Each workflow stops for approval wherever your team chooses. Routine steps can run on their own, and purchase orders can wait for you."),
+    ("Efficiency that accrues", "Each new situation becomes a workflow, so it never has to be handled by hand again, and the work saved builds up every cycle."),
+    ("Specialists who design them", "Your Flieber specialists design the workflows that save your team the most time, keep them running as your systems change and add more on Full."),
 ]
 
 WF_FAQ = [
     ("What needs approval?",
      "You decide. Each workflow stops for approval wherever your team wants it to, and nothing it would change moves until someone approves."),
     ("Which systems can workflows reach?",
-     "Your suppliers by email, file or Google Sheet, NetSuite, Amazon, your 3PL and warehouse systems, the tools your team uses for alerts, and any system with an MCP server."),
+     "Your suppliers by email, file or Google Sheet, NetSuite and other ERPs, Amazon, your 3PL and warehouse systems, the tools your team uses for alerts, and any system with an MCP server."),
+    ("Can a workflow act outside inventory?",
+     "Yes. Inventory shapes your ads, promotions and cash flow, so a workflow can pause a campaign for a product about to run out or confirm a date with a supplier, always with your approval."),
+    ("Can a workflow read supplier emails?",
+     "Yes, through a connected Gmail or Outlook. For example, when a supplier confirms a new delivery date or quantity, Flieber compares it with the purchase order and asks you before updating it."),
+    ("Do workflows run on a schedule?",
+     "Yes. A workflow can run every morning, every Monday or whenever a condition is met, across Flieber’s data and your connected apps."),
+    ("What happens when a sync or a step fails?",
+     "Your Flieber specialists follow it until it’s fixed, on every plan. Failed steps are not left for your team to chase."),
     ("Do we need to build the workflows ourselves?",
      "No. Describe the job in plain language. Your Flieber specialists help design the workflows that save your team the most time and keep them running as your systems change."),
+    ("What do my Flieber specialists do in workflows?",
+     "On every plan, they keep your workflows running and follow failed steps until they’re fixed. On Core, they design new workflows with your team. On Full, they add workflow automations for execution, from purchase orders to logistics."),
 ]
 
 
@@ -966,12 +1008,12 @@ def wf_main() -> str:
     where = "\n".join(card(t, b) for t, b in WF_WHERE)
     return f'''  <main id="main">
 {hero("Product · Workflows", "From approved decision to done", "wf-title",
-      "Once your team approves a decision, Flieber carries it into the systems where it lands: your suppliers, your ERP, Amazon, your 3PLs and the tools you already use. You decide how much runs on its own and where it stops for approval.", False,
+      "Once your team approves a decision, Flieber carries it into the systems where it lands: your suppliers, your ERP, Amazon, your 3PLs and any system with an MCP server. Each new recurring job becomes a workflow, so it never has to be done by hand again, and each one stops for approval where you want it.", False,
       alt_href="#where", alt="See where decisions go")}
 
 {then_now("From retyping decisions to seeing them done", "tn-title",
-          ["Orders retyped into supplier emails and portals", "Shipments created by hand in Amazon and 3PLs", "Updates chased by email and spreadsheets"],
-          ["Approved orders sent in each supplier’s own format", "Inbound shipments created from the approved plan", "Jobs described in plain language, run on schedule, stopping for approval where you want"])}
+          ["Orders retyped into supplier emails and portals", "Shipments created by hand in Amazon and 3PLs", "Updates chased by email and spreadsheets", "The same manual job repeated every cycle"],
+          ["Approved orders sent in each supplier’s own format", "Inbound shipments created from the approved plan", "Alerts and updates delivered where your team works", "Each new recurring job turned into a workflow, done by hand only once"])}
 
     <section class="section section-soft" id="where" aria-labelledby="where-title">
       <div class="wrap">
@@ -987,7 +1029,7 @@ def wf_main() -> str:
 {split("other-systems", "Other systems", "Act where the decision lands", "mcp-title",
        "Inventory shapes your ads, promotions and cash flow. Flieber connects to any system with an MCP server, so a stock risk can become a paused campaign or a supplier confirmation, always with your approval.",
        wf_mcp_view(), soft=True, flip=True)}
-{tail(WF_PLANS, WF_FEATURES, WF_FAQ, "See which workflows would save your team the most time")}
+{tail(WF_PLANS, WF_FEATURES, WF_FAQ, "See which workflows would save your team the most time", feat_h2="Software and specialists, getting it done")}
   </main>'''
 
 
@@ -1452,13 +1494,7 @@ def integrations_index():
             <a class="pv-alt" href="#directory">Find your system</a>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section class="section section-soft" id="data" aria-labelledby="data-title">
-      <div class="wrap">
-{head("Context without limits", "Every piece of data enhances your decisions", "data-title")}
-        <div class="pv-3 pv-row pv-span2 reveal-stagger">
+        <div class="pv-3 pv-row pv-span2 reveal-stagger" style="margin-top:clamp(36px,5vw,56px)">
 {pillars}
         </div>
       </div>

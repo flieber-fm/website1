@@ -59,6 +59,14 @@
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "What data does the projection use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On-hand stock at every location, inbound purchase and transfer orders, the demand forecast, backorders and preorders, plus the promotions, campaigns and context your team adds. AI brings what matters into the projection."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Which locations does Flieber cover?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -75,10 +83,42 @@
         },
         {
           "@type": "Question",
+          "name": "Will I get flooded with alerts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Flieber cuts the noise and brings you only the products that need a decision, such as a stockout on the way or a product below safety stock, each with its next action. Healthy products stay out of your way."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How are promotions and ad campaigns handled?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Add them as events for the period they cover, or test them as scenarios first. You see what they do to projected stock at every location before the campaign starts."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Can we test a change before acting on it?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Add a purchase, delay a shipment or raise demand for a period, and see the effect on projected stock before anything is committed."
+            "text": "Yes. Add a purchase, delay a shipment or raise demand for a period, and see the effect on projected stock before anything is committed. Every change is logged and can be undone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it show lost sales?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Projected stockout dates come with the sales at stake, so you can weigh what a late shipment or a missed transfer would cost."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it recommend transfers between locations?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. When one location runs low and another has stock, Flieber recommends the transfer, checking that it doesn’t create a new risk at the origin."
           }
         },
         {
@@ -87,6 +127,22 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Yes. Backorder demand counts in inventory and replenishment calculations, with settings by product and store, and products sold before they arrive have their own plans."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do my Flieber specialists do in inventory forecasting?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On every plan, they keep lead times, safety stock and settings current and fill gaps in the data. On Core and Full, they also walk through the biggest risks with your team every cycle and in your S&OP meetings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I ask Claude about my stock?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Connect Claude to your Flieber and ask which products need replenishing, where stock runs out first or what a delay would do. Changes made from Claude are logged like any other."
           }
         }
       ]
@@ -152,7 +208,7 @@
         <div>
           <span class="kicker">Product · Inventory forecasting</span>
           <h1 class="h1" id="if-title">See stockouts and overstock before they happen</h1>
-          <p class="lead">Flieber projects stock for every product at every location, from your supplier to every channel, using on-hand inventory, inbound shipments and forecast demand. Risks show up while there is still time to act, and your team decides what to do.</p>
+          <p class="lead">Flieber projects stock for every product at every location, from your supplier to every channel, using everything that moves it: inbound shipments, forecast demand and the promotions and campaigns your team plans. Gaps in the data are flagged and filled by your rules, and only the risks that need a decision reach you.</p>
           <div class="pv-actions">
             <a class="btn btn-primary" href="https://www.flieber.com/book-a-demo">Talk to a specialist <span class="arrow" aria-hidden="true">→</span></a>
             <a class="pv-alt" href="#how-it-works">See how it works</a>
@@ -172,8 +228,8 @@
           <h2 class="h2" id="tn-title" style="margin-top:20px">From checking stock to being told where it matters</h2>
         </div>
         <div class="pv-tn reveal-stagger">
-          <div class="pv-tn-old"><p class="pv-tn-h">The old way</p><ul><li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="1.6"/></svg><span>Stock checked location by location in spreadsheets</span></li><li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="1.6"/></svg><span>Missing lead times quietly breaking the numbers</span></li><li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="1.6"/></svg><span>Problems found when the shelf is already empty</span></li></ul></div>
-          <div class="pv-tn-new"><p class="pv-tn-h">Your Flieber</p><ul><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.3l3.2 3.2L13 4.7" stroke="currentColor" stroke-width="1.7"/></svg><span>Stock projected for every product at every location, every day</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.3l3.2 3.2L13 4.7" stroke="currentColor" stroke-width="1.7"/></svg><span>Gaps flagged and filled by the rules you agreed</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.3l3.2 3.2L13 4.7" stroke="currentColor" stroke-width="1.7"/></svg><span>Risks brought to you while there’s still time to act</span></li></ul></div>
+          <div class="pv-tn-old"><p class="pv-tn-h">The old way</p><ul><li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="1.6"/></svg><span>Stock checked location by location in spreadsheets</span></li><li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="1.6"/></svg><span>Missing lead times quietly breaking the numbers</span></li><li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="1.6"/></svg><span>Promotions and campaigns planned without checking stock</span></li><li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="1.6"/></svg><span>Problems found when the shelf is already empty</span></li></ul></div>
+          <div class="pv-tn-new"><p class="pv-tn-h">Your Flieber</p><ul><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.3l3.2 3.2L13 4.7" stroke="currentColor" stroke-width="1.7"/></svg><span>Stock projected for every product at every location, every day</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.3l3.2 3.2L13 4.7" stroke="currentColor" stroke-width="1.7"/></svg><span>Gaps flagged and filled by the rules you agreed</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.3l3.2 3.2L13 4.7" stroke="currentColor" stroke-width="1.7"/></svg><span>Promotions, campaigns and purchases tested against stock before you commit</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.3l3.2 3.2L13 4.7" stroke="currentColor" stroke-width="1.7"/></svg><span>Only the risks that need a decision reach you, while there’s time to act</span></li></ul></div>
         </div>
       </div>
     </section>
@@ -244,7 +300,7 @@
           <span class="kicker pv-k reveal">Scenarios</span>
           <div class="pv-t reveal">
             <h2 class="h2" id="sc-title">Test a change before you commit</h2>
-            <p class="lead">Add a purchase, delay a shipment or raise demand for a promotion, and see what happens to projected stock before any money goes out. Every change is logged with who made it and why.</p>
+            <p class="lead">Add a purchase, delay a shipment or raise demand for a promotion, and see what happens to projected stock before any money goes out. Every change is logged with who made it and why, and can be undone in one click.</p>
           </div>
           <div class="pv-pic reveal">
             <div class="df-view">
@@ -312,14 +368,18 @@
     <section class="section section-soft" id="features" aria-labelledby="feat-title">
       <div class="wrap">
         <div class="section-head reveal">
-          <span class="kicker">Features</span>
-          <h2 class="h2" id="feat-title" style="margin-top:20px">What’s included</h2>
+          <span class="kicker">What Flieber does</span>
+          <h2 class="h2" id="feat-title" style="margin-top:20px">Software and specialists, watching your stock</h2>
         </div>
         <div class="pv-feats reveal">
-            <div class="pv-feat"><b>Inventory projections</b><span>Stock by product, channel and location from on-hand, inbound and forecast demand, with days of cover and warehouse needs.</span></div>
-            <div class="pv-feat"><b>Stockouts, overstock and lost sales</b><span>Projected stockout dates, products below safety stock, excess inventory and the sales at stake.</span></div>
-            <div class="pv-feat"><b>Backorders and preorders</b><span>Backorder demand counted in inventory and replenishment, with settings by product and store, and plans for preorders.</span></div>
-            <div class="pv-feat"><b>Inventory history and balances</b><span>Snapshots and balances across every connected location, including inbound and in-transit stock.</span></div>
+            <div class="pv-feat"><b>Your whole supply chain, modeled</b><span>Factory, origin and regional warehouses, fulfillment centers and channels, with the lead time of every route between them.</span></div>
+            <div class="pv-feat"><b>Everything that moves stock</b><span>On-hand, inbound shipments, forecast demand, backorders and preorders, plus the promotions and campaigns your team plans.</span></div>
+            <div class="pv-feat"><b>Gaps found and filled</b><span>Missing lead times or safety stock flagged and filled by the rules you agreed, and anything that needs a decision left for your review.</span></div>
+            <div class="pv-feat"><b>Only the risks that matter</b><span>Stockouts, products below safety stock and overstock brought to you with the next action. Everything healthy stays out of your way.</span></div>
+            <div class="pv-feat"><b>Scenarios before commitments</b><span>Add a purchase, delay a shipment or raise demand for a promotion, and see projected stock and lost sales before money goes out.</span></div>
+            <div class="pv-feat"><b>Your rules, built in</b><span>Which stores get stock first, where to fall back when a location runs low and how backorders count, set once and applied every day.</span></div>
+            <div class="pv-feat"><b>Every change logged and reversible</b><span>Scenarios, settings and rules changed on screen or from Claude, each logged with who and why, and undone in one click.</span></div>
+            <div class="pv-feat"><b>Specialists who keep it right</b><span>Your Flieber specialists keep lead times and safety stock current, fill gaps and, on Core and Full, walk through the biggest risks with your team.</span></div>
         </div>
       </div>
     </section>
@@ -332,6 +392,10 @@
         </div>
         <div class="faq reveal">
           <details>
+            <summary>What data does the projection use?<span class="plus" aria-hidden="true"></span></summary>
+            <p>On-hand stock at every location, inbound purchase and transfer orders, the demand forecast, backorders and preorders, plus the promotions, campaigns and context your team adds. AI brings what matters into the projection.</p>
+          </details>
+          <details>
             <summary>Which locations does Flieber cover?<span class="plus" aria-hidden="true"></span></summary>
             <p>Every location in your supply chain that Flieber can see: origin and regional warehouses, 3PLs, Amazon fulfillment centers and the channels they serve, connected through native or assisted integrations.</p>
           </details>
@@ -340,12 +404,36 @@
             <p>Flieber flags it. Missing lead times or safety stock are filled by the rules you agree with your Flieber specialists, and anything that needs a decision is left for your review.</p>
           </details>
           <details>
+            <summary>Will I get flooded with alerts?<span class="plus" aria-hidden="true"></span></summary>
+            <p>No. Flieber cuts the noise and brings you only the products that need a decision, such as a stockout on the way or a product below safety stock, each with its next action. Healthy products stay out of your way.</p>
+          </details>
+          <details>
+            <summary>How are promotions and ad campaigns handled?<span class="plus" aria-hidden="true"></span></summary>
+            <p>Add them as events for the period they cover, or test them as scenarios first. You see what they do to projected stock at every location before the campaign starts.</p>
+          </details>
+          <details>
             <summary>Can we test a change before acting on it?<span class="plus" aria-hidden="true"></span></summary>
-            <p>Yes. Add a purchase, delay a shipment or raise demand for a period, and see the effect on projected stock before anything is committed.</p>
+            <p>Yes. Add a purchase, delay a shipment or raise demand for a period, and see the effect on projected stock before anything is committed. Every change is logged and can be undone.</p>
+          </details>
+          <details>
+            <summary>Does it show lost sales?<span class="plus" aria-hidden="true"></span></summary>
+            <p>Yes. Projected stockout dates come with the sales at stake, so you can weigh what a late shipment or a missed transfer would cost.</p>
+          </details>
+          <details>
+            <summary>Does it recommend transfers between locations?<span class="plus" aria-hidden="true"></span></summary>
+            <p>Yes. When one location runs low and another has stock, Flieber recommends the transfer, checking that it doesn’t create a new risk at the origin.</p>
           </details>
           <details>
             <summary>Does it handle backorders and preorders?<span class="plus" aria-hidden="true"></span></summary>
             <p>Yes. Backorder demand counts in inventory and replenishment calculations, with settings by product and store, and products sold before they arrive have their own plans.</p>
+          </details>
+          <details>
+            <summary>What do my Flieber specialists do in inventory forecasting?<span class="plus" aria-hidden="true"></span></summary>
+            <p>On every plan, they keep lead times, safety stock and settings current and fill gaps in the data. On Core and Full, they also walk through the biggest risks with your team every cycle and in your S&amp;OP meetings.</p>
+          </details>
+          <details>
+            <summary>Can I ask Claude about my stock?<span class="plus" aria-hidden="true"></span></summary>
+            <p>Yes. Connect Claude to your Flieber and ask which products need replenishing, where stock runs out first or what a delay would do. Changes made from Claude are logged like any other.</p>
           </details>
         </div>
       </div>

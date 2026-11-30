@@ -67,6 +67,30 @@
         },
         {
           "@type": "Question",
+          "name": "How are the buying rules set?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In your own words, supplier by supplier and route by route: how often you buy, how many days you cover and how quantities are rounded. Your Flieber specialists set them up with you and keep them current."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where do I find the drafts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In Flieber, with a notice in Slack, by email or in Claude, depending on where your team works. Each draft says what it covers and what needs your attention."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What counts as an exception?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Anything that doesn’t follow your rules on its own: a product below its MOQ with no rounding rule, a container not yet full, a price break within reach. Each comes with the option and its cost."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Can it handle combined MOQs and containers?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -83,10 +107,34 @@
         },
         {
           "@type": "Question",
+          "name": "Can it plan several months of orders at once?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. A long buying horizon is split into seasonally weighted orders, with cartons, MOQs and lead times applied and periods already covered by stock left at zero."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Does it plan transfers to Amazon too?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Yes. Transfers from your warehouses or 3PLs to fulfillment locations such as FBA are planned by product and location, in the format you ship in."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do my Flieber specialists do in replenishment?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On every plan, they keep lead times, MOQs, case packs and buying rules current. On Core, they build purchase and replenishment plans with your team every week and turn approved plans into purchase-order files. On Full, they also place the orders you approve and follow up with suppliers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I ask Claude to draft an order?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Ask which products need replenishing this week and create the order from the answer. It lands in Flieber as a draft and follows your approval stages like any other."
           }
         }
       ]
@@ -152,7 +200,7 @@
         <div>
           <span class="kicker">Product · Replenishment</span>
           <h1 class="h1" id="rp-title">Know what to buy, how much and when</h1>
-          <p class="lead">Flieber drafts purchase and transfer plans on every cycle, within your MOQs, cartons, containers, price breaks, lead times and cash. Your team reviews only the exceptions and approves every order.</p>
+          <p class="lead">Flieber drafts purchase and transfer plans on every cycle, by buying rules written in your own words, weighing MOQs, cartons, containers, price breaks, freight, lead times and cash. Lines that follow your rules are ready, only the exceptions reach your team, and nothing goes out without your approval.</p>
           <div class="pv-actions">
             <a class="btn btn-primary" href="https://www.flieber.com/book-a-demo">Talk to a specialist <span class="arrow" aria-hidden="true">→</span></a>
             <a class="pv-alt" href="#how-it-works">See how it works</a>
@@ -172,8 +220,8 @@
           <h2 class="h2" id="tn-title" style="margin-top:20px">From rebuilding every order to approving the exceptions</h2>
         </div>
         <div class="pv-tn reveal-stagger">
-          <div class="pv-tn-old"><p class="pv-tn-h">The old way</p><ul><li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="1.6"/></svg><span>Every order rebuilt in a spreadsheet each cycle</span></li><li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="1.6"/></svg><span>MOQs, cartons, containers and cash checked by hand</span></li><li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="1.6"/></svg><span>Every line reviewed, even the obvious ones</span></li></ul></div>
-          <div class="pv-tn-new"><p class="pv-tn-h">Your Flieber</p><ul><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.3l3.2 3.2L13 4.7" stroke="currentColor" stroke-width="1.7"/></svg><span>Plans drafted by your rules on every cycle</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.3l3.2 3.2L13 4.7" stroke="currentColor" stroke-width="1.7"/></svg><span>Constraints, price breaks and cash weighed before a draft</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.3l3.2 3.2L13 4.7" stroke="currentColor" stroke-width="1.7"/></svg><span>Your team reviews only the exceptions and approves every order</span></li></ul></div>
+          <div class="pv-tn-old"><p class="pv-tn-h">The old way</p><ul><li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="1.6"/></svg><span>Every order rebuilt in a spreadsheet each cycle</span></li><li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="1.6"/></svg><span>MOQs, cartons, containers and cash checked by hand</span></li><li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="1.6"/></svg><span>Every line reviewed, even the obvious ones</span></li><li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="1.6"/></svg><span>Approvals chased by email</span></li></ul></div>
+          <div class="pv-tn-new"><p class="pv-tn-h">Your Flieber</p><ul><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.3l3.2 3.2L13 4.7" stroke="currentColor" stroke-width="1.7"/></svg><span>Plans drafted by your rules on every cycle, announced where you work</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.3l3.2 3.2L13 4.7" stroke="currentColor" stroke-width="1.7"/></svg><span>Constraints, price breaks and cash weighed before a draft</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.3l3.2 3.2L13 4.7" stroke="currentColor" stroke-width="1.7"/></svg><span>Only the exceptions reach your team, each with its option and cost</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.3l3.2 3.2L13 4.7" stroke="currentColor" stroke-width="1.7"/></svg><span>Each plan moves through your approval stages before an order goes out</span></li></ul></div>
         </div>
       </div>
     </section>
@@ -309,17 +357,18 @@
     <section class="section section-soft" id="features" aria-labelledby="feat-title">
       <div class="wrap">
         <div class="section-head reveal">
-          <span class="kicker">Features</span>
-          <h2 class="h2" id="feat-title" style="margin-top:20px">What’s included</h2>
+          <span class="kicker">What Flieber does</span>
+          <h2 class="h2" id="feat-title" style="margin-top:20px">Software and specialists, preparing every order</h2>
         </div>
         <div class="pv-feats reveal">
-            <div class="pv-feat"><b>Purchase and transfer recommendations</b><span>What to order or transfer, how much and when, by product and location, including warehouse to FBA.</span></div>
-            <div class="pv-feat"><b>Planning parameters</b><span>Safety stock, target days of cover, overstock thresholds, lead times and order frequency, by product, category or channel.</span></div>
-            <div class="pv-feat"><b>Order and shipping constraints</b><span>MOQs and supplier constraints, container planning and rounding to case packs, cartons or pallets.</span></div>
-            <div class="pv-feat"><b>Decision simulations</b><span>Test changes to quantities, demand, arrival dates or lead times and see the effect on stock, revenue, margin and cash.</span></div>
-            <div class="pv-feat"><b>Multi-month purchase planning</b><span>A long buying horizon split into seasonally weighted orders, with cartons, MOQs and lead times applied.</span></div>
-            <div class="pv-feat"><b>AI order-quantity adjustments</b><span>Quantities rebalanced across destinations and fitted to containers, budget and cash, following notes in plain language.</span></div>
-            <div class="pv-feat"><b>Saved plans and purchase orders</b><span>Plans by supplier and date, with costs. Create and track purchase orders and group them under master orders.</span></div>
+            <div class="pv-feat"><b>Buying rules in your words</b><span>Cycles, coverage and rounding for each supplier and route, written the way your team talks about them and applied every cycle.</span></div>
+            <div class="pv-feat"><b>Drafts on every cycle</b><span>Plans drafted on schedule and announced in Flieber, Slack, email or Claude, so the work is ready before your team sits down.</span></div>
+            <div class="pv-feat"><b>Every constraint weighed</b><span>MOQs combined across products, case packs, cartons, pallets and containers, price breaks, freight and tariffs, before a line is drafted.</span></div>
+            <div class="pv-feat"><b>Only the exceptions</b><span>A product below its MOQ, a container not yet full, a price break within reach, each brought to you with the option and what it costs.</span></div>
+            <div class="pv-feat"><b>Cash before commitment</b><span>Planned purchases compared with your budget month by month, with quantities fitted to your cash limits before anything is approved.</span></div>
+            <div class="pv-feat"><b>Transfers in your format</b><span>Transfers to FBA and other fulfillment locations planned by product and location, by pallet, carton or the format you ship in.</span></div>
+            <div class="pv-feat"><b>Your approval stages</b><span>From draft to review, operations and finance to approved: the path your team already uses, before any money goes out.</span></div>
+            <div class="pv-feat"><b>Specialists who keep it right</b><span>Your Flieber specialists keep lead times, MOQs and rules current. On Core they build plans with your team, and on Full they place approved orders.</span></div>
         </div>
       </div>
     </section>
@@ -336,6 +385,18 @@
             <p>No. Flieber drafts the plans and your team approves every order. On Full, your Flieber specialists place the orders you approve and follow them through.</p>
           </details>
           <details>
+            <summary>How are the buying rules set?<span class="plus" aria-hidden="true"></span></summary>
+            <p>In your own words, supplier by supplier and route by route: how often you buy, how many days you cover and how quantities are rounded. Your Flieber specialists set them up with you and keep them current.</p>
+          </details>
+          <details>
+            <summary>Where do I find the drafts?<span class="plus" aria-hidden="true"></span></summary>
+            <p>In Flieber, with a notice in Slack, by email or in Claude, depending on where your team works. Each draft says what it covers and what needs your attention.</p>
+          </details>
+          <details>
+            <summary>What counts as an exception?<span class="plus" aria-hidden="true"></span></summary>
+            <p>Anything that doesn’t follow your rules on its own: a product below its MOQ with no rounding rule, a container not yet full, a price break within reach. Each comes with the option and its cost.</p>
+          </details>
+          <details>
             <summary>Can it handle combined MOQs and containers?<span class="plus" aria-hidden="true"></span></summary>
             <p>Yes. Minimums can be combined across products, and orders are fitted to case packs, cartons, pallets and container capacity, with price breaks and freight weighed in.</p>
           </details>
@@ -344,8 +405,20 @@
             <p>Yes. Purchases are planned against your cash by month, and quantities can be fitted to budget and cash-flow limits before anything is approved.</p>
           </details>
           <details>
+            <summary>Can it plan several months of orders at once?<span class="plus" aria-hidden="true"></span></summary>
+            <p>Yes. A long buying horizon is split into seasonally weighted orders, with cartons, MOQs and lead times applied and periods already covered by stock left at zero.</p>
+          </details>
+          <details>
             <summary>Does it plan transfers to Amazon too?<span class="plus" aria-hidden="true"></span></summary>
             <p>Yes. Transfers from your warehouses or 3PLs to fulfillment locations such as FBA are planned by product and location, in the format you ship in.</p>
+          </details>
+          <details>
+            <summary>What do my Flieber specialists do in replenishment?<span class="plus" aria-hidden="true"></span></summary>
+            <p>On every plan, they keep lead times, MOQs, case packs and buying rules current. On Core, they build purchase and replenishment plans with your team every week and turn approved plans into purchase-order files. On Full, they also place the orders you approve and follow up with suppliers.</p>
+          </details>
+          <details>
+            <summary>Can I ask Claude to draft an order?<span class="plus" aria-hidden="true"></span></summary>
+            <p>Yes. Ask which products need replenishing this week and create the order from the answer. It lands in Flieber as a draft and follows your approval stages like any other.</p>
           </details>
         </div>
       </div>
