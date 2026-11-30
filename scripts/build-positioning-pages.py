@@ -1254,7 +1254,7 @@ def features_main():
 
 UC = {
     "amazon-fba-replenishment": dict(
-        lead="Keep FBA stocked without living in Seller Central. Flieber forecasts your Amazon demand, drafts what to send from your warehouses and 3PLs, creates the inbound shipments once you approve and follows them to delivery.",
+        lead="Keep FBA stocked without living in Seller Central. Flieber forecasts your Amazon demand, drafts what to send to FBA and AWD from your warehouses and 3PLs, creates the FBA inbound shipments once you approve and follows them to delivery.",
         then=["Seller Central checked product by product", "Transfers rebuilt in a spreadsheet every week", "Shipments created and chased by hand"],
         now=["Amazon demand forecast from history corrected for stockouts", "Transfers drafted every cycle within case packs and lead times", "Inbound shipments created from the approved plan and followed to delivery"],
         spec="Your Flieber specialists keep your FBA rules, case packs and lead times current, and on Core and Full review the weekly transfers with your team."),
@@ -1625,7 +1625,7 @@ MC_CHANNELS = [
     ("Marketplaces", "Amazon, Walmart, TikTok Shop, eBay and Etsy connected natively, each product forecast on its own channel’s sales, corrected for stockouts."),
     ("Your own stores", "Shopify and BigCommerce forecast store by store, with one store routed into regional markets, each served by its own warehouse."),
     ("Wholesale", "Orders from Google Sheets, file uploads or SPS Commerce EDI counted as allocated, then checked against what actually shipped."),
-    ("Amazon FBA", "Transfers from your warehouses and 3PLs to FBA drafted every cycle within case packs and lead times, and shipments created once you approve."),
+    ("Amazon FBA and AWD", "Transfers to FBA and AWD drafted every cycle within case packs and lead times, and FBA inbound shipments created once you approve."),
     ("One stock, your priorities", "Priorities set at any level you choose, from a whole channel to one product in one store, and split down to each product and store every day."),
     ("New channels and launches", "A new channel or product starts from the closest matches in your portfolio, found by a tool that weighs 8 parameters, before it has sales."),
 ]
@@ -1676,9 +1676,14 @@ def mc_ask_view() -> str:
 def mc_main() -> str:
     C, W = _load_content()
     uc = {u["slug"]: u for u in C.USE_CASES}
-    qs = [C.QUOTES["zugu"],
-          ("Flieber considers everything no other software picks up. It killed our Amazon stockouts.", "Tehsin Rashad", "Operations Manager, Lifepro Fitness"),  # approved homepage quote
-          ("It connects all my sales channels and integrates smoothly with our 3PL system. This has made our inventory planning much more accurate and way less stressful.", "Cassian M.", "Operations manager, mid-market brand · Review on G2")]  # docs/g2-reviews.md #4, excerpt
+    qs = [  # docs/g2-reviews.md: #12 Jenn A. (Zugu), #19 Sohail C., #4 Cassian M.; companies confirmed by Fabricio
+        ("We sell on 8 marketplaces and this software allows us to quickly and accurately forecast, replenish stock, and place more accurate POs to our supplier. I LOVE that it's adapted so well to our specific needs … Flieber is not just a software to us but a true trusted partner that feels like an extension of our team.",
+         "Jenn Angel", "COO, Zugu · Review on G2"),
+        ("Before Signing up with Flieber, we had to manually analyze our sales across all platforms and come up with purchasing quantities. … We are able to see our sales across all channels along with forecasting for the next 90 days. The result is that we are only ordering what is needed and not locking down cash in slow-moving inventory.",
+         "Sohail C.", "CEO, Southshore Fine Linens · Review on G2"),
+        ("Flieber has been a game-changer for us. It connects all my sales channels and integrates smoothly with our 3PL system. This has made our inventory planning much more accurate and way less stressful.",
+         "Cassian M.", "Operations manager, Mantaro Brands · Review on G2"),
+    ]
     quotes = "\n".join(f'''          <article class="pv-card">
             <blockquote><p>{_esc(q)}</p></blockquote>
             <p class="pv-who"><b>{n}</b><br>{_esc(r)}</p>

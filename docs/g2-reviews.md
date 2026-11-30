@@ -39,3 +39,5 @@ Note on #2: the original "What do you like best" text contains an em dash after 
 Note on #11 and #14: do not quote the previous tool's price increase (#11) or the Cin7 Core remark (#14 dislikes).
 Note on #18: 3.5/5 with a critical dislikes answer; do not use on the site.
 Note on #24: the approved homepage quote ("Flieber considers everything no other software picks up. It killed our Amazon stockouts.", Operations Manager) is stronger than the G2 text, which says "eliminated unnecessary stockouts" and "I wouldn't say we haven't had any stockouts", and G2 lists him as Amazon Brand Manager. Confirm the approved wording with Lifepro or use the G2 text.
+
+Confirmed by Fabricio (Nov 30): no reviewer has a tie to Flieber. Companies: Sohail C. = Southshore Fine Linens; Cassian M. = Mantaro Brands; Jenn A. = Zugu. Flieber plans AWD transfers but does not create AWD shipments (Amazon's API does not allow it), so Rob H.'s (#3) "automatic creation of AWD and FBA shipments" is not accurate: do not use #3. Lifepro (#24): the homepage now uses his G2 text.
