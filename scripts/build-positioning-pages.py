@@ -1626,7 +1626,7 @@ MC_CHANNELS = [
     ("Your own stores", "Shopify and BigCommerce forecast store by store, with one store routed into regional markets, each served by its own warehouse."),
     ("Wholesale", "Orders from Google Sheets, file uploads or SPS Commerce EDI counted as allocated, then checked against what actually shipped."),
     ("Amazon FBA", "Transfers from your warehouses and 3PLs to FBA drafted every cycle within case packs and lead times, and shipments created once you approve."),
-    ("One stock, your priorities", "Which channels get stock first, where to fall back when a location runs low and how backorders count, set once and applied every day."),
+    ("One stock, your priorities", "Priorities set at any level you choose, from a whole channel to one product in one store, and split down to each product and store every day."),
     ("New channels and launches", "A new channel or product starts from the closest matches in your portfolio, found by a tool that weighs 8 parameters, before it has sales."),
 ]
 
@@ -1647,7 +1647,7 @@ MC_FAQ = [
     ("How is wholesale handled?",
      "Wholesale orders come in through Google Sheets, file uploads or SPS Commerce EDI and are counted as allocated units, so no other channel plans on stock that’s already promised. Wholesale forecasts are checked against what actually shipped."),
     ("How do channels share stock?",
-     "By the priorities you set: which channels and stores get stock first, where to fall back when a location runs low and how backorders count. Your Flieber specialists set these rules with your team and keep them current."),
+     "By the priorities you set, at any level you choose: a channel, a region, a store or any group of products and stores. Whatever you set above the product and store level is split down to it, so each product in each store gets its share. Where to fall back when a location runs low and how backorders count follow the same rules, and your Flieber specialists set them with your team and keep them current."),
     ("Can one Shopify store be split into regions?",
      "Yes. Orders from one store can be routed into regional markets, each served by its own warehouse, and each region is planned on its own."),
     ("Can we test a promotion on one channel first?",
@@ -1676,10 +1676,12 @@ def mc_ask_view() -> str:
 def mc_main() -> str:
     C, W = _load_content()
     uc = {u["slug"]: u for u in C.USE_CASES}
+    qs = [C.QUOTES["zugu"], C.QUOTES["prime6"],
+          ("Flieber considers everything no other software picks up. It killed our Amazon stockouts.", "Tehsin Rashad", "Operations Manager, Lifepro Fitness")]  # approved homepage quote
     quotes = "\n".join(f'''          <article class="pv-card">
-            <blockquote><p>{_esc(C.QUOTES[k][0])}</p></blockquote>
-            <p class="pv-who"><b>{C.QUOTES[k][1]}</b><br>{_esc(C.QUOTES[k][2])}</p>
-          </article>''' for k in ("zugu", "prime6"))
+            <blockquote><p>{_esc(q)}</p></blockquote>
+            <p class="pv-who"><b>{n}</b><br>{_esc(r)}</p>
+          </article>''' for q, n, r in qs)
     rel = "\n".join(f'          <a class="pv-card pv-link" href="../use-cases/{s}/"><h3>{_esc(uc[s]["name"])} {ARROW}</h3></a>' for s in MC_RELATED)
     return f'''  <main id="main">
 
