@@ -1086,9 +1086,9 @@ FEAT_OVERRIDE = {  # title: (new title, new description)
 
 GROUP_TEXT = {  # id: (label, h2, lead, link)
     "data-layer": ("Data and context", "Your data and context, consolidated and current",
-                   "Your platform plans from everything your business knows, not only what your systems record: every channel, warehouse and supplier reconciled, plus the context your team and the web add.", None),
+                   "Every source makes your decisions better: your systems, plus the spreadsheets, decks and notes your team shares and what the web says about your brand. AI brings what matters from each one into your forecasts and plans.", None),
     "demand-forecasting": ("Demand forecasting", "Forecast what would have sold, not just what did",
-                           "Every model tested on your own sales, your context added as it happens and drift watched every week after you approve.", "product/demand-forecasting/"),
+                           "Every model tested on your own sales, your team’s context built in as it happens and every change reversible.", "product/demand-forecasting/"),
     "inventory-forecasting": ("Inventory forecasting", "See stockouts and overstock before they happen",
                               "Stock projected for every product at every location, from your supplier to every channel, with risks brought to you while there’s still time to act.", "product/inventory-forecasting/"),
     "replenishment": ("Replenishment", "Know what to buy, how much and when",
@@ -1299,8 +1299,8 @@ UC = {
         spec="On Core, approved plans are turned into purchase-order files. On Full, your Flieber specialists place the orders you approve and follow up with suppliers."),
     "ai-demand-forecasting": dict(
         lead="When a product stocks out, its sales history shows what you sold, not what you could have sold. Flieber corrects history for stockouts, spikes and promotions, then tests proprietary and industry-standard models on your own sales for each product and channel.",
-        then=["History pulled down by stockouts and spikes", "One model for every product", "Accuracy checked once a month, if at all"],
-        now=["History corrected, with actual sales kept visible", "The best model for each product and store", "Accuracy, bias and drift tracked every cycle"],
+        then=["History pulled down by stockouts and spikes", "One model for every product", "Promotions and launches added by hand, if at all"],
+        now=["History corrected, with actual sales kept visible", "The best model for each product and store", "Promotions, launches and targets built into the forecast"],
         points={3: "Your team’s knowledge added for promotions, launches and targets"},
         faq={0: ("How accurate are Flieber’s forecasts?", "Flieber’s proprietary models were developed with Nixtla and are 36% more accurate than our previous portfolio of 16 forecasting models, tested on 46,000 products. Each product and store uses whichever model, proprietary or industry standard, has the lowest error on your own sales.")},
         spec="Your Flieber specialists review forecast drift once you approve and, on Core and Full, review forecasts with your team every cycle."),
@@ -1314,7 +1314,7 @@ UC = {
         spec="Your Flieber specialists set backorder rules by product and store with your team and keep them current."),
 }
 
-MOD_LINK = {"data-layer": ("../../features/#data-layer", "Data and context", "Every channel, warehouse and supplier reconciled, plus the context your team and the web add."),
+MOD_LINK = {"data-layer": ("../../features/#data-layer", "Data and context", "Every source your brand has, with AI bringing what matters into your decisions."),
             "mcp": ("../../mcp/", "MCP and AI agents", "Connect Claude, ChatGPT and other AI tools to your Flieber.")}
 
 
