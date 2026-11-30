@@ -1187,6 +1187,168 @@ def features_main():
     return "".join(out), [(q, a) for q, a in faq_items]
 
 
+# ---------- /use-cases/* (Nov 30): same pattern as the product pages ----------
+# Steps, prompts and modules come from site_content.USE_CASES; leads, then and now, specialists and fixed answers are here.
+
+UC = {
+    "amazon-fba-replenishment": dict(
+        lead="Keep FBA stocked without living in Seller Central. Flieber forecasts your Amazon demand, drafts what to send from your warehouses and 3PLs, creates the inbound shipments once you approve and follows them to delivery.",
+        then=["Seller Central checked product by product", "Transfers rebuilt in a spreadsheet every week", "Shipments created and chased by hand"],
+        now=["Amazon demand forecast from history corrected for stockouts", "Transfers drafted every cycle within case packs and lead times", "Inbound shipments created from the approved plan and followed to delivery"],
+        spec="Your specialists keep your FBA rules, case packs and lead times current, and on Core and Full review the weekly transfers with your team."),
+    "claude-amazon-shopify-inventory": dict(
+        h1="Ask Claude about your Amazon and Shopify inventory",
+        lead="Ask Claude what’s running low, what to reorder and what a decision does to cash, and get answers from your Flieber: current data, mapped across Amazon, Shopify and every other channel. Your team can ask, and so can your specialists. ChatGPT and other AI tools connected through MCP work the same way.",
+        then=["Exports from each channel pasted into a chat", "Answers built on data nobody mapped or checked", "Every action carried out by hand afterwards"],
+        now=["Claude connected to your Flieber once, with no code", "Answers from current data, mapped across every channel", "Purchase orders or FBA shipments requested in the chat, under your approval rules"],
+        points={0: "Connect once through Flieber’s MCP server, with no code", 1: "Claude works from data mapped across every channel, not raw exports"},
+        faq={1: ("How long does it take to connect?", "A few minutes. The steps are on the MCP page.")},
+        spec="Your specialists use the same connection to prepare plans and answers for your team, so everyone works from the same platform."),
+    "shopify-inventory-forecasting": dict(
+        lead="Shopify sales rarely tell the whole story. Flieber forecasts each Shopify product together with Amazon, wholesale and every other channel drawing on the same stock, and flags where you’ll run out while there’s still time to act.",
+        then=["Shopify planned on its own, apart from Amazon and wholesale", "Forecasts pulled down by past stockouts", "Regional stock split by guesswork"],
+        now=["Shopify forecast with every channel drawing on the same stock", "History corrected for stockouts and promotions", "One store routed into regional markets, each with its own warehouse"],
+        points={0: "One-click native Shopify connection"},
+        faq={0: ("Does Flieber connect natively to Shopify?", "Yes, with a one-click native connection.")},
+        spec="Your specialists keep your Shopify mapping, regions and warehouses current, and review the biggest risks with your team."),
+    "kits-and-bundles": dict(
+        then=["Bundle sales tracked apart from their components", "Components running out without warning", "Assembly planned by hand"],
+        now=["Bundle demand converted into component needs automatically", "Each component planned with its own demand plus the bundles’", "Components bought, finished goods transferred"],
+        spec="Your specialists map your bundles to their components and keep them current as your catalog changes."),
+    "wholesale-edi-demand-planning": dict(
+        lead="Wholesale orders arrive in large, irregular batches that can drain the stock your DTC and marketplace channels depend on. Flieber plans wholesale in the same plan as every other channel, so you see what each order does to the rest of your stock.",
+        then=["Wholesale orders in a separate spreadsheet", "Big orders draining DTC and Amazon stock by surprise", "Wholesale forecasts never checked against what shipped"],
+        now=["Wholesale in the same plan as every other channel", "Wholesale orders counted as allocated, so no channel plans on promised units", "Forecasts reconciled against what actually shipped"],
+        points={0: "Bring in wholesale orders through Google Sheets, file uploads or SPS Commerce EDI, an assisted integration"},
+        faq={0: ("Does Flieber connect to SPS Commerce?", "Yes, as an assisted integration your specialists set up.")},
+        spec="Your specialists set up your wholesale feeds and review big orders with your team before they put other channels at risk."),
+    "multi-warehouse-3pl-inventory": dict(
+        then=["Each warehouse planned in its own sheet", "Transfers that fix one location and break another", "Orders split across warehouses by guesswork"],
+        now=["Stock projected for every warehouse and 3PL in one plan", "Transfers checked against the origin before they’re suggested", "Orders routed to the regions or warehouses you choose"],
+        points={0: "Connect 3PLs such as ShipBob, ShipHero and Extensiv through assisted integrations"},
+        faq={0: ("Which 3PLs does Flieber connect to?", "More than 20, including ShipBob, ShipHero, Extensiv, Flexport and ShipMonk, as assisted integrations. The full list is on the integrations page.")},
+        spec="Your specialists connect your 3PLs, keep routes and lead times current, and on Full follow logistics through to the warehouse."),
+    "purchase-order-automation": dict(
+        lead="Flieber drafts what to buy from each supplier, with MOQs, case packs and lead times applied, and once you approve, sends the purchase orders where they need to go: your ERP, or straight to the supplier in their own format.",
+        then=["Purchase orders rebuilt from a spreadsheet every cycle", "Retyped into the ERP and each supplier’s portal", "Approvals chased by email"],
+        now=["Purchase orders drafted by supplier and date, with costs", "Approved orders sent to your ERP or each supplier in their own format", "Every order follows your approval rules"],
+        points={1: "Push approved purchase orders into NetSuite, or into other ERPs through assisted integrations"},
+        faq={1: ("Which ERPs does Flieber push purchase orders into?", "NetSuite, and other ERPs through assisted integrations.")},
+        spec="On Core, approved plans are turned into purchase-order files. On Full, your specialists place the orders you approve and follow up with suppliers."),
+    "ai-demand-forecasting": dict(
+        lead="When a product stocks out, its sales history shows what you sold, not what you could have sold. Flieber corrects history for stockouts, spikes and promotions, then tests proprietary and industry-standard models on your own sales for each product and channel.",
+        then=["History pulled down by stockouts and spikes", "One model for every product", "Accuracy checked once a month, if at all"],
+        now=["History corrected, with actual sales kept visible", "The best model for each product and store", "Accuracy, bias and drift tracked every cycle"],
+        points={3: "Your team’s knowledge added for promotions, launches and targets"},
+        faq={0: ("How accurate are Flieber’s forecasts?", "Flieber’s proprietary models were developed with Nixtla and are 36% more accurate than our previous portfolio of 16 forecasting models, tested on 46,000 products. Each product and store uses whichever model, proprietary or industry standard, has the lowest error on your own sales.")},
+        spec="Your specialists review forecast drift once you approve and, on Core and Full, review forecasts with your team every cycle."),
+    "moq-container-planning": dict(
+        then=["Minimums and case packs applied by hand", "Containers filled by trial and error", "Budget checked after the order is built"],
+        now=["MOQs and case packs applied to every recommendation", "Orders fitted to container capacity", "Quantities fitted to budget and cash before you approve"],
+        spec="Your specialists keep supplier minimums, case packs and container rules current, combined across products where your suppliers allow."),
+    "backorders-preorders": dict(
+        then=["Backorders tracked outside the plan", "Reorders that ignore units already sold", "Preorders planned by hand"],
+        now=["Backorder demand counted in inventory and replenishment", "Reorders that cover what’s already sold", "Preorders planned against incoming stock"],
+        spec="Your specialists set backorder rules by product and store with your team and keep them current."),
+}
+
+MOD_LINK = {"data-layer": ("../../features/#data-layer", "Data and context", "Every channel, warehouse and supplier reconciled, plus the context your team and the web add."),
+            "mcp": ("../../mcp/", "MCP and AI agents", "Connect Claude, ChatGPT and other AI tools to your Flieber.")}
+
+
+def uc_main(u) -> str:
+    x = UC[u["slug"]]
+    h1 = x.get("h1", u["h1"])
+    lead = x.get("lead", u["lead"])
+    pts = [(x.get("points", {}).get(i, t), f) for i, (t, f) in enumerate(u["points"])]
+    steps = "\n".join(f'            <li><span class="pv-num" aria-hidden="true">{i}</span><div><b>{_esc(t)}</b><p><a class="pv-alt" href="../../features/#{f}">See the capability</a></p></div></li>'
+                      for i, (t, f) in enumerate(pts, 1))
+    asks = "\n".join(f'              <p class="df-u">{_esc(a)}</p>' for a in u["ask"])
+    faq = [x.get("faq", {}).get(i, (q, a)) for i, (q, a) in enumerate(u["faq"])]
+    mods = []
+    for m in u["modules"]:
+        if m in MOD_LINK:
+            mods.append(MOD_LINK[m])
+        else:
+            mod = {"demand-forecasting": "Demand forecasting", "inventory-forecasting": "Inventory forecasting",
+                   "replenishment": "Replenishment", "workflows": "Workflows"}[m]
+            mods.append((f"../../product/{m}/", mod, None))
+    mod_cards = "\n".join(f'''          <a class="pv-card pv-link" href="{h}"><h3>{n} {ARROW}</h3>{f"<p>{d}</p>" if d else ""}</a>''' for h, n, d in mods)
+    return f'''  <main id="main">
+
+    <section class="page-head pv-phead" aria-labelledby="uc-title">
+      <div class="wrap">
+        <div class="section-head" style="margin-bottom:0">
+          <span class="kicker">Use case</span>
+          <h1 class="h1" id="uc-title">{_esc(h1)}</h1>
+          <p class="lead">{lead}</p>
+          <div class="pv-actions">
+            <a class="btn btn-primary" href="{BOOK}">Talk to a specialist {ARROW}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+{then_now("What changes", "tn-title", x["then"], x["now"], soft=True)}
+
+    <section class="section" id="how-it-works" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="pv-build">
+          <div class="reveal">
+            <span class="kicker">How it works</span>
+            <h2 class="h2" id="how-title" style="margin-top:20px">What Flieber does</h2>
+            <ol class="pv-steps5" style="margin-top:28px">
+{steps}
+            </ol>
+          </div>
+          <div class="reveal">
+            <span class="kicker">Ask it</span>
+            <h2 class="h2" style="margin-top:20px">Whoever asks</h2>
+            <div class="df-view df-chat" style="margin-top:28px">
+              <div class="df-view-h"><b>Ask Flieber</b><small>in Flieber, Slack or Claude · your team or your specialists</small></div>
+{asks}
+            </div>
+            <div class="pv-spec"><b>Your specialists</b><p>{spec_text(x)}</p><a class="pv-alt" href="../../pricing/#plans">Compare the plans</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+{head("Questions", "Asked often", "faq-title")}
+        <div class="faq reveal">
+{faq_html([(_esc(q), _esc(a)) for q, a in faq])}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="related" aria-labelledby="rel-title">
+      <div class="wrap">
+{head("Related", "Where this lives in your Flieber", "rel-title")}
+        <div class="pv-3 reveal-stagger">
+{mod_cards}
+        </div>
+      </div>
+    </section>
+{final("See how this would work for your brand", "final-title")}
+  </main>''', faq
+
+
+def spec_text(x) -> str:
+    return x["spec"]
+
+
+def build_use_cases() -> None:
+    C, W = _load_content()
+    for u in C.USE_CASES:
+        main, faq = uc_main(u)
+        h1 = UC[u["slug"]].get("h1", u["h1"])
+        desc = re.sub(r"<[^>]+>", "", UC[u["slug"]].get("lead", u["lead"]))
+        desc = desc if len(desc) <= 300 else desc[:297].rsplit(" ", 1)[0] + "…"
+        write(f"use-cases/{u['slug']}/index.html", f"{h1} | Flieber", desc, main, faq,
+              extra_banned=("data layer", "Data layer", "Cin7", "Brightpearl", "dashboard", "Dashboard"))
+
+
 def main() -> None:
     write("pricing/index.html", "Pricing: one offer, three plans | Flieber",
           "One offer in three plans, Lite, Core and Full: a platform tailored to your brand and Flieber specialists who work with your team. Priced monthly by your size and plan.",
@@ -1200,6 +1362,7 @@ def main() -> None:
     write("product/replenishment/index.html", "Replenishment | Flieber",
           "Purchase and transfer plans drafted on every cycle, within your MOQs, cartons, containers, price breaks, lead times and cash. Your team approves every order.",
           rp_main(), RP_FAQ)
+    build_use_cases()
     fmain, ffaq = features_main()
     write("features/index.html", "Features: everything your Flieber platform does | Flieber",
           "Everything a Flieber platform does: your data and context, demand forecasting, inventory forecasting, replenishment, workflows and the ways your team and its AI tools work with them.",

@@ -8,7 +8,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Connect Claude to your Amazon and Shopify inventory data | Flieber</title>
+  <title>Ask Claude about your Amazon and Shopify inventory | Flieber</title>
   <link rel="icon" href="https://www.flieber.com/hubfs/flieber-2026/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#F5ED61">
 
@@ -1948,6 +1948,13 @@ a.int-tile:hover { border-color: var(--black); }
 .pv-mp-x{background:var(--yellow-light);border-top:0;border-radius:12px;padding:12px 14px;margin-top:2px}
 .pv-mp-x b{color:var(--black)}
 @supports (grid-template-rows:subgrid){.pv-span5>.pv-card{grid-row:span 5}}
+.pv-spec{margin-top:16px;background:var(--black);color:#fff;border-radius:18px;padding:20px 22px}
+.pv-spec b{display:block;font:600 12px/1.2 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--yellow);margin-bottom:8px}
+.pv-spec p{margin:0 0 10px;font-size:16px;line-height:1.5;color:rgba(240,245,246,.9)}
+.pv-spec .pv-alt{color:#fff}
+.pv-link{display:block;text-decoration:none;color:inherit;transition:border-color .2s}
+.pv-link:hover{border-color:var(--black)}
+.pv-link h3{margin:0 0 6px}
 
 </style>
 
@@ -1957,28 +1964,20 @@ a.int-tile:hover { border-color: var(--black); }
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
-      "@id": "https://www.flieber.com/#organization",
-      "name": "Flieber",
-      "url": "https://www.flieber.com",
-      "logo": "https://www.flieber.com/hubfs/flieber-2026/flieber-logo.svg",
-      "foundingDate": "2019"
-    },
-    {
       "@type": "WebPage",
       "@id": "https://www.flieber.com/use-cases/claude-amazon-shopify-inventory",
       "url": "https://www.flieber.com/use-cases/claude-amazon-shopify-inventory",
-      "name": "Connect Claude to your Amazon and Shopify inventory data",
-      "description": "Ask Claude what's running low, what to reorder and what a decision does to cash, and get answers from Flieber's current, contextualized data across Amazon, Shopify and every other channel. ChatGPT and any MCP-compatible agent work the same way.",
+      "name": "Ask Claude about your Amazon and Shopify inventory | Flieber",
+      "description": "Ask Claude what’s running low, what to reorder and what a decision does to cash, and get answers from your Flieber: current data, mapped across Amazon, Shopify and every other channel. Your team can ask, and so can your specialists. ChatGPT and other AI tools connected through MCP work the same way.",
       "isPartOf": {
-        "@type": "WebSite",
-        "url": "https://www.flieber.com"
+        "@id": "https://www.flieber.com/#website"
+      },
+      "publisher": {
+        "@id": "https://www.flieber.com/#organization"
       }
     },
     {
       "@type": "FAQPage",
-      "@id": "https://www.flieber.com/use-cases/claude-amazon-shopify-inventory#questions",
-      "url": "https://www.flieber.com/use-cases/claude-amazon-shopify-inventory",
       "mainEntity": [
         {
           "@type": "Question",
@@ -1993,7 +1992,7 @@ a.int-tile:hover { border-color: var(--black); }
           "name": "How long does it take to connect?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A few minutes. The steps are on /mcp."
+            "text": "A few minutes. The steps are on the MCP page."
           }
         }
       ]
@@ -2054,105 +2053,99 @@ a.int-tile:hover { border-color: var(--black); }
 
   <main id="main">
 
-    <section class="page-head sol-head" aria-labelledby="page-title">
+    <section class="page-head pv-phead" aria-labelledby="uc-title">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head" style="margin-bottom:0">
           <span class="kicker">Use case</span>
-          <h1 class="h1" id="page-title">Connect Claude to your Amazon and Shopify inventory data</h1>
-          <p class="lead">Ask Claude what’s running low, what to reorder and what a decision does to cash, and get answers from Flieber’s current, contextualized data across Amazon, Shopify and every other channel. ChatGPT and any MCP-compatible agent work the same way.</p>
-        </div>
-        <div class="sol-actions">
-          <a class="btn btn-primary" href="https://www.flieber.com/free-trial">Start free trial <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" href="https://www.flieber.com/book-a-demo">Book a demo</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-soft" id="how" aria-labelledby="how-title">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="kicker">Features</span>
-          <h2 class="h2" id="how-title" style="margin-top:20px">How Flieber handles it</h2>
-        </div>
-        <div class="feat-grid">
-            <a class="feat-card sol-feat" href="/features#mcp-server">
-              <h3 class="h3">Connect once through Flieber’s MCP server, with no code <span class="arrow" aria-hidden="true">→</span></h3>
-            </a>
-            <a class="feat-card sol-feat" href="/features#cross-channel-sku-mapping">
-              <h3 class="h3">Claude works from unified, mapped data instead of raw exports from each channel <span class="arrow" aria-hidden="true">→</span></h3>
-            </a>
-            <a class="feat-card sol-feat" href="/features#control-and-approval">
-              <h3 class="h3">Request actions such as purchase orders or FBA shipments, under your approval rules <span class="arrow" aria-hidden="true">→</span></h3>
-            </a>
+          <h1 class="h1" id="uc-title">Ask Claude about your Amazon and Shopify inventory</h1>
+          <p class="lead">Ask Claude what’s running low, what to reorder and what a decision does to cash, and get answers from your Flieber: current data, mapped across Amazon, Shopify and every other channel. Your team can ask, and so can your specialists. ChatGPT and other AI tools connected through MCP work the same way.</p>
+          <div class="pv-actions">
+            <a class="btn btn-primary" href="https://www.flieber.com/book-a-demo">Talk to a specialist <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="ask" aria-labelledby="ask-title">
+    <section class="section section-soft pv-tn-sec" id="then-and-now" aria-labelledby="tn-title">
       <div class="wrap">
-        <div class="section-head">
-          <span class="kicker">Examples</span>
-          <h2 class="h2" id="ask-title" style="margin-top:20px">Ask Flieber</h2>
+        <div class="section-head reveal">
+          <span class="kicker">Then and now</span>
+          <h2 class="h2" id="tn-title" style="margin-top:20px">What changes</h2>
         </div>
-        <ul class="uc-asks">
-          <li>“Which of our top SKUs run out on Amazon before their next purchase order lands?”</li>
-          <li>“Split last week’s Shopify orders by region and show what each warehouse needs to cover the next 30 days.”</li>
-        </ul>
-        <p class="link-row"><a class="link-arrow" href="/prompt-ideas">More prompt ideas <span class="arrow" aria-hidden="true">→</span></a></p>
+        <div class="pv-tn reveal-stagger">
+          <div class="pv-tn-old"><p class="pv-tn-h">The old way</p><ul><li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="1.6"/></svg><span>Exports from each channel pasted into a chat</span></li><li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="1.6"/></svg><span>Answers built on data nobody mapped or checked</span></li><li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="1.6"/></svg><span>Every action carried out by hand afterwards</span></li></ul></div>
+          <div class="pv-tn-new"><p class="pv-tn-h">Your Flieber</p><ul><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.3l3.2 3.2L13 4.7" stroke="currentColor" stroke-width="1.7"/></svg><span>Claude connected to your Flieber once, with no code</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.3l3.2 3.2L13 4.7" stroke="currentColor" stroke-width="1.7"/></svg><span>Answers from current data, mapped across every channel</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.3l3.2 3.2L13 4.7" stroke="currentColor" stroke-width="1.7"/></svg><span>Purchase orders or FBA shipments requested in the chat, under your approval rules</span></li></ul></div>
+        </div>
       </div>
     </section>
 
-    <section class="section section-soft" id="questions" aria-labelledby="questions-title">
+    <section class="section" id="how-it-works" aria-labelledby="how-title">
       <div class="wrap">
-        <div class="section-head">
+        <div class="pv-build">
+          <div class="reveal">
+            <span class="kicker">How it works</span>
+            <h2 class="h2" id="how-title" style="margin-top:20px">What Flieber does</h2>
+            <ol class="pv-steps5" style="margin-top:28px">
+            <li><span class="pv-num" aria-hidden="true">1</span><div><b>Connect once through Flieber’s MCP server, with no code</b><p><a class="pv-alt" href="/features#mcp-server">See the capability</a></p></div></li>
+            <li><span class="pv-num" aria-hidden="true">2</span><div><b>Claude works from data mapped across every channel, not raw exports</b><p><a class="pv-alt" href="/features#cross-channel-sku-mapping">See the capability</a></p></div></li>
+            <li><span class="pv-num" aria-hidden="true">3</span><div><b>Request actions such as purchase orders or FBA shipments, under your approval rules</b><p><a class="pv-alt" href="/features#control-and-approval">See the capability</a></p></div></li>
+            </ol>
+          </div>
+          <div class="reveal">
+            <span class="kicker">Ask it</span>
+            <h2 class="h2" style="margin-top:20px">Whoever asks</h2>
+            <div class="df-view df-chat" style="margin-top:28px">
+              <div class="df-view-h"><b>Ask Flieber</b><small>in Flieber, Slack or Claude · your team or your specialists</small></div>
+              <p class="df-u">Which Amazon SKUs stock out in the next 30 days?</p>
+              <p class="df-u">Compare Shopify and Amazon sell-through for the holiday bundle.</p>
+            </div>
+            <div class="pv-spec"><b>Your specialists</b><p>Your specialists use the same connection to prepare plans and answers for your team, so everyone works from the same platform.</p><a class="pv-alt" href="/pricing#plans">Compare the plans</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section-head reveal">
           <span class="kicker">Questions</span>
-          <h2 class="h2" id="questions-title" style="margin-top:20px">Questions</h2>
+          <h2 class="h2" id="faq-title" style="margin-top:20px">Asked often</h2>
         </div>
-        <div class="feat-faq">
-          <div class="feat-faq-item">
-            <h3 class="h3">Which AI assistants work with Flieber?</h3>
+        <div class="faq reveal">
+          <details>
+            <summary>Which AI assistants work with Flieber?<span class="plus" aria-hidden="true"></span></summary>
             <p>Claude Desktop, Claude Code, Cursor, Muse and any other local MCP client, through Flieber CLI. Claude and ChatGPT in the browser, as a custom connector.</p>
-          </div>
-          <div class="feat-faq-item">
-            <h3 class="h3">How long does it take to connect?</h3>
-            <p>A few minutes. The steps are on /mcp.</p>
-          </div>
+          </details>
+          <details>
+            <summary>How long does it take to connect?<span class="plus" aria-hidden="true"></span></summary>
+            <p>A few minutes. The steps are on the MCP page.</p>
+          </details>
         </div>
       </div>
     </section>
 
-    <section class="section" id="related" aria-labelledby="related-title">
+    <section class="section" id="related" aria-labelledby="rel-title">
       <div class="wrap">
-        <div class="section-head">
-          <span class="kicker">Modules</span>
-          <h2 class="h2" id="related-title" style="margin-top:20px">Related modules</h2>
+        <div class="section-head reveal">
+          <span class="kicker">Related</span>
+          <h2 class="h2" id="rel-title" style="margin-top:20px">Where this lives in your Flieber</h2>
         </div>
-        <div class="mod-grid">
-          <a class="mod-card" href="/product/data-layer">
-            <h3 class="h3">Data layer <span class="arrow" aria-hidden="true">→</span></h3>
-            <p>One current, reconciled view of every channel, warehouse and supplier, ready for your team or your own tools. Available on its own.</p>
-          </a>
-          <a class="mod-card" href="/mcp">
-            <h3 class="h3">MCP and AI agents <span class="arrow" aria-hidden="true">→</span></h3>
-          </a>
+        <div class="pv-3 reveal-stagger">
+          <a class="pv-card pv-link" href="/features#data-layer"><h3>Data and context <span class="arrow" aria-hidden="true">→</span></h3><p>Every channel, warehouse and supplier reconciled, plus the context your team and the web add.</p></a>
+          <a class="pv-card pv-link" href="/mcp"><h3>MCP and AI agents <span class="arrow" aria-hidden="true">→</span></h3><p>Connect Claude, ChatGPT and other AI tools to your Flieber.</p></a>
         </div>
       </div>
     </section>
 
-    <section class="section try" id="next" aria-labelledby="next-title">
-      <div class="wrap" style="position:relative">
-        <div class="section-head">
-          <span class="kicker">Next step</span>
-          <h2 class="h2" id="next-title" style="margin-top:20px">This is one part of what Flieber does</h2>
+    <section class="section pv-final" id="talk-to-a-specialist" aria-labelledby="final-title">
+      <div class="wrap">
+        <span class="kicker">Next step</span>
+        <h2 class="h2" id="final-title">See how this would work for your brand</h2>
+        <div class="pv-actions">
+          <a class="btn btn-primary" href="https://www.flieber.com/book-a-demo">Talk to a specialist <span class="arrow" aria-hidden="true">→</span></a>
         </div>
-        <div class="try-actions">
-          <a class="btn btn-primary" href="https://www.flieber.com/free-trial">Start free trial <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" href="https://www.flieber.com/book-a-demo">Book a demo</a>
-        </div>
-        <p class="link-row"><a class="link-arrow" href="/features">See everything Flieber does <span class="arrow" aria-hidden="true">→</span></a></p>
       </div>
     </section>
-
   </main>
 
   <!-- ================= FOOTER ================= -->

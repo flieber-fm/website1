@@ -1948,6 +1948,13 @@ a.int-tile:hover { border-color: var(--black); }
 .pv-mp-x{background:var(--yellow-light);border-top:0;border-radius:12px;padding:12px 14px;margin-top:2px}
 .pv-mp-x b{color:var(--black)}
 @supports (grid-template-rows:subgrid){.pv-span5>.pv-card{grid-row:span 5}}
+.pv-spec{margin-top:16px;background:var(--black);color:#fff;border-radius:18px;padding:20px 22px}
+.pv-spec b{display:block;font:600 12px/1.2 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--yellow);margin-bottom:8px}
+.pv-spec p{margin:0 0 10px;font-size:16px;line-height:1.5;color:rgba(240,245,246,.9)}
+.pv-spec .pv-alt{color:#fff}
+.pv-link{display:block;text-decoration:none;color:inherit;transition:border-color .2s}
+.pv-link:hover{border-color:var(--black)}
+.pv-link h3{margin:0 0 6px}
 
 </style>
 
@@ -1957,35 +1964,27 @@ a.int-tile:hover { border-color: var(--black); }
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
-      "@id": "https://www.flieber.com/#organization",
-      "name": "Flieber",
-      "url": "https://www.flieber.com",
-      "logo": "https://www.flieber.com/hubfs/flieber-2026/flieber-logo.svg",
-      "foundingDate": "2019"
-    },
-    {
       "@type": "WebPage",
       "@id": "https://www.flieber.com/use-cases/wholesale-edi-demand-planning",
       "url": "https://www.flieber.com/use-cases/wholesale-edi-demand-planning",
-      "name": "Wholesale and EDI demand planning, in the same plan as every other channel",
-      "description": "Wholesale orders arrive in large, irregular batches that can drain the stock your DTC and marketplace channels depend on. For many brands, Flieber is the first place they see the combined demand and inventory consumption of both their retail and wholesale channels.",
+      "name": "Wholesale and EDI demand planning, in the same plan as every other channel | Flieber",
+      "description": "Wholesale orders arrive in large, irregular batches that can drain the stock your DTC and marketplace channels depend on. Flieber plans wholesale in the same plan as every other channel, so you see what each order does to the rest of your stock.",
       "isPartOf": {
-        "@type": "WebSite",
-        "url": "https://www.flieber.com"
+        "@id": "https://www.flieber.com/#website"
+      },
+      "publisher": {
+        "@id": "https://www.flieber.com/#organization"
       }
     },
     {
       "@type": "FAQPage",
-      "@id": "https://www.flieber.com/use-cases/wholesale-edi-demand-planning#questions",
-      "url": "https://www.flieber.com/use-cases/wholesale-edi-demand-planning",
       "mainEntity": [
         {
           "@type": "Question",
           "name": "Does Flieber connect to SPS Commerce?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, as an assisted integration on paid plans."
+            "text": "Yes, as an assisted integration your specialists set up."
           }
         },
         {
@@ -2054,106 +2053,99 @@ a.int-tile:hover { border-color: var(--black); }
 
   <main id="main">
 
-    <section class="page-head sol-head" aria-labelledby="page-title">
+    <section class="page-head pv-phead" aria-labelledby="uc-title">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head" style="margin-bottom:0">
           <span class="kicker">Use case</span>
-          <h1 class="h1" id="page-title">Wholesale and EDI demand planning, in the same plan as every other channel</h1>
-          <p class="lead">Wholesale orders arrive in large, irregular batches that can drain the stock your DTC and marketplace channels depend on. For many brands, Flieber is the first place they see the combined demand and inventory consumption of both their retail and wholesale channels.</p>
-        </div>
-        <div class="sol-actions">
-          <a class="btn btn-primary" href="https://www.flieber.com/free-trial">Start free trial <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" href="https://www.flieber.com/book-a-demo">Book a demo</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-soft" id="how" aria-labelledby="how-title">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="kicker">Features</span>
-          <h2 class="h2" id="how-title" style="margin-top:20px">How Flieber handles it</h2>
-        </div>
-        <div class="feat-grid">
-            <a class="feat-card sol-feat" href="/features#uploads-and-google-sheets">
-              <h3 class="h3">Bring in wholesale orders through Google Sheets, file uploads or SPS Commerce EDI <span class="arrow" aria-hidden="true">→</span></h3>
-            </a>
-            <a class="feat-card sol-feat" href="/features#inventory-projections">
-              <h3 class="h3">Count wholesale purchase orders as allocated units <span class="arrow" aria-hidden="true">→</span></h3>
-            </a>
-            <a class="feat-card sol-feat" href="/features#wholesale-forecast-reconciliation">
-              <h3 class="h3">Reconcile wholesale forecasts against what actually shipped (on request) <span class="arrow" aria-hidden="true">→</span></h3>
-            </a>
+          <h1 class="h1" id="uc-title">Wholesale and EDI demand planning, in the same plan as every other channel</h1>
+          <p class="lead">Wholesale orders arrive in large, irregular batches that can drain the stock your DTC and marketplace channels depend on. Flieber plans wholesale in the same plan as every other channel, so you see what each order does to the rest of your stock.</p>
+          <div class="pv-actions">
+            <a class="btn btn-primary" href="https://www.flieber.com/book-a-demo">Talk to a specialist <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="ask" aria-labelledby="ask-title">
+    <section class="section section-soft pv-tn-sec" id="then-and-now" aria-labelledby="tn-title">
       <div class="wrap">
-        <div class="section-head">
-          <span class="kicker">Examples</span>
-          <h2 class="h2" id="ask-title" style="margin-top:20px">Ask Flieber</h2>
+        <div class="section-head reveal">
+          <span class="kicker">Then and now</span>
+          <h2 class="h2" id="tn-title" style="margin-top:20px">What changes</h2>
         </div>
-        <ul class="uc-asks">
-          <li>“When a large wholesale order comes in, check whether fulfilling it puts DTC or Amazon stock at risk and recommend whether to accept, split, delay or replenish.”</li>
-          <li>“Review my forecast every week and flag products where it looks wrong: new products with little history, products affected by stockouts, sudden accelerations, discontinued products still showing demand and products where actual sales are consistently above or below forecast.”</li>
-        </ul>
-        <p class="link-row"><a class="link-arrow" href="/prompt-ideas">More prompt ideas <span class="arrow" aria-hidden="true">→</span></a></p>
+        <div class="pv-tn reveal-stagger">
+          <div class="pv-tn-old"><p class="pv-tn-h">The old way</p><ul><li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="1.6"/></svg><span>Wholesale orders in a separate spreadsheet</span></li><li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="1.6"/></svg><span>Big orders draining DTC and Amazon stock by surprise</span></li><li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="1.6"/></svg><span>Wholesale forecasts never checked against what shipped</span></li></ul></div>
+          <div class="pv-tn-new"><p class="pv-tn-h">Your Flieber</p><ul><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.3l3.2 3.2L13 4.7" stroke="currentColor" stroke-width="1.7"/></svg><span>Wholesale in the same plan as every other channel</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.3l3.2 3.2L13 4.7" stroke="currentColor" stroke-width="1.7"/></svg><span>Wholesale orders counted as allocated, so no channel plans on promised units</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.3l3.2 3.2L13 4.7" stroke="currentColor" stroke-width="1.7"/></svg><span>Forecasts reconciled against what actually shipped</span></li></ul></div>
+        </div>
       </div>
     </section>
 
-    <section class="section section-soft" id="questions" aria-labelledby="questions-title">
+    <section class="section" id="how-it-works" aria-labelledby="how-title">
       <div class="wrap">
-        <div class="section-head">
+        <div class="pv-build">
+          <div class="reveal">
+            <span class="kicker">How it works</span>
+            <h2 class="h2" id="how-title" style="margin-top:20px">What Flieber does</h2>
+            <ol class="pv-steps5" style="margin-top:28px">
+            <li><span class="pv-num" aria-hidden="true">1</span><div><b>Bring in wholesale orders through Google Sheets, file uploads or SPS Commerce EDI, an assisted integration</b><p><a class="pv-alt" href="/features#uploads-and-google-sheets">See the capability</a></p></div></li>
+            <li><span class="pv-num" aria-hidden="true">2</span><div><b>Count wholesale purchase orders as allocated units</b><p><a class="pv-alt" href="/features#inventory-projections">See the capability</a></p></div></li>
+            <li><span class="pv-num" aria-hidden="true">3</span><div><b>Reconcile wholesale forecasts against what actually shipped (on request)</b><p><a class="pv-alt" href="/features#wholesale-forecast-reconciliation">See the capability</a></p></div></li>
+            </ol>
+          </div>
+          <div class="reveal">
+            <span class="kicker">Ask it</span>
+            <h2 class="h2" style="margin-top:20px">Whoever asks</h2>
+            <div class="df-view df-chat" style="margin-top:28px">
+              <div class="df-view-h"><b>Ask Flieber</b><small>in Flieber, Slack or Claude · your team or your specialists</small></div>
+              <p class="df-u">Does this wholesale order put our Amazon stock at risk?</p>
+              <p class="df-u">Tell me in Slack when a wholesale order puts DTC stock at risk.</p>
+            </div>
+            <div class="pv-spec"><b>Your specialists</b><p>Your specialists set up your wholesale feeds and review big orders with your team before they put other channels at risk.</p><a class="pv-alt" href="/pricing#plans">Compare the plans</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section-head reveal">
           <span class="kicker">Questions</span>
-          <h2 class="h2" id="questions-title" style="margin-top:20px">Questions</h2>
+          <h2 class="h2" id="faq-title" style="margin-top:20px">Asked often</h2>
         </div>
-        <div class="feat-faq">
-          <div class="feat-faq-item">
-            <h3 class="h3">Does Flieber connect to SPS Commerce?</h3>
-            <p>Yes, as an assisted integration on paid plans.</p>
-          </div>
-          <div class="feat-faq-item">
-            <h3 class="h3">Are wholesale orders counted as allocated stock?</h3>
+        <div class="faq reveal">
+          <details>
+            <summary>Does Flieber connect to SPS Commerce?<span class="plus" aria-hidden="true"></span></summary>
+            <p>Yes, as an assisted integration your specialists set up.</p>
+          </details>
+          <details>
+            <summary>Are wholesale orders counted as allocated stock?<span class="plus" aria-hidden="true"></span></summary>
             <p>Yes, so other channels don’t plan on units that are already promised.</p>
-          </div>
+          </details>
         </div>
       </div>
     </section>
 
-    <section class="section" id="related" aria-labelledby="related-title">
+    <section class="section" id="related" aria-labelledby="rel-title">
       <div class="wrap">
-        <div class="section-head">
-          <span class="kicker">Modules</span>
-          <h2 class="h2" id="related-title" style="margin-top:20px">Related modules</h2>
+        <div class="section-head reveal">
+          <span class="kicker">Related</span>
+          <h2 class="h2" id="rel-title" style="margin-top:20px">Where this lives in your Flieber</h2>
         </div>
-        <div class="mod-grid">
-          <a class="mod-card" href="/product/data-layer">
-            <h3 class="h3">Data layer <span class="arrow" aria-hidden="true">→</span></h3>
-            <p>One current, reconciled view of every channel, warehouse and supplier, ready for your team or your own tools. Available on its own.</p>
-          </a>
-          <a class="mod-card" href="/product/demand-forecasting">
-            <h3 class="h3">Demand forecasting <span class="arrow" aria-hidden="true">→</span></h3>
-            <p>Forecasts for every product on every channel, corrected for stockouts and promotions.</p>
-          </a>
+        <div class="pv-3 reveal-stagger">
+          <a class="pv-card pv-link" href="/features#data-layer"><h3>Data and context <span class="arrow" aria-hidden="true">→</span></h3><p>Every channel, warehouse and supplier reconciled, plus the context your team and the web add.</p></a>
+          <a class="pv-card pv-link" href="/product/demand-forecasting"><h3>Demand forecasting <span class="arrow" aria-hidden="true">→</span></h3></a>
         </div>
       </div>
     </section>
 
-    <section class="section try" id="next" aria-labelledby="next-title">
-      <div class="wrap" style="position:relative">
-        <div class="section-head">
-          <span class="kicker">Next step</span>
-          <h2 class="h2" id="next-title" style="margin-top:20px">This is one part of what Flieber does</h2>
+    <section class="section pv-final" id="talk-to-a-specialist" aria-labelledby="final-title">
+      <div class="wrap">
+        <span class="kicker">Next step</span>
+        <h2 class="h2" id="final-title">See how this would work for your brand</h2>
+        <div class="pv-actions">
+          <a class="btn btn-primary" href="https://www.flieber.com/book-a-demo">Talk to a specialist <span class="arrow" aria-hidden="true">→</span></a>
         </div>
-        <div class="try-actions">
-          <a class="btn btn-primary" href="https://www.flieber.com/free-trial">Start free trial <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" href="https://www.flieber.com/book-a-demo">Book a demo</a>
-        </div>
-        <p class="link-row"><a class="link-arrow" href="/features">See everything Flieber does <span class="arrow" aria-hidden="true">→</span></a></p>
       </div>
     </section>
-
   </main>
 
   <!-- ================= FOOTER ================= -->
