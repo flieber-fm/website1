@@ -1446,7 +1446,7 @@ def integrations_index():
         <div class="section-head" style="margin-bottom:0">
           <span class="kicker">Integrations</span>
           <h1 class="h1" id="int-title">Every source makes your decisions better</h1>
-          <p class="lead">Flieber connects to the systems you run on, from marketplaces and ERPs to any tool with an MCP server, and uses AI to bring what matters from each one into how your platform decides.</p>
+          <p class="lead">Flieber connects to any data source, from the systems your brand runs on, such as marketplaces and ERPs, to your listings, marketing plans and even competitive data, and uses AI to bring what matters into your decision-making process.</p>
           <div class="pv-actions">
             <a class="btn btn-primary" href="{BOOK}">Talk to a specialist {ARROW}</a>
             <a class="pv-alt" href="#directory">Find your system</a>
