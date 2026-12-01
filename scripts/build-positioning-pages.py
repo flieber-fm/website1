@@ -1935,6 +1935,20 @@ def cli_main() -> str:
            '        </div>')
     return m[:old.start()] + new + m[old.end():]
 
+
+# ---------- /prompt-ideas (Dec 1): ideas stay in work_content.py; buttons and module names follow the offer ----------
+
+def prompts_main() -> str:
+    t = (ROOT / "prompt-ideas/index.html").read_text(encoding="utf-8")
+    m = re.search(r"  <main id=\"main\">.*?</main>", t, re.S).group(0)
+    trial = re.compile(r'<a class="btn btn-primary" href="https://www\.flieber\.com/free-trial">Start free trial <span class="arrow" aria-hidden="true">→</span></a>\s*<a class="btn btn-ghost" href="https://www\.flieber\.com/book-a-demo">Book a demo</a>')
+    found = trial.findall(m)
+    assert len(found) in (0, 2), f"prompt-ideas buttons: {len(found)}"  # 0 when re-run without build-content
+    m = trial.sub(f'<a class="btn btn-primary" href="{BOOK}">Talk to a specialist {ARROW}</a>\n          <a class="btn btn-ghost" href="#jobs">See the ideas</a>', m, count=1)
+    m = trial.sub(f'<a class="btn btn-primary" href="{BOOK}">Talk to a specialist {ARROW}</a>', m, count=1)
+    m = m.replace(">Data layer<", ">Data and context<")
+    return m
+
 def main() -> None:
     write("pricing/index.html", "Pricing: one offer, three plans | Flieber",
           "One offer in three plans, Lite, Core and Full: a platform tailored to your brand and Flieber specialists who work with your team. Priced monthly by your size and plan.",
@@ -1965,6 +1979,7 @@ def main() -> None:
           ag_main(), AG_FAQ, extra_banned=("dashboard", "Dashboard", "Cin7", "one place instead"))
     write("mcp/index.html", None, None, mcp_main(), None, extra_banned=("free trial", "Free trial", "account team"))
     write("developers/cli/index.html", None, None, cli_main(), None, extra_banned=("free trial", "Free trial", "Book a demo", "account team"))
+    write("prompt-ideas/index.html", None, None, prompts_main(), None, extra_banned=("free trial", "Free trial", "Book a demo", "Data layer", "data layer", "On a demo"))
 
 
 if __name__ == "__main__":

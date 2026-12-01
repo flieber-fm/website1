@@ -11,16 +11,16 @@ PAGE = {
     "h1": "Prompt ideas for your operation",
     "lead": ("Ask a question, test a decision or hand off a recurring job, in plain language, in the Flieber app, in "
              "Slack or in Claude, Cursor, Muse or any MCP-compatible agent. Below are ideas to start from: examples of jobs "
-             "operators give Flieber, what Flieber does with each one and what comes back. They're not a complete list."),
+             "Flieber takes on, what it does with each one and what comes back. Your team can ask, and so can your Flieber specialists. They're not a complete list."),
     "ideas_label": "Ideas to start from",
     "own_h": "Not on the list?",
     "own": ("Describe the job in your own words. If it runs on your sales, inventory and supply chain data or your "
             "connected apps, Flieber can probably take it on."),
-    "own_link": "Book a demo and we'll show you how",
-    "note": ("Some of these need a connection or a workflow set up for your account. On a demo we'll show which ones run "
-             "on your setup today."),
-    "close_h2": "Try it on your own data",
-    "close_body": "Start a 14-day free trial, connect your channels and ask your first question in minutes.",
+    "own_link": "Talk to a specialist and we'll show you how",
+    "note": ("Some of these need a connection or a workflow set up for your account. Your Flieber specialists can show "
+             "which ones run on your setup today and set up the rest."),
+    "close_h2": "See which of these your Flieber would take on first",
+    "close_body": "Talk to a specialist about your channels, your suppliers and the jobs your team repeats every cycle.",
     "more": "More prompt ideas",
     "custom_label": "Requires custom configuration",
     "custom_note": "Connect the right sources through Flieber's MCP client; not available out of the box.",
