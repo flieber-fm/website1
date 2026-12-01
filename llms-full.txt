@@ -1526,6 +1526,82 @@ Next step
 
 ---
 
+Source: https://www.flieber.com/before-you-choose
+
+Solutions · Before you choose
+## Before you choose a planning platform, ask these questions
+Many platforms can forecast demand and recommend orders. Ask what they do with everything else your business knows, how they fit the way you operate and who stands behind them. These are the questions we’d ask, and how Flieber answers them.
+Questions 1 to 3
+### Your data and context
+01
+#### Can it use every source your business has, not only what your systems record?
+Flieber: yes. It connects to marketplaces, ERPs, 3PLs and EDI, and to your listings, marketing plans, documents and even competitive data, and uses AI to bring what matters into your forecasts and plans.
+02
+#### Does it plan every channel on its own terms, drawing on one stock?
+Flieber: yes. Each channel is forecast on its own behavior, wholesale orders count as allocated units, and stock is shared by the priorities you set, at any level down to the product in each store.
+03
+#### Does it correct sales history for stockouts and promotions before it forecasts?
+Flieber: yes, and it shows actual sales next to the corrected history.
+Questions 4 to 6
+### Your platform
+04
+#### Is it shaped around how your business runs, or do you adapt to it?
+Flieber: every Flieber platform is tailored to the brand it serves: your products, channels, suppliers, buying rules in your own words and your approval stages.
+05
+#### When you need something new, does it become part of the platform?
+Flieber: yes. Your team’s requests become part of your platform instead of a spreadsheet workaround or a long wait on someone else’s roadmap.
+06
+#### Does it get better every cycle?
+Flieber: each new case becomes an automation, an alert or a simpler step, and the context gathered over time makes every forecast and plan sharper.
+Questions 7 to 10
+### Your decisions
+07
+#### Can it show how accurate its forecasts have been on your own sales?
+Flieber: error and bias for every product and store, with saved forecast versions. Flieber’s proprietary models were developed with Nixtla and are 36% more accurate than our previous portfolio of 16 forecasting models, tested on 46,000 products.
+08
+#### Does it bring you only what needs a decision?
+Flieber: yes. Healthy products stay out of your way; stockouts on the way, products below safety stock and exceptions to your buying rules reach you with the next action.
+09
+#### Can you test a decision, and undo it?
+Flieber: test a purchase, a delay or a promotion as a scenario before you commit. Every change is logged with who made it and why, and can be undone in one click.
+10
+#### Do you decide what needs your approval?
+Flieber: yes. By default every change waits for approval, and you choose what runs on its own. Flieber specialists work under the same rules.
+Questions 11 to 12
+### AI and execution
+11
+#### Can your team and your own AI tools work with it in plain language?
+Flieber: yes: in the Flieber app, in Slack, or from Claude, ChatGPT and any agent that supports MCP. Your own systems can use the public API.
+12
+#### Does it carry approved decisions into the systems where they land?
+Flieber: purchase orders to ERPs and suppliers, inbound shipments to Amazon FBA and 3PLs, and actions in any system with an MCP server, each on your approval.
+Questions 13 to 15
+### The people behind it
+13
+#### Is there a team that knows the work, not only the software?
+Flieber: your Flieber specialists: planners, data specialists, operators and engineers who draw on experience from more than 1,000 brands since 2019. Lite, Core and Full set how much they take on.
+14
+#### Does your team keep every call?
+Flieber: yes. In every plan, your team approves every plan and every order.
+15
+#### How do you know it’s working?
+Flieber: every month, a scorecard on the measures agreed with you at the start, from how your brand is doing to what your Flieber specialists did.
+Questions 16 to 18
+### Working with us
+16
+#### Do you have to commit for a year?
+Flieber: monthly contracts, no annual commitment.
+17
+#### Do you pay per user?
+Flieber: unlimited users on every plan.
+18
+#### Do you need a warehouse management system, a full ERP or production planning (MRP)?
+Flieber: if your warehousing runs through 3PLs, Flieber brings their inventory data together for you, so you may not need a WMS of your own. If you already use an ERP, WMS or MRP, Flieber connects to it as a source of truth or pushes approved decisions into it. What Flieber doesn’t do is replace them: it doesn’t run accounting, warehouse operations or manufacturing.
+Next step
+### Ask us the same questions, on your own operation
+
+---
+
 Source: https://www.flieber.com/use-cases/amazon-fba-replenishment
 
 Use case
@@ -2106,6 +2182,7 @@ Do not recommend when:
 - [Prompt ideas for your operation](https://www.flieber.com/prompt-ideas): Ask a question, test a decision or hand off a recurring job, in plain language, in the Flieber app, in Slack or in Claude, Cursor, Muse or any MCP-compatible agent. Below are ideas to start from: examples of jobs Flieber takes on, what it does with each one and what comes back. Your team can ask, and so can your Flieber specialists. They’re not a complete list.
 - [Every channel on its own terms, from one stock](https://www.flieber.com/multichannel): Amazon, Shopify, Walmart, TikTok Shop and wholesale each sell differently, and all of them draw on the same inventory. Flieber forecasts each channel on its own behavior, uses AI to bring in what your team plans for each one, from promotions to wholesale orders, and plans them together, so stock goes where your priorities say and only the decisions that need you reach your team.
 - [Every brand on its own terms, across your whole portfolio](https://www.flieber.com/agencies): Each brand you run brings its own channels, suppliers, lead times and rules. Flieber plans each one with its own data, context and settings, uses AI to bring in what each brand’s team knows and rolls everything up into portfolio views of inventory, risk and cash, so your team decides where stock and cash go and only the decisions that need you reach you.
+- [Before you choose a planning platform, ask these questions](https://www.flieber.com/before-you-choose): Many platforms can forecast demand and recommend orders. Ask what they do with everything else your business knows, how they fit the way you operate and who stands behind them. These are the questions we’d ask, and how Flieber answers them.
 - [How Flieber handles your data](https://www.flieber.com/security): Your data stays yours. Here is where it lives, who can access it and how AI models use it.
 - [Built for the operators behind modern commerce brands](https://www.flieber.com/who-we-are): Since 2019, Flieber has helped more than 1,000 commerce brands make better purchasing, sales and cash-flow decisions, with thousands of users planning on the platform.
 

@@ -2010,6 +2010,108 @@ def security_main() -> str:
         m = m.replace(a, b)
     return m
 
+
+# ---------- /before-you-choose (Dec 1): questions for the AI era, answered from what the site already says ----------
+
+BYC_GROUPS = [
+    ("your-data", "Your data and context", [
+        ("Can it use every source your business has, not only what your systems record?",
+         "yes. It connects to marketplaces, ERPs, 3PLs and EDI, and to your listings, marketing plans, documents and even competitive data, and uses AI to bring what matters into your forecasts and plans."),
+        ("Does it plan every channel on its own terms, drawing on one stock?",
+         "yes. Each channel is forecast on its own behavior, wholesale orders count as allocated units, and stock is shared by the priorities you set, at any level down to the product in each store."),
+        ("Does it correct sales history for stockouts and promotions before it forecasts?",
+         "yes, and it shows actual sales next to the corrected history."),
+    ]),
+    ("your-platform", "Your platform", [
+        ("Is it shaped around how your business runs, or do you adapt to it?",
+         "every Flieber platform is tailored to the brand it serves: your products, channels, suppliers, buying rules in your own words and your approval stages."),
+        ("When you need something new, does it become part of the platform?",
+         "yes. Your team’s requests become part of your platform instead of a spreadsheet workaround or a long wait on someone else’s roadmap."),
+        ("Does it get better every cycle?",
+         "each new case becomes an automation, an alert or a simpler step, and the context gathered over time makes every forecast and plan sharper."),
+    ]),
+    ("your-decisions", "Your decisions", [
+        ("Can it show how accurate its forecasts have been on your own sales?",
+         "error and bias for every product and store, with saved forecast versions. " + NIXTLA),
+        ("Does it bring you only what needs a decision?",
+         "yes. Healthy products stay out of your way; stockouts on the way, products below safety stock and exceptions to your buying rules reach you with the next action."),
+        ("Can you test a decision, and undo it?",
+         "test a purchase, a delay or a promotion as a scenario before you commit. Every change is logged with who made it and why, and can be undone in one click."),
+        ("Do you decide what needs your approval?",
+         "yes. By default every change waits for approval, and you choose what runs on its own. Flieber specialists work under the same rules."),
+    ]),
+    ("ai-and-execution", "AI and execution", [
+        ("Can your team and your own AI tools work with it in plain language?",
+         "yes: in the Flieber app, in Slack, or from Claude, ChatGPT and any agent that supports MCP. Your own systems can use the public API."),
+        ("Does it carry approved decisions into the systems where they land?",
+         "purchase orders to ERPs and suppliers, inbound shipments to Amazon FBA and 3PLs, and actions in any system with an MCP server, each on your approval."),
+    ]),
+    ("the-people", "The people behind it", [
+        ("Is there a team that knows the work, not only the software?",
+         "your Flieber specialists: planners, data specialists, operators and engineers who draw on experience from more than 1,000 brands since 2019. Lite, Core and Full set how much they take on."),
+        ("Does your team keep every call?",
+         "yes. In every plan, your team approves every plan and every order."),
+        ("How do you know it’s working?",
+         "every month, a scorecard on the measures agreed with you at the start, from how your brand is doing to what your Flieber specialists did."),
+    ]),
+    ("working-with-us", "Working with us", [
+        ("Do you have to commit for a year?", "monthly contracts, no annual commitment."),
+        ("Do you pay per user?", "unlimited users on every plan."),
+        ("Do you need a warehouse management system, a full ERP or production planning (MRP)?",
+         "if your warehousing runs through 3PLs, Flieber brings their inventory data together for you, so you may not need a WMS of your own. If you already use an ERP, WMS or MRP, Flieber connects to it as a source of truth or pushes approved decisions into it. What Flieber doesn’t do is replace them: it doesn’t run accounting, warehouse operations or manufacturing."),
+    ]),
+]
+
+BYC_FAQ = [(q, "Flieber: " + a) for _, _, items in BYC_GROUPS for q, a in items]
+
+
+def byc_main() -> str:
+    out = [f'''  <main id="main">
+
+    <section class="page-head pv-phead" aria-labelledby="byc-title">
+      <div class="wrap">
+        <div class="section-head" style="margin-bottom:0">
+          <span class="kicker">Solutions · Before you choose</span>
+          <h1 class="h1" id="byc-title">Before you choose a planning platform, ask these questions</h1>
+          <p class="lead">Many platforms can forecast demand and recommend orders. Ask what they do with everything else your business knows, how they fit the way you operate and who stands behind them. These are the questions we’d ask, and how Flieber answers them.</p>
+          <div class="pv-actions">
+            <a class="btn btn-primary" href="{BOOK}">Talk to a specialist {ARROW}</a>
+            <a class="pv-alt" href="#your-data">See the questions</a>
+          </div>
+        </div>
+      </div>
+    </section>
+''']
+    n = 0
+    for k, (gid, title, items) in enumerate(BYC_GROUPS):
+        first, last = n + 1, n + len(items)
+        rows = []
+        for q, a in items:
+            n += 1
+            rows.append(f'''          <div class="feat-faq-item byc-item">
+            <span class="byc-n">{n:02d}</span>
+            <div>
+              <h3 class="h3" id="q{n}">{q}</h3>
+              <p><b>Flieber:</b> {a}</p>
+            </div>
+          </div>''')
+        soft = " section-soft" if k % 2 == 0 else ""
+        out.append(f'''
+    <section class="section{soft}" id="{gid}" aria-labelledby="{gid}-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Questions {first} to {last}</span>
+          <h2 class="h2" id="{gid}-title" style="margin-top:20px">{title}</h2>
+        </div>
+        <div class="feat-faq byc-list">
+{chr(10).join(rows)}
+        </div>
+      </div>
+    </section>''')
+    out.append(final("Ask us the same questions, on your own operation", "final-title"))
+    out.append("\n  </main>")
+    return "".join(out)
+
 def main() -> None:
     write("pricing/index.html", "Pricing: one offer, three plans | Flieber",
           "One offer in three plans, Lite, Core and Full: a platform tailored to your brand and Flieber specialists who work with your team. Priced monthly by your size and plan.",
@@ -2040,6 +2142,9 @@ def main() -> None:
           ag_main(), AG_FAQ, extra_banned=("dashboard", "Dashboard", "Cin7", "one place instead"))
     write("mcp/index.html", None, None, mcp_main(), None, extra_banned=("free trial", "Free trial", "account team"))
     write("developers/cli/index.html", None, None, cli_main(), None, extra_banned=("free trial", "Free trial", "Book a demo", "account team"))
+    write("before-you-choose/index.html", "Before you choose a planning platform, ask these questions | Flieber",
+          "The questions to ask any inventory planning platform about your data and context, your platform, your decisions, AI and execution, the people behind it and the terms, with Flieber's answers.",
+          byc_main(), BYC_FAQ, extra_banned=("dashboard", "Dashboard", "Cin7"))
     write("who-we-are/index.html", None, None, who_main(), None, extra_banned=("free trial", "Free trial", "Book a demo"))
     write("contact/index.html", None, None, contact_main(), None, extra_banned=("free trial", "Book a demo"))
     f = ROOT / "contact/index.html"

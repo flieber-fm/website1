@@ -37,10 +37,10 @@ SITE = C.SITE
 LAST_UPDATED, LAST_UPDATED_TEXT = "2026-12-01", "December 1, 2026"
 BOOK = P.BOOK
 
-# Pages an agent should read, in order. Pages still on the old offer (/managed-services, /product/data-layer, /customize,
-# /before-you-choose) are left out until they are rebuilt or redirected.
+# Pages an agent should read, in order. Pages still on the old offer (/managed-services, /product/data-layer, /customize)
+# are left out until they are redirected.
 PAGES = (["", "pricing", "features", "product/demand-forecasting", "product/inventory-forecasting", "product/replenishment",
-          "product/workflows", "integrations", "mcp", "prompt-ideas", "multichannel", "agencies"]
+          "product/workflows", "integrations", "mcp", "prompt-ideas", "multichannel", "agencies", "before-you-choose"]
          + [f"use-cases/{u['slug']}" for u in C.USE_CASES] + ["security", "who-we-are"])
 
 SUMMARY = ("Flieber gives multichannel commerce brands an inventory planning platform tailored to each brand, and Flieber "
