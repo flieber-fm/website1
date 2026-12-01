@@ -1618,6 +1618,30 @@ def build_integrations() -> None:
 
 
 
+
+# ---------- customer quotes (Dec 1): quotation mark, avatar, attribution aligned across cards ----------
+
+def quotes_section(qs, soft=True) -> str:
+    """qs: (quote, name, title). Attribution rows line up across cards (CSS subgrid); one G2 link under the cards."""
+    def initials(n):
+        parts = [x for x in re.split(r"[\s.]+", n) if x]
+        return (parts[0][0] + (parts[1][0] if len(parts) > 1 else "")).upper()
+    cards = "\n".join(f'''          <figure class="pv-quote">
+            <span class="pv-qmark" aria-hidden="true">“</span>
+            <blockquote><p>{_esc(q)}</p></blockquote>
+            <figcaption><span class="pv-qav" aria-hidden="true">{initials(n)}</span><span class="pv-qwho"><b>{n}</b><span>{t}</span></span></figcaption>
+          </figure>''' for q, n, t in qs)
+    return f'''
+    <section class="section{' section-soft' if soft else ''}" id="customers" aria-labelledby="cust-title">
+      <div class="wrap">
+{head("Customers", "In their words", "cust-title")}
+        <div class="pv-quotes reveal-stagger">
+{cards}
+        </div>
+        <p class="pv-cite"><a href="https://www.g2.com/products/flieber/reviews">Read more reviews on G2</a></p>
+      </div>
+    </section>'''
+
 # ---------- /multichannel (Nov 30) ----------
 # Facts only from site_content (SOLUTIONS, QUOTES, USE_CASES), the product pages and the native list in the brief.
 
@@ -1661,6 +1685,24 @@ MC_FAQ = [
 ]
 
 
+MC_QUOTES = [  # docs/g2-reviews.md: #12 Jenn A. (Zugu), #19 Sohail C., #4 Cassian M.; companies confirmed by Fabricio
+    ("We sell on 8 marketplaces and this software allows us to quickly and accurately forecast, replenish stock, and place more accurate POs to our supplier. I LOVE that it's adapted so well to our specific needs … Flieber is not just a software to us but a true trusted partner that feels like an extension of our team.",
+     "Jenn Angel", "COO, Zugu"),
+    ("Before Signing up with Flieber, we had to manually analyze our sales across all platforms and come up with purchasing quantities. … We are able to see our sales across all channels along with forecasting for the next 90 days. The result is that we are only ordering what is needed and not locking down cash in slow-moving inventory.",
+     "Sohail C.", "CEO, Southshore Fine Linens"),
+    ("Flieber has been a game-changer for us. It connects all my sales channels and integrates smoothly with our 3PL system. This has made our inventory planning much more accurate and way less stressful. The onboarding was super quick, and their support team has been amazing, always there when we need them.",
+     "Cassian M.", "Operations manager, Mantaro Brands"),
+]
+
+AG_QUOTES = [  # docs/g2-reviews.md: #16 Bryan S. (Unybrands), #2 Matt N., #25 Hamza K.
+    ("Flieber creates a \"one stop shop\" where I can view demand level data across all my brands … Now with their ability to sync with Amazon in inbound deliveries, we can action these choices without leaving the environment.",
+     "Bryan Smallwood", "Supply Chain Manager, Unybrands"),
+    ("Dynamic demand planning across a multitude of products and channels. Our forecasts have greater accuracy than before utilizing the tool and we are building great process on top of the baselines that Flieber helps us create.",
+     "Matt N.", "GM, Commercial Strategy &amp; Operations"),
+    ("They are making inventory management and forecasting more accurate and easier to do. In addition, since we work with many brands in multiple markets, Flieber makes it easy to monitor and make data-based decisions quicker.",
+     "Hamza K.", "Supply Chain Manager"),
+]
+
 def mc_ask_view() -> str:
     qs = ["Which products run out on Amazon before their next purchase order lands?",
           "What does the new wholesale order do to Shopify stock next month?",
@@ -1676,19 +1718,6 @@ def mc_ask_view() -> str:
 def mc_main() -> str:
     C, W = _load_content()
     uc = {u["slug"]: u for u in C.USE_CASES}
-    qs = [  # docs/g2-reviews.md: #12 Jenn A. (Zugu), #19 Sohail C., #4 Cassian M.; companies confirmed by Fabricio
-        ("We sell on 8 marketplaces and this software allows us to quickly and accurately forecast, replenish stock, and place more accurate POs to our supplier. I LOVE that it's adapted so well to our specific needs … Flieber is not just a software to us but a true trusted partner that feels like an extension of our team.",
-         "Jenn Angel", "COO, Zugu · Review on G2"),
-        ("Before Signing up with Flieber, we had to manually analyze our sales across all platforms and come up with purchasing quantities. … We are able to see our sales across all channels along with forecasting for the next 90 days. The result is that we are only ordering what is needed and not locking down cash in slow-moving inventory.",
-         "Sohail C.", "CEO, Southshore Fine Linens · Review on G2"),
-        ("Flieber has been a game-changer for us. It connects all my sales channels and integrates smoothly with our 3PL system. This has made our inventory planning much more accurate and way less stressful.",
-         "Cassian M.", "Operations manager, Mantaro Brands · Review on G2"),
-    ]
-    quotes = "\n".join(f'''          <article class="pv-card">
-            <blockquote><p>{_esc(q)}</p></blockquote>
-            <p class="pv-who"><b>{n}</b><br>{_esc(r)}</p>
-          </article>''' for q, n, r in qs)
-    g2 = '\n        <p class="pv-cite"><a href="https://www.g2.com/products/flieber/reviews">Read more reviews on G2</a></p>'
     rel = "\n".join(f'          <a class="pv-card pv-link" href="../use-cases/{s}/"><h3>{_esc(uc[s]["name"])} {ARROW}</h3></a>' for s in MC_RELATED)
     return f'''  <main id="main">
 
@@ -1716,14 +1745,7 @@ def mc_main() -> str:
 {cards_section("your-specialists", "Your Flieber specialists", "Specialists who keep every channel in step", "spec-title", "", MC_SPEC,
                after='\n        <p class="pv-cite"><a href="../pricing/#plans">Compare the plans</a></p>')}
 
-    <section class="section section-soft" id="customers" aria-labelledby="cust-title">
-      <div class="wrap">
-{head("Customers", "In their words", "cust-title")}
-        <div class="pv-3 reveal-stagger">
-{quotes}
-        </div>{g2}
-      </div>
-    </section>
+{quotes_section(MC_QUOTES)}
 
     <section class="section" id="use-cases" aria-labelledby="uc-title">
       <div class="wrap">
@@ -1804,19 +1826,6 @@ def ag_ask_view() -> str:
 def ag_main() -> str:
     C, W = _load_content()
     uc = {u["slug"]: u for u in C.USE_CASES}
-    qs = [  # docs/g2-reviews.md: #16 Bryan S. (Unybrands), #2 Matt N., #25 Hamza K.
-        ("Flieber creates a \"one stop shop\" where I can view demand level data across all my brands and then make educated choices about replenishment based on inventory positions. Now with their ability to sync with Amazon in inbound deliveries, we can action these choices without leaving the environment.",
-         "Bryan Smallwood", "Supply Chain Manager, Unybrands · Review on G2"),
-        ("Dynamic demand planning across a multitude of products and channels. Our forecasts have greater accuracy than before utilizing the tool and we are building great process on top of the baselines that Flieber helps us create.",
-         "Matt N.", "GM, Commercial Strategy &amp; Operations, mid-market · Review on G2"),
-        ("They are making inventory management and forecasting more accurate and easier to do. In addition, since we work with many brands in multiple markets, Flieber makes it easy to monitor and make data-based decisions quicker.",
-         "Hamza K.", "Supply Chain Manager, mid-market · Review on G2"),
-    ]
-    quotes = "\n".join(f'''          <article class="pv-card">
-            <blockquote><p>{_esc(q)}</p></blockquote>
-            <p class="pv-who"><b>{n}</b><br>{r}</p>
-          </article>''' for q, n, r in qs)
-    g2 = '\n        <p class="pv-cite"><a href="https://www.g2.com/products/flieber/reviews">Read more reviews on G2</a></p>'
     rel = "\n".join(f'          <a class="pv-card pv-link" href="../use-cases/{s}/"><h3>{_esc(uc[s]["name"])} {ARROW}</h3></a>' for s in AG_RELATED)
     return f'''  <main id="main">
 
@@ -1844,14 +1853,7 @@ def ag_main() -> str:
 {cards_section("your-specialists", "Your Flieber specialists", "Specialists who keep every brand in step", "spec-title", "", AG_SPEC,
                after='\n        <p class="pv-cite"><a href="../pricing/#plans">Compare the plans</a></p>')}
 
-    <section class="section section-soft" id="customers" aria-labelledby="cust-title">
-      <div class="wrap">
-{head("Customers", "In their words", "cust-title")}
-        <div class="pv-3 reveal-stagger">
-{quotes}
-        </div>{g2}
-      </div>
-    </section>
+{quotes_section(AG_QUOTES)}
 
     <section class="section" id="use-cases" aria-labelledby="uc-title">
       <div class="wrap">
