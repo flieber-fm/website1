@@ -1921,6 +1921,20 @@ def mcp_main() -> str:
         m = m[:i] + "\n" + m[m.index(anchor):]
     return m.replace(anchor, extra + anchor)
 
+
+# ---------- /developers/cli (Dec 1): technical reference stays as generated; only the header buttons follow the offer ----------
+
+def cli_main() -> str:
+    t = (ROOT / "developers/cli/index.html").read_text(encoding="utf-8")
+    m = re.search(r"  <main id=\"main\">.*?</main>", t, re.S).group(0)
+    old = re.search(r'<div class="sol-actions">.*?</div>', m, re.S)
+    assert old, "cli actions"
+    new = ('<div class="sol-actions">\n'
+           f'          <a class="btn btn-primary" href="{BOOK}">Talk to a specialist {ARROW}</a>\n'
+           '          <a class="btn btn-ghost" href="../../mcp/">Connect your AI agent</a>\n'
+           '        </div>')
+    return m[:old.start()] + new + m[old.end():]
+
 def main() -> None:
     write("pricing/index.html", "Pricing: one offer, three plans | Flieber",
           "One offer in three plans, Lite, Core and Full: a platform tailored to your brand and Flieber specialists who work with your team. Priced monthly by your size and plan.",
@@ -1950,6 +1964,7 @@ def main() -> None:
           "Flieber plans each brand you run with its own data, context and settings and rolls them up into portfolio views of inventory, risk and cash, with Flieber specialists who keep every brand in step.",
           ag_main(), AG_FAQ, extra_banned=("dashboard", "Dashboard", "Cin7", "one place instead"))
     write("mcp/index.html", None, None, mcp_main(), None, extra_banned=("free trial", "Free trial", "account team"))
+    write("developers/cli/index.html", None, None, cli_main(), None, extra_banned=("free trial", "Free trial", "Book a demo", "account team"))
 
 
 if __name__ == "__main__":
