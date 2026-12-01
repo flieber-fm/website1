@@ -1745,6 +1745,134 @@ def mc_main() -> str:
 {final("See what every channel, planned together, looks like for your brand", "final-title")}
   </main>'''
 
+
+# ---------- /agencies (Dec 1) ----------
+# Facts only from site_content (SOLUTIONS agencies, FAQ, Organizations and users), the product pages and docs/g2-reviews.md.
+
+AG_HOW = [
+    ("Each brand on its own terms", "Every brand keeps its own channels, suppliers, lead times, MOQs and buying rules, down to the product, and is planned with them every cycle."),
+    ("The portfolio, rolled up", "Inventory, risk and cash rolled up across every brand, so your team can compare brands and decide where stock and cash go first."),
+    ("Every brand’s context", "Plans, decks, notes and listings from each brand’s team brought into that brand’s forecast by AI, together with its own sales and stock."),
+    ("Organizations and users", "Several brands or organizations managed from one place, with unlimited users and Admin and Member roles on every plan you choose."),
+    ("Every case covered", "Kits, bundles, preorders, backorders, wholesale and FBA handled for each brand on its own, so no brand needs a workaround to be planned."),
+    ("New brands brought in", "Your Flieber specialists bring each new brand into your platform with the same planning practice, connected and set up around how it runs."),
+]
+
+AG_SPEC = [
+    ("One practice, every brand", "They bring the planning practice your portfolio already runs on to every brand you add, so each one is planned the same careful way."),
+    ("Every brand connected", "Native channels connect in one click. Your Flieber specialists set up assisted integrations and 3PLs for each brand and keep them running."),
+    ("Every cycle reviewed", "On Core and Full, they review each brand’s plan with your team every cycle and in your S&amp;OP meetings, before any money goes out."),
+]
+
+AG_RELATED = ["purchase-order-automation", "multi-warehouse-3pl-inventory", "amazon-fba-replenishment",
+              "kits-and-bundles", "moq-container-planning", "claude-amazon-shopify-inventory"]
+
+AG_FAQ = [
+    ("Can I manage several brands or organizations?",
+     "Yes, from one place, with unlimited users on every plan and Admin and Member roles."),
+    ("Is each brand planned on its own?",
+     "Yes. Each brand is planned with its own data, context and settings: its channels, suppliers, lead times, MOQs and buying rules, down to the product."),
+    ("Can we look at the whole portfolio together?",
+     "Yes. Inventory, risk and cash roll up across brands into portfolio views, so your team can compare brands and decide where stock and cash go first."),
+    ("How are new brands brought in?",
+     "Native channels such as Amazon, Shopify and Walmart connect in one click. Your Flieber specialists set up assisted integrations, 3PLs and settings for each new brand, with the same planning practice as the rest of your portfolio."),
+    ("Does each brand keep its own rules?",
+     "Yes. Cycles, coverage, rounding, MOQs and stock priorities are set brand by brand and supplier by supplier, and each brand’s plans follow its own approval stages."),
+    ("What do my Flieber specialists do for an aggregator?",
+     "On every plan, they connect each brand, keep integrations and settings current and bring the same planning practice to every brand you add. On Core and Full, they also review each brand’s plan with your team every cycle and in your S&amp;OP meetings."),
+    ("Can I ask Claude about any brand?",
+     "Yes. Connect Claude to your Flieber and ask about any brand you run, from which products run out first to what a purchase does to cash. Changes requested from Claude follow your approval rules."),
+    ("Our brands sell on many channels. Is that covered?",
+     'Yes. Each brand’s channels are forecast on their own and planned together from that brand’s stock. See <a href="../multichannel/">multichannel brands</a>.'),
+    ("How is a portfolio priced?",
+     'Monthly, by the size of your business and the plan you choose. <a href="../pricing/">See the plans</a> or talk to a specialist about your portfolio.'),
+]
+
+
+def ag_ask_view() -> str:
+    qs = ["Which brands have products running out before their next purchase order lands?",
+          "How much cash is tied up in overstock, brand by brand?",
+          "Which brands have purchase orders waiting for approval this week?",
+          "Compare days of cover across brands before the holiday season."]
+    rows = "\n".join(f'              <p class="df-u">{q}</p>' for q in qs)
+    return f'''<div class="df-view df-chat">
+              <div class="df-view-h"><b>Ask Flieber</b><small>in Flieber, Slack or Claude · your team or your Flieber specialists</small></div>
+{rows}
+            </div>'''
+
+
+def ag_main() -> str:
+    C, W = _load_content()
+    uc = {u["slug"]: u for u in C.USE_CASES}
+    qs = [  # docs/g2-reviews.md: #16 Bryan S. (Unybrands), #2 Matt N., #25 Hamza K.
+        ("Flieber creates a \"one stop shop\" where I can view demand level data across all my brands and then make educated choices about replenishment based on inventory positions. Now with their ability to sync with Amazon in inbound deliveries, we can action these choices without leaving the environment.",
+         "Bryan Smallwood", "Supply Chain Manager, Unybrands · Review on G2"),
+        ("Dynamic demand planning across a multitude of products and channels. Our forecasts have greater accuracy than before utilizing the tool and we are building great process on top of the baselines that Flieber helps us create.",
+         "Matt N.", "GM, Commercial Strategy &amp; Operations, mid-market · Review on G2"),
+        ("They are making inventory management and forecasting more accurate and easier to do. In addition, since we work with many brands in multiple markets, Flieber makes it easy to monitor and make data-based decisions quicker.",
+         "Hamza K.", "Supply Chain Manager, mid-market · Review on G2"),
+    ]
+    quotes = "\n".join(f'''          <article class="pv-card">
+            <blockquote><p>{_esc(q)}</p></blockquote>
+            <p class="pv-who"><b>{n}</b><br>{r}</p>
+          </article>''' for q, n, r in qs)
+    g2 = '\n        <p class="pv-cite"><a href="https://www.g2.com/products/flieber/reviews">Read more reviews on G2</a></p>'
+    rel = "\n".join(f'          <a class="pv-card pv-link" href="../use-cases/{s}/"><h3>{_esc(uc[s]["name"])} {ARROW}</h3></a>' for s in AG_RELATED)
+    return f'''  <main id="main">
+
+    <section class="page-head pv-phead" aria-labelledby="ag-title">
+      <div class="wrap">
+        <div class="section-head" style="margin-bottom:0">
+          <span class="kicker">Solutions · Agencies and aggregators</span>
+          <h1 class="h1" id="ag-title">Every brand on its own terms, across your whole portfolio</h1>
+          <p class="lead">Each brand you run brings its own channels, suppliers, lead times and rules. Flieber plans each one with its own data, context and settings, uses AI to bring in what each brand’s team knows and rolls everything up into portfolio views of inventory, risk and cash, so your team decides where stock and cash go and only the decisions that need you reach you.</p>
+          <div class="pv-actions">
+            <a class="btn btn-primary" href="{BOOK}">Talk to a specialist {ARROW}</a>
+            <a class="pv-alt" href="#how-it-works">See how it works</a>
+          </div>
+        </div>
+      </div>
+    </section>
+{then_now("From a stack of tools per brand to one portfolio, planned brand by brand", "tn-title",
+          ["A stack of tools and spreadsheets for every brand", "Every new brand set up from scratch", "Problems hidden in thousands of products nobody has time to check", "Cash decided brand by brand, without the full picture"],
+          ["Every brand in one place, each planned with its own data and rules", "New brands brought in with the same planning practice by your Flieber specialists", "Only the products that need a decision reach your team, across every brand", "Inventory, risk and cash rolled up, so you decide where cash goes first"], soft=True)}
+{cards_section("how-it-works", "How it works", "Built for how a portfolio runs", "how-title",
+               "Each brand keeps its own supply chain and rules. Flieber plans them one by one and brings them together where your decisions are made.", AG_HOW)}
+{split("ask", "Ask it", "One question, every brand", "ask-title",
+       "Ask in Flieber, Slack or Claude about one brand or all of them, and get answers from each brand’s own data. Your team can ask, and so can your Flieber specialists.",
+       ag_ask_view(), soft=True)}
+{cards_section("your-specialists", "Your Flieber specialists", "Specialists who keep every brand in step", "spec-title", "", AG_SPEC,
+               after='\n        <p class="pv-cite"><a href="../pricing/#plans">Compare the plans</a></p>')}
+
+    <section class="section section-soft" id="customers" aria-labelledby="cust-title">
+      <div class="wrap">
+{head("Customers", "In their words", "cust-title")}
+        <div class="pv-3 reveal-stagger">
+{quotes}
+        </div>{g2}
+      </div>
+    </section>
+
+    <section class="section" id="use-cases" aria-labelledby="uc-title">
+      <div class="wrap">
+{head("Use cases", "Where aggregators start", "uc-title")}
+        <div class="pv-3 reveal-stagger">
+{rel}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+{head("Questions", "Asked often", "faq-title")}
+        <div class="faq reveal">
+{faq_html(AG_FAQ)}
+        </div>
+      </div>
+    </section>
+{final("See what your portfolio, planned brand by brand, looks like in Flieber", "final-title")}
+  </main>'''
+
 def main() -> None:
     write("pricing/index.html", "Pricing: one offer, three plans | Flieber",
           "One offer in three plans, Lite, Core and Full: a platform tailored to your brand and Flieber specialists who work with your team. Priced monthly by your size and plan.",
@@ -1770,6 +1898,9 @@ def main() -> None:
     write("multichannel/index.html", "Multichannel brands: every channel on its own terms | Flieber",
           "Flieber forecasts each channel on its own behavior, brings in what your team plans for each one and plans them together from one stock, with Flieber specialists who keep every channel in step.",
           mc_main(), MC_FAQ, extra_banned=("dashboard", "Dashboard", "Cin7"))
+    write("agencies/index.html", "Agencies and aggregators: every brand on its own terms | Flieber",
+          "Flieber plans each brand you run with its own data, context and settings and rolls them up into portfolio views of inventory, risk and cash, with Flieber specialists who keep every brand in step.",
+          ag_main(), AG_FAQ, extra_banned=("dashboard", "Dashboard", "Cin7", "one place instead"))
 
 
 if __name__ == "__main__":
