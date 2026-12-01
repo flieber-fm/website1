@@ -72,6 +72,14 @@ def write(rel: str, title: str, desc: str, main: str, faq=None, extra_banned=())
     src = f.read_text(encoding="utf-8")
     top = src[:src.index('  <main id="main">')]
     bottom = src[src.index("  </main>") + len("  </main>"):]
+    if title is None:  # keep the page's own head (title, description, JSON-LD), e.g. /mcp from site_content
+        page = top + main + bottom
+        body = re.sub(r' id="[^"]*"', "", main)
+        for bad in BANNED + tuple(extra_banned):
+            assert bad not in body, f"{rel}: brief rule broken: {bad}"
+        f.write_text(page, encoding="utf-8")
+        print("wrote", rel)
+        return
     top = re.sub(r"<title>[^<]*</title>", f"<title>{title}</title>", top, count=1)
     top = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + desc, top, count=1)
     top = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + title, top, count=1)
@@ -1875,6 +1883,44 @@ def ag_main() -> str:
 {final("See what your portfolio, planned brand by brand, looks like in Flieber", "final-title")}
   </main>'''
 
+
+# ---------- /mcp (Dec 1): keep the install guide from site_content, add where MCP fits in the platform ----------
+
+MCP_WAYS = [
+    ("Your AI tools, into Flieber", "Claude, ChatGPT and your own agents connect to Flieber through its MCP server, then ask questions or request changes in plain language."),
+    ("Flieber, into your systems", "Flieber’s MCP client connects to any system with an MCP server, such as Gmail, Slack, Google Sheets, Notion or NetSuite, to read and act."),
+    ("Your code, through the API", "Your own systems can use Flieber’s public API, and your scripts and scheduled jobs can run Flieber CLI from the terminal you already use."),
+]
+
+
+def mcp_chat_view() -> str:
+    return """<div class="df-view df-chat">
+              <div class="df-view-h"><b>Claude</b><small>connected to Flieber · your team or your Flieber specialists</small></div>
+              <p class="df-u">Which of our top SKUs run out on Amazon before their next purchase order lands?</p>
+              <p class="df-a">Three do. The 32 oz bottle in black stocks out on Amazon in 11 days; its next PO arrives in 26. Moving 400 units from your New Jersey 3PL to FBA covers it. Want me to prepare the transfer?</p>
+              <p class="df-u">Draft next month’s purchase orders by supplier, with MOQs and container fill applied.</p>
+              <p class="df-a">Done. Four draft POs for three suppliers, one 40-foot container at 92% fill, waiting for your approval before anything goes to NetSuite or your suppliers.</p>
+            </div>"""
+
+
+def mcp_main() -> str:
+    t = (ROOT / "mcp/index.html").read_text(encoding="utf-8")
+    m = re.search(r"  <main id=\"main\">.*?</main>", t, re.S).group(0)
+    extra = (cards_section("both-ways", "Both directions", "Your AI into Flieber, Flieber into your systems", "ways-title",
+                           "MCP works both ways. Your AI tools reach Flieber, and Flieber reaches the systems where your decisions land, always with your approval.",
+                           MCP_WAYS, soft=True,
+                           after='\n        <p class="pv-cite"><a href="../integrations/#mcp-systems">Systems Flieber connects to through MCP</a></p>')
+             + split("whoever-asks", "Your team and your Flieber specialists", "The same platform, whoever asks", "who-title",
+                     "Your team asks Flieber from Claude, ChatGPT or any agent. Your Flieber specialists use the same connection to prepare plans and answers for your team, so everyone works from the same data and every change follows your approval rules.",
+                     mcp_chat_view(), extra='\n            <p class="link-row"><a class="link-arrow" href="../pricing/#plans">What your Flieber specialists do, plan by plan ' + ARROW + '</a></p>')
+             + "\n")
+    anchor = '    <section class="section section-soft" id="what-your-agent-can-do"'
+    assert m.count(anchor) == 1, "mcp anchor"
+    if 'id="both-ways"' in m:  # re-run without build-content: drop the earlier insert first
+        i = m.index("\n    <section class=\"section section-soft\" id=\"both-ways\"")
+        m = m[:i] + "\n" + m[m.index(anchor):]
+    return m.replace(anchor, extra + anchor)
+
 def main() -> None:
     write("pricing/index.html", "Pricing: one offer, three plans | Flieber",
           "One offer in three plans, Lite, Core and Full: a platform tailored to your brand and Flieber specialists who work with your team. Priced monthly by your size and plan.",
@@ -1903,6 +1949,7 @@ def main() -> None:
     write("agencies/index.html", "Agencies and aggregators: every brand on its own terms | Flieber",
           "Flieber plans each brand you run with its own data, context and settings and rolls them up into portfolio views of inventory, risk and cash, with Flieber specialists who keep every brand in step.",
           ag_main(), AG_FAQ, extra_banned=("dashboard", "Dashboard", "Cin7", "one place instead"))
+    write("mcp/index.html", None, None, mcp_main(), None, extra_banned=("free trial", "Free trial", "account team"))
 
 
 if __name__ == "__main__":

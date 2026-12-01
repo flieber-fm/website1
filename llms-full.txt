@@ -273,7 +273,7 @@ Prompt: "Install Flieber on this computer. On macOS or Linux, run: curl -fsSL ht
 - “Command not found” after installing: Close the Terminal or PowerShell window, open a new one and try again.
 - Your agent says you're not signed in: Paste `flieber login` into Terminal or PowerShell and press Enter.
 - Your agent says changes are turned off: Run the installer again. Set Flieber up by hand? See Manual setup in the technical reference.
-- Your agent says your plan doesn't include something: Contact your Flieber account team.
+- Your agent says your plan doesn't include something: Talk to your Flieber specialists.
 - “Your organization is being set up”: Wait a minute or two, then try again. Do not create it a second time.
 - “Too many requests” or a timeout: Wait a moment and ask again, or ask for a shorter date range.
 - Anything else: Contact Flieber support. Never share your sign-in or key.
@@ -286,7 +286,7 @@ Prompt: "Install Flieber on this computer. On macOS or Linux, run: curl -fsSL ht
 
 **Do I need to be technical?** No. Paste one prompt into your AI tool and it sets Flieber up for you, or install it yourself with the steps on this page.
 
-**Do I need a Flieber account?** Yes. The installer walks you through creating one. Your free trial starts when you create your account in Flieber.
+**Do I need a Flieber account?** Yes. The installer walks you through creating one.
 
 **Can my agent change things in Flieber?** Only with your OK. Your agent shows you every change first and waits for your approval.
 

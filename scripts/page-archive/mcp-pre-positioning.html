@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- PREVIEW ONLY: remove before public launch -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Use Flieber in any AI agent: connect the Flieber MCP or CLI | Flieber</title>
+  <meta name="description" content="Connect Flieber to Claude, ChatGPT, Grok, Claude Code, Codex, Muse or any agent that supports MCP, with nothing to install, or install Flieber CLI. Ask about sales, forecasts and inventory, or operate them, in plain language.">
+  <link rel="canonical" href="https://www.flieber.com/mcp">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#F5ED61">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Flieber">
+  <meta property="og:title" content="Use Flieber in any AI agent: connect the Flieber MCP or CLI | Flieber">
+  <meta property="og:description" content="Connect Flieber to Claude, ChatGPT, Grok, Claude Code, Codex, Muse or any agent that supports MCP, with nothing to install, or install Flieber CLI. Ask about sales, forecasts and inventory, or operate them, in plain language.">
+  <meta property="og:url" content="https://www.flieber.com/mcp">
+  <meta name="twitter:card" content="summary">
+
+  <!-- Machine-readable versions for AI agents -->
+  <link rel="alternate" type="text/plain" href="../llms.txt" title="Flieber for LLMs">
+  <link rel="alternate" type="application/json" href="../capabilities.json" title="Flieber capabilities">
+
+  <link rel="preload" href="../assets/fonts/open-sauce-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/open-sauce-one-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css?v=79">
+
+  <script>document.documentElement.classList.remove('no-js');</script>
+  <!-- Google Tag Manager (GTM-5FS8NPG) and HubSpot tracking (portal 5767502).
+       Loaded only on flieber.com so preview traffic stays out of analytics. -->
+  <script>
+    (function (h) {
+      if (!/(^|\.)flieber\.com$/.test(h)) return;
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5FS8NPG');
+      var hs = document.createElement('script'); hs.id = 'hs-script-loader'; hs.async = true; hs.defer = true;
+      hs.src = 'https://js.hs-scripts.com/5767502.js'; document.head.appendChild(hs);
+    })(location.hostname);
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.flieber.com/#organization",
+      "name": "Flieber",
+      "url": "https://www.flieber.com",
+      "logo": "https://www.flieber.com/assets/img/flieber-logo.svg",
+      "foundingDate": "2019"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.flieber.com/mcp",
+      "url": "https://www.flieber.com/mcp",
+      "name": "Use Flieber from your terminal",
+      "description": "Connect Flieber to Claude, ChatGPT, Grok, Claude Code, Codex, Muse or any agent that supports MCP, with nothing to install, or install Flieber CLI. Ask about sales, forecasts and inventory, or operate them, in plain language.",
+      "isPartOf": {
+        "@type": "WebSite",
+        "url": "https://www.flieber.com"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.flieber.com/mcp#questions",
+      "url": "https://www.flieber.com/mcp",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which AI tools work with Flieber?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Any agent that supports MCP, such as Claude, ChatGPT, Grok, Grok Bot, Claude Code, Codex and Muse, through the connector. Agents that run commands on your computer, such as Claude Code, Cursor, Codex and Muse, can also use Flieber CLI."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I add the connector or install the CLI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Both give your agent the same Flieber data and actions. Add the connector if you use Flieber from an AI app such as Claude, ChatGPT or Grok: there is nothing to install. Install the CLI if you build with AI on your own computer and want Flieber as a command your agent, scripts and scheduled jobs can run, or need to sign in with an API key or on a remote machine."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to be technical?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Paste one prompt into your AI tool and it sets Flieber up for you, or install it yourself with the steps on this page."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a Flieber account?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The installer walks you through creating one. Your free trial starts when you create your account in Flieber."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can my agent change things in Flieber?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only with your OK. Your agent shows you every change first and waits for your approval."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my data used to train AI models?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Flieber does not train on customer data, and its AI providers are set up not to."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this an MCP server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Flieber connects through MCP, the open standard that lets AI tools use other software. The developer reference has the details."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work without an AI tool?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Everything here also works in the Flieber app and in Slack."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://www.flieber.com/mcp#flieber-cli",
+      "name": "Flieber CLI",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "macOS, Linux, Windows",
+      "description": "Flieber CLI puts Flieber's data and actions in your terminal and in local MCP clients such as Claude Code, Cursor, Claude Desktop and Muse: sales, adjusted sales, forecasts, catalog and store onboarding, through the same tools in the command line and over MCP. One command installs it, creates your Flieber account or signs you in, and gets your agents ready.",
+      "installUrl": "https://www.flieber.com/mcp#flieber-cli",
+      "downloadUrl": "https://pypi.org/project/flieber/",
+      "publisher": {
+        "@id": "https://www.flieber.com/#organization"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ================= NAV ================= -->
+  <div class="review-bar" role="note">Review build · <b>Positioning</b> · positioning rebuild · work in progress</div>
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <a class="nav-logo" href="../" aria-label="Flieber home">
+        <img src="../assets/img/flieber-logo.svg" alt="Flieber" width="116" height="20">
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <div class="nav-drop is-current">
+          <button class="nav-drop-btn" type="button" aria-expanded="false" aria-controls="nav-product">Product <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.5"/></svg></button>
+          <div class="nav-menu" id="nav-product">
+            <a class="nav-menu-all" href="../features/">All features <span aria-hidden="true">→</span></a>
+            <div class="nav-sub">
+              <a href="../product/demand-forecasting/">Demand forecasting</a>
+              <a href="../product/inventory-forecasting/">Inventory forecasting</a>
+              <a href="../product/replenishment/">Replenishment</a>
+              <a href="../product/workflows/">Workflows</a>
+            </div>
+            <hr class="nav-menu-sep">
+            <a href="../prompt-ideas/">Prompt ideas</a>
+            <a href="../integrations/">Integrations</a>
+            <a href="../mcp/">MCP and AI agents</a>
+            <a href="../security/">Security &amp; data</a>
+          </div>
+        </div>
+        <div class="nav-drop">
+          <button class="nav-drop-btn" type="button" aria-expanded="false" aria-controls="nav-solutions">Solutions <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.5"/></svg></button>
+          <div class="nav-menu" id="nav-solutions">
+            <a href="../multichannel/">Multichannel brands</a>
+            <a href="../agencies/">Agencies and aggregators</a>
+          </div>
+        </div>
+        <a href="../#how-flieber-gets-you-there">How it works</a>
+        <a href="../pricing/">Pricing</a>
+        <a href="../who-we-are/">Who we are</a>
+        <a class="agents-link" href="../agents/" aria-label="For AI agents"><code>/agents</code></a>
+        <a class="menu-only" href="https://app.flieber.com">Log in</a>
+        <a class="menu-only" href="https://www.flieber.com/book-a-demo">Talk to a specialist</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="nav-login" href="https://app.flieber.com">Log in</a>
+        <a class="btn btn-primary btn-sm" href="https://www.flieber.com/book-a-demo">Talk to a specialist</a>
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head sol-head inst-head" id="claude-in-browser" aria-labelledby="page-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Nothing to install</span>
+          <h1 class="h1" id="page-title">Use Flieber in any AI agent</h1>
+          <p class="lead">Claude, ChatGPT, Grok, Grok Bot, Claude Code, Codex, Muse or any other agent that supports MCP. The best choice for most people: nothing to install, it works inside the AI apps you already use, and you sign in with your Flieber account.</p>
+        </div>
+        <div class="inst-stack">
+          <article class="inst-card inst-main" id="connector-prompt">
+            <h2 class="h3">Let your AI agent guide you</h2>
+            <p>Paste this into a new chat in your agent. Agents that can add MCP servers themselves, such as Claude Code or Codex, connect it after asking you; in Claude, ChatGPT and other chat apps, it walks you through each step.</p>
+            <div class="cmd cmd-prompt"><span class="cmd-label">Prompt</span><pre><code>Help me connect Flieber to you as an MCP connector. Server address: https://mcp.flieber.com/mcp. It signs in with OAuth; if an OAuth client ID is needed, use LK4yVcCMOjgiwSsK and leave the client secret blank. If you can add MCP servers yourself, ask me before you change anything, add it and tell me what you did. If you can’t, guide me one step at a time and wait for me after each step: open the settings where connectors or MCP servers are added (in Claude and ChatGPT: ‘Settings’, then ‘Connectors’), add a custom connector named ‘Flieber’ with the address above, and if it asks for an OAuth client, choose ‘Use your own OAuth client’ with the client ID above. Then I sign in with my Flieber account, or create one; on the same page I accept Flieber’s terms and the terms of the AI early access. If my plan or workspace doesn’t allow custom connectors, tell me. When Flieber is connected, show me what Flieber can do.</code></pre><button class="cmd-copy" type="button" aria-label="Copy the prompt">Copy</button></div>
+          </article>
+        <p class="inst-or"><span>or</span></p>
+          <article class="inst-card" id="connector-steps">
+            <h2 class="h3">Do it yourself</h2>
+            <ol class="inst-steps-list">
+          <li>In your AI agent, open the settings where connectors or MCP servers are added and add a custom one (in Claude and ChatGPT: ‘Settings’, then ‘Connectors’).*</li>
+          <li>Name it ‘Flieber’ and paste this address:
+          <div class="cmd"><span class="cmd-label">Connector address</span><pre><code>https://mcp.flieber.com/mcp</code></pre><button class="cmd-copy" type="button" aria-label="Copy the Connector address command">Copy</button></div></li>
+          <li>If it asks for an OAuth client, choose ‘Use your own OAuth client’ and paste the client ID below. Leave the client secret blank.
+          <div class="cmd"><span class="cmd-label">OAuth client ID</span><pre><code>LK4yVcCMOjgiwSsK</code></pre><button class="cmd-copy" type="button" aria-label="Copy the OAuth client ID command">Copy</button></div></li>
+          <li>Sign in with your Flieber account, or create one. On the same page you accept Flieber’s terms and the terms of the AI early access.</li>
+          <li>Open a new chat and ask: What can Flieber do?</li>
+            </ol>
+            <p class="inst-note">*Subject to the rules of your AI agent’s plan.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="cli" aria-labelledby="cli-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Use our CLI tool instead</span>
+          <h2 class="h2" id="cli-title" style="margin-top:20px">Use Flieber from your terminal</h2>
+          <p class="lead">Choose this if you build with AI on your own computer. Flieber becomes a command your agent, your scripts and your scheduled jobs can run, and you can sign in with an API key or on a remote machine. Works with Claude Code, Cursor, Codex, Muse and other agents that run commands.</p>
+        </div>
+        <div class="inst-stack">
+          <article class="inst-card inst-main" id="prompt">
+            <p class="hc-tag">One prompt</p>
+            <h3 class="h3">Let your AI tool set it up</h3>
+            <p>Copy this prompt and paste it into any AI tool that can run commands on your computer, such as Claude Desktop, Claude Code, Cursor or Muse. It installs Flieber, helps you sign in and connects itself. It asks before every step.</p>
+            <div class="cmd cmd-prompt"><span class="cmd-label">Prompt</span><pre><code>Install Flieber on this computer. On macOS or Linux, run: curl -fsSL https://cli.flieber.com/install.sh | sh. On Windows, run this in PowerShell: irm https://cli.flieber.com/install.ps1 | iex. The installer opens my browser so I can sign in or create my account, then connects Flieber to you. Explain each step in plain language and ask me before you run anything. When it’s done, tell me if I need to restart you.</code></pre><button class="cmd-copy" type="button" aria-label="Copy the prompt">Copy</button></div>
+            
+          </article>
+        <p class="inst-or"><span>or</span></p>
+          <article class="inst-card inst-manual" id="install-yourself">
+            <p class="hc-tag">Early access · About 5 minutes</p>
+            <h3 class="h3">Install it yourself</h3>
+            <p>Install Flieber, then try it. Works with any agent: Claude Desktop, Claude Code, Cursor, Muse, Grok Bot and more.</p>
+            <h4 class="inst-sub" id="before-you-start">Before you start</h4>
+            <ul class="inst-check">
+              <li>A Windows, Mac or Linux computer. No admin rights and no Python needed; the installer sets up everything.</li>
+              <li>An AI tool that can run commands on your computer, such as Claude Desktop, Claude Code, Cursor or Muse.</li>
+              <li>A Flieber account. No account yet? The installer helps you create one.</li>
+            </ul>
+            <div class="inst-steps">
+              <div class="inst-step" id="step-1">
+                <h4 class="inst-h">Step 1: Install Flieber and sign in</h4>
+                <p class="lead">This installs Flieber on your computer, signs you in and connects Flieber to your AI tool.</p>
+        <div class="tabset" data-os-default>
+          <div class="tablist" role="tablist"><button class="tab" type="button" role="tab" id="os-tab-windows" aria-controls="os-windows" aria-selected="true" data-os="windows">Windows</button><button class="tab" type="button" role="tab" id="os-tab-mac" aria-controls="os-mac" aria-selected="false" tabindex="-1" data-os="mac">Mac</button><button class="tab" type="button" role="tab" id="os-tab-linux" aria-controls="os-linux" aria-selected="false" tabindex="-1" data-os="linux">Linux</button></div>
+          <div class="tabpanel" role="tabpanel" id="os-windows" aria-labelledby="os-tab-windows">
+            <p>Download the installer, then open the file you downloaded.</p>
+            <p><a class="btn btn-primary" href="https://cli.flieber.com/flieber-install.bat" download>Download the installer <span class="arrow" aria-hidden="true">→</span></a></p>
+            <p class="inst-note">If Windows shows a blue “Windows protected your PC” box, click ‘More info’, then ‘Run anyway’.</p>
+            
+            <details class="inst-alt"><summary>Prefer PowerShell?</summary>
+              <p>Open PowerShell: press the Start key, type PowerShell and press Enter. Paste this command and press Enter.</p>
+                        <div class="cmd"><span class="cmd-label">PowerShell</span><pre><code>irm https://cli.flieber.com/install.ps1 | iex</code></pre><button class="cmd-copy" type="button" aria-label="Copy the PowerShell command">Copy</button></div>
+            </details>
+          </div>
+          <div class="tabpanel" role="tabpanel" id="os-mac" aria-labelledby="os-tab-mac" hidden>
+            <p>Open Terminal: press Cmd + Space, type Terminal and press Enter. Paste this command and press Enter.</p>
+                      <div class="cmd"><span class="cmd-label">Terminal</span><pre><code>curl -fsSL https://cli.flieber.com/install.sh | sh</code></pre><button class="cmd-copy" type="button" aria-label="Copy the Terminal command">Copy</button></div>
+          </div>
+          <div class="tabpanel" role="tabpanel" id="os-linux" aria-labelledby="os-tab-linux" hidden>
+            <p>Open a terminal window, paste this command and press Enter.</p>
+                      <div class="cmd"><span class="cmd-label">Terminal</span><pre><code>curl -fsSL https://cli.flieber.com/install.sh | sh</code></pre><button class="cmd-copy" type="button" aria-label="Copy the Terminal command">Copy</button></div>
+          </div>
+        </div>
+                <p>Your browser opens the Flieber sign-in page. Sign in, or create your account: on the same page you accept Flieber’s terms and the terms of the AI early access. Back in the window, you’ll see your Flieber organizations. No organization yet? The installer offers to create one with you.</p>
+                <p class="inst-ok"><span aria-hidden="true">✓</span> You’ll see your Flieber organization listed. Flieber is now connected to your AI tool.</p>
+                <p class="inst-note">Using Claude Desktop? Quit it completely and open it again.</p>
+                
+                <p class="inst-note">Run the same installer again any time to update Flieber. <a href="https://cli.flieber.com">Review the installer before running it</a></p>
+              </div>
+              <div class="inst-step" id="step-2">
+                <h4 class="inst-h">Step 2: Try it</h4>
+                <p class="lead">Open a new chat in your AI tool and paste a prompt.</p>
+                <ul class="inst-try">
+              <li class="cmd cmd-try"><pre><code>Which products sold the most units last month?</code></pre><button class="cmd-copy" type="button" aria-label="Copy this prompt">Copy</button></li>
+              <li class="cmd cmd-try"><pre><code>Show me the forecast for my top 10 products for the next 90 days.</code></pre><button class="cmd-copy" type="button" aria-label="Copy this prompt">Copy</button></li>
+              <li class="cmd cmd-try"><pre><code>Which of my SKUs are not mapped to a product yet?</code></pre><button class="cmd-copy" type="button" aria-label="Copy this prompt">Copy</button></li>
+              <li class="cmd cmd-try"><pre><code>Help me connect my Shopify store to Flieber.</code></pre><button class="cmd-copy" type="button" aria-label="Copy this prompt">Copy</button></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="what-your-agent-can-do" aria-labelledby="what-your-agent-can-do-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Capabilities</span>
+          <h2 class="h2" id="what-your-agent-can-do-title" style="margin-top:20px">What your agent can do with Flieber</h2>
+        </div>
+        <div class="why-grid">
+          <article class="why-card">
+            <span class="n">01</span>
+            <h3 class="h3">Answer questions</h3>
+            <p>Actual sales, sales adjusted for stockouts and price effects, forecasts, 30, 90 and 365-day trends, products, listings and SKU mapping.</p>
+          </article>
+          <article class="why-card">
+            <span class="n">02</span>
+            <h3 class="h3">Set up your account</h3>
+            <p>Create an organization, connect stores (Amazon, eBay, Etsy, Walmart, BigCommerce and Shopify), map SKUs, add inventory locations and go live.</p>
+          </article>
+          <article class="why-card">
+            <span class="n">03</span>
+            <h3 class="h3">Operate your inventory</h3>
+            <p>Adjust forecasts, build and edit replenishment plans, add and track inbound shipments, update lead times and prepare Amazon FBA shipments, always with your OK first.</p>
+          </article>
+        </div>
+        <p class="link-row"><a class="link-arrow" href="../developers/cli/#tools">See all capabilities <span class="arrow" aria-hidden="true">→</span></a></p>
+      </div>
+    </section>
+
+    <section class="section" id="built-to-be-safe" aria-labelledby="built-to-be-safe-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Safety</span>
+          <h2 class="h2" id="built-to-be-safe-title" style="margin-top:20px">Built to be safe</h2>
+        </div>
+        <div class="why-grid inst-safe">
+          <article class="why-card"><p>Your agent shows you every change first and waits for your OK before applying it.</p></article>
+          <article class="why-card"><p>Going live is permanent, so your agent always asks you to confirm it.</p></article>
+          <article class="why-card"><p>You sign in on Flieber’s own page. You never paste a password or key into a chat.</p></article>
+          <article class="why-card"><p>Your agent sees only what your Flieber account is allowed to see.</p></article>
+          <article class="why-card"><p>Actual sales, adjusted sales and forecasts are kept separate, so numbers are never mixed.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="troubleshooting" aria-labelledby="troubleshooting-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Help</span>
+          <h2 class="h2" id="troubleshooting-title" style="margin-top:20px">If something goes wrong</h2>
+        </div>
+        <table class="inst-trouble">
+          <thead><tr><th scope="col">What you see</th><th scope="col">What to do</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Flieber doesn’t appear in your AI tool</th><td>Quit it completely and open it again. Still missing? Paste <code>flieber mcp register --client claude-desktop</code> into Terminal or PowerShell and press Enter (for Claude Code or Cursor, use <code>claude-code</code> or <code>cursor</code>).</td></tr>
+            <tr><th scope="row">“Command not found” after installing</th><td>Close the Terminal or PowerShell window, open a new one and try again.</td></tr>
+            <tr><th scope="row">Your agent says you’re not signed in</th><td>Paste <code>flieber login</code> into Terminal or PowerShell and press Enter.</td></tr>
+            <tr><th scope="row">Your agent says changes are turned off</th><td>Run the installer again. Set Flieber up by hand? See Manual setup in the technical reference.</td></tr>
+            <tr><th scope="row">Your agent says your plan doesn’t include something</th><td>Contact your Flieber account team.</td></tr>
+            <tr><th scope="row">“Your organization is being set up”</th><td>Wait a minute or two, then try again. Do not create it a second time.</td></tr>
+            <tr><th scope="row">“Too many requests” or a timeout</th><td>Wait a moment and ask again, or ask for a shorter date range.</td></tr>
+            <tr><th scope="row">Anything else</th><td>Contact Flieber support. Never share your sign-in or key.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="questions" aria-labelledby="questions-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Questions</span>
+          <h2 class="h2" id="questions-title" style="margin-top:20px">Questions</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Which AI tools work with Flieber?<span class="plus" aria-hidden="true"></span></summary>
+            <p>Any agent that supports MCP, such as Claude, ChatGPT, Grok, Grok Bot, Claude Code, Codex and Muse, through the connector. Agents that run commands on your computer, such as Claude Code, Cursor, Codex and Muse, can also use Flieber CLI.</p>
+          </details>
+          <details>
+            <summary>Should I add the connector or install the CLI?<span class="plus" aria-hidden="true"></span></summary>
+            <p>Both give your agent the same Flieber data and actions. Add the connector if you use Flieber from an AI app such as Claude, ChatGPT or Grok: there is nothing to install. Install the CLI if you build with AI on your own computer and want Flieber as a command your agent, scripts and scheduled jobs can run, or need to sign in with an API key or on a remote machine.</p>
+          </details>
+          <details>
+            <summary>Do I need to be technical?<span class="plus" aria-hidden="true"></span></summary>
+            <p>No. Paste one prompt into your AI tool and it sets Flieber up for you, or install it yourself with the steps on this page.</p>
+          </details>
+          <details>
+            <summary>Do I need a Flieber account?<span class="plus" aria-hidden="true"></span></summary>
+            <p>Yes. The installer walks you through creating one. Your free trial starts when you create your account in Flieber.</p>
+          </details>
+          <details>
+            <summary>Can my agent change things in Flieber?<span class="plus" aria-hidden="true"></span></summary>
+            <p>Only with your OK. Your agent shows you every change first and waits for your approval.</p>
+          </details>
+          <details>
+            <summary>Is my data used to train AI models?<span class="plus" aria-hidden="true"></span></summary>
+            <p>No. Flieber does not train on customer data, and its AI providers are set up not to.</p>
+          </details>
+          <details>
+            <summary>Is this an MCP server?<span class="plus" aria-hidden="true"></span></summary>
+            <p>Yes. Flieber connects through MCP, the open standard that lets AI tools use other software. The developer reference has the details.</p>
+          </details>
+          <details>
+            <summary>Does it work without an AI tool?<span class="plus" aria-hidden="true"></span></summary>
+            <p>Yes. Everything here also works in the Flieber app and in Slack.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="for-developers" aria-labelledby="for-developers-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Developers</span>
+          <h2 class="h2" id="for-developers-title" style="margin-top:20px">For developers</h2>
+        </div>
+        <p class="feat-approval">API keys, signing in on a remote machine or sandbox, manual setup, the result format, error codes and agent skills are all in the technical reference.</p>
+        <p class="link-row"><a class="link-arrow" href="../developers/cli/">Technical reference <span class="arrow" aria-hidden="true">→</span></a></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="../assets/img/flieber-logo-light.svg" alt="Flieber" width="132" height="23">
+          <p class="tagline">Flieber: where AI meets <em>inventory experts.</em></p>
+        </div>
+        <div>
+          <h2 class="footer-h">Product</h2>
+          <ul>
+            <li><a href="../features/">Features</a></li>
+            <li><a href="../prompt-ideas/">Prompt ideas</a></li>
+            <li><a href="../integrations/">Integrations</a></li>
+            <li><a href="../mcp/">MCP and AI agents</a></li>
+            <li><a href="../pricing/">Pricing</a></li>
+            <li><a href="../security/">Security &amp; data</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-h">Solutions</h2>
+          <ul>
+            <li><a href="../multichannel/">Multichannel brands</a></li>
+            <li><a href="../agencies/">Agencies and aggregators</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-h">For agents</h2>
+          <ul>
+            <li><a href="../agents/"><code>/agents</code></a></li>
+            <li><a href="../llms.txt"><code>/llms.txt</code></a></li>
+            <li><a href="../capabilities.json"><code>/capabilities.json</code></a></li>
+            <li><a href="../mcp/">Install in your AI tool</a></li>
+            <li><a href="../developers/cli/">Developer reference</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-h">Company</h2>
+          <ul>
+            <li><a href="../who-we-are/">Who we are</a></li>
+            <li><a href="https://help.flieber.com">Help center</a></li>
+            <li><a href="https://www.flieber.com/blog">Blog</a></li>
+            <li><a href="../contact/">Contact</a></li>
+            <li><a href="https://www.flieber.com/privacy-policy">Privacy</a></li>
+            <li><a href="https://www.flieber.com/service-agreement">Service agreement</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>169 Madison Avenue, New York, NY 10016</span>
+        <span>© <span id="year">2026</span> Flieber</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js?v=20" defer></script>
+</body>
+</html>
