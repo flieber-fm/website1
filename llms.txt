@@ -182,6 +182,7 @@ All integrations: https://www.flieber.com/integrations
 - Your proposal: After a first conversation about your operation, you get a proposal with your plan, your price and your first 90 days.
 - Prices are not published; the brand gets a proposal with its plan, price and first 90 days after a first conversation.
 - The brand can move between plans as its needs change.
+- Monthly contracts, no annual commitment.
 - Unlimited users on every plan.
 - There is no trial period and no software-only plan.
 

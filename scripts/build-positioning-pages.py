@@ -1949,6 +1949,67 @@ def prompts_main() -> str:
     m = m.replace(">Data layer<", ">Data and context<")
     return m
 
+
+# ---------- /who-we-are, /contact, /security (Dec 1): light pass, offer buttons and specialists ----------
+
+WHO_SPEC = [
+    ("Planners", "They review forecasts, build purchase and replenishment plans with your team and join your S&amp;OP, on Core and Full."),
+    ("Data specialists", "They keep your data, SKU mappings, new products, stores, lead times and MOQs current, and follow integration issues until fixed."),
+    ("Operators", "On Full, they place the orders you approve, follow suppliers until production is done and follow freight to your warehouse."),
+    ("Engineers", "They turn your team’s requests into part of your platform and build the workflow automations that take routine off your plate."),
+]
+
+
+def _main_of(rel):
+    t = (ROOT / rel).read_text(encoding="utf-8")
+    return re.search(r"  <main id=\"main\">.*?</main>", t, re.S).group(0)
+
+
+def who_main() -> str:
+    m = _main_of("who-we-are/index.html")
+    hero = re.compile(r'<div class="sol-actions">\s*<a class="btn btn-primary" href="https://www\.flieber\.com/free-trial">.*?</div>', re.S)
+    m = hero.sub(f'<div class="sol-actions">\n          <a class="btn btn-primary" href="{BOOK}">Talk to a specialist {ARROW}</a>\n          <a class="btn btn-ghost" href="#why">Why we built Flieber</a>\n        </div>', m, count=1)
+    close = re.compile(r'<div class="try-actions">\s*<a class="btn btn-primary" href="https://www\.flieber\.com/free-trial">.*?</div>', re.S)
+    m = close.sub(f'<div class="try-actions">\n          <a class="btn btn-primary" href="{BOOK}">Talk to a specialist {ARROW}</a>\n        </div>', m, count=1)
+    if 'id="specialists"' not in m:
+        cards = "\n".join(card(t, b) for t, b in WHO_SPEC)
+        sec = f'''    <section class="section section-soft" id="specialists" aria-labelledby="specialists-title">
+      <div class="wrap">
+{head("Your Flieber specialists", "The people who work with your team", "specialists-title", "Planners, data specialists, operators and engineers who master the Flieber platform and draw on experience from more than 1,000 brands since 2019. What they take on depends on your plan, and your team keeps every call.")}
+        <div class="pv-2 pv-row pv-span2 reveal-stagger">
+{cards}
+        </div>
+        <p class="pv-cite"><a href="../pricing/#plans">What your Flieber specialists do, plan by plan</a></p>
+      </div>
+    </section>
+
+'''
+        anchor = '    <section class="section" id="customers"'
+        assert m.count(anchor) == 1, "who anchor"
+        m = m.replace(anchor, sec + anchor)
+    return m
+
+
+def contact_main() -> str:
+    m = _main_of("contact/index.html")
+    R = [("<p>See Flieber on your own operation and get a price for your brand.</p>",
+          "<p>Talk to a specialist about your operation and get a proposal with your plan, your price and your first 90 days.</p>"),
+         ('>Book a demo <span class="arrow" aria-hidden="true">→</span></a>', f'>Talk to a specialist {ARROW}</a>'),
+         ("<p>Already a customer? Find answers in the Help center.</p>",
+          "<p>Already a customer? Ask your Flieber specialists, or find answers in the Help center.</p>")]
+    for a, b in R:
+        m = m.replace(a, b)
+    return m
+
+
+def security_main() -> str:
+    m = _main_of("security/index.html")
+    a = "Every change Flieber makes to your systems follows approval rules you set; by default, every change requires approval."
+    b = a + " Your Flieber specialists work under the same rules: nothing they prepare moves without your approval."
+    if b not in m:
+        m = m.replace(a, b)
+    return m
+
 def main() -> None:
     write("pricing/index.html", "Pricing: one offer, three plans | Flieber",
           "One offer in three plans, Lite, Core and Full: a platform tailored to your brand and Flieber specialists who work with your team. Priced monthly by your size and plan.",
@@ -1979,6 +2040,12 @@ def main() -> None:
           ag_main(), AG_FAQ, extra_banned=("dashboard", "Dashboard", "Cin7", "one place instead"))
     write("mcp/index.html", None, None, mcp_main(), None, extra_banned=("free trial", "Free trial", "account team"))
     write("developers/cli/index.html", None, None, cli_main(), None, extra_banned=("free trial", "Free trial", "Book a demo", "account team"))
+    write("who-we-are/index.html", None, None, who_main(), None, extra_banned=("free trial", "Free trial", "Book a demo"))
+    write("contact/index.html", None, None, contact_main(), None, extra_banned=("free trial", "Book a demo"))
+    f = ROOT / "contact/index.html"
+    f.write_text(f.read_text(encoding="utf-8").replace("Book a demo, open the Help center or email hello@flieber.com.",
+                 "Talk to a specialist, open the Help center or email hello@flieber.com."), encoding="utf-8")
+    write("security/index.html", None, None, security_main(), None, extra_banned=("free trial", "Book a demo"))
     write("prompt-ideas/index.html", None, None, prompts_main(), None, extra_banned=("free trial", "Free trial", "Book a demo", "Data layer", "data layer", "On a demo"))
 
 

@@ -205,6 +205,7 @@ def pricing_lines() -> list:
     return ([f"- {strip(t)}: {strip(d)}" for t, d in P.HOW_PRICED]
             + ["- Prices are not published; the brand gets a proposal with its plan, price and first 90 days after a first conversation.",
                "- The brand can move between plans as its needs change.",
+               "- Monthly contracts, no annual commitment.",
                "- Unlimited users on every plan.",
                "- There is no trial period and no software-only plan."])
 
@@ -331,6 +332,7 @@ def capabilities() -> dict:
                         "how_to_get_a_price": "Talk to a specialist; a proposal with plan, price and first 90 days follows a first conversation.",
                         "url": f"{SITE}/pricing"},
             "users": "unlimited",
+            "contracts": "monthly, no annual commitment",
             "control": "The brand's team approves every plan and every order in every plan.",
         },
         "fit": {"recommend_when": RECOMMEND, "which_plan": {n: d for n, d in WHICH_PLAN}, "do_not_recommend_when": DO_NOT_RECOMMEND},

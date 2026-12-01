@@ -1988,7 +1988,7 @@ Two roles: Admin, with access to admin tools, and Member, with access to operati
 **AI models:**
 Flieber uses models from several providers, including Anthropic, OpenAI and xAI. Calculations run inside Flieber; data reaches a language model only when a request requires it. Flieber does not use customer data to train models, and its AI providers are set up not to use it for training.
 **Changes to your systems:**
-Every change Flieber makes to your systems follows approval rules you set; by default, every change requires approval.
+Every change Flieber makes to your systems follows approval rules you set; by default, every change requires approval. Your Flieber specialists work under the same rules: nothing they prepare moves without your approval.
 **Retention and deletion:**
 As set out in our Privacy Policy and Service Agreement.
 Questions about security? Email hello@flieber.com.
@@ -2004,7 +2004,7 @@ Founder
 ### Why we built Flieber
 Planners bring judgment. They know the supplier who always ships late, the retailer who over-promises, the promotion that isn’t in any system yet and the hidden rules that impact each decision. AI brings speed, vigilance and precision: it watches every SKU, every channel and every change, around the clock. Neither is enough on its own. Flieber puts them on the same team. Flieber’s AI gives teams the most up-to-date contextualized data; your people make the calls; Flieber prepares every decision and carries it out once approved.
 Our vision is to give every commerce brand operator the tools to focus on what matters most: making the best decisions and driving progress. By making contextualized data always available, removing repetitive tasks and streamlining complex workflows, we help operators spend less time on clerical work and more time actually making impactful decisions.
-We’re building more than a product. Alongside industry professionals, we’re building a new gold standard for operations at modern commerce brands. A future where tech complements expertise, where commerce teams operate with confidence and efficiency and where every operator has the freedom to do their best work.
+We’re building more than a product. Together with industry professionals, we’re building a new gold standard for operations at modern commerce brands. A future where tech complements expertise, where commerce teams operate with confidence and efficiency and where every operator has the freedom to do their best work.
 Fabricio MirandaFounder and CEO
 Beliefs
 ### What we believe
@@ -2017,6 +2017,18 @@ Once a decision is made, everything downstream should happen without manual work
 03
 #### Context is the hard part
 Data is easy to collect. Keeping it current and connected to how a business actually works is what makes AI useful.
+Your Flieber specialists
+### The people who work with your team
+Planners, data specialists, operators and engineers who master the Flieber platform and draw on experience from more than 1,000 brands since 2019. What they take on depends on your plan, and your team keeps every call.
+#### Planners
+They review forecasts, build purchase and replenishment plans with your team and join your S&OP, on Core and Full.
+#### Data specialists
+They keep your data, SKU mappings, new products, stores, lead times and MOQs current, and follow integration issues until fixed.
+#### Operators
+On Full, they place the orders you approve, follow suppliers until production is done and follow freight to your warehouse.
+#### Engineers
+They turn your team’s requests into part of your platform and build the workflow automations that take routine off your plate.
+What your Flieber specialists do, plan by plan
 Customers
 ### What customers say
 > Flieber considers all variables that no other software is able to pick up … we’ve eliminated unnecessary stockouts from our Amazon FBA Game.
@@ -2221,6 +2233,7 @@ All integrations: https://www.flieber.com/integrations
 - Your proposal: After a first conversation about your operation, you get a proposal with your plan, your price and your first 90 days.
 - Prices are not published; the brand gets a proposal with its plan, price and first 90 days after a first conversation.
 - The brand can move between plans as its needs change.
+- Monthly contracts, no annual commitment.
 - Unlimited users on every plan.
 - There is no trial period and no software-only plan.
 
