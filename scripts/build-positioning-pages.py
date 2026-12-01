@@ -3,7 +3,7 @@
 So far: /pricing (the three plans as levels of one offer, no prices) and /product/demand-forecasting.
 Copy, structure and design follow homepage V16 (scripts/build-positioning-v16.py); the components live in assets/css/site.css.
 Head, nav and footer are kept from each page's current file, so run this after build-content.py:
-  python3 scripts/build-content.py && python3 scripts/build-positioning-pages.py && python3 scripts/build-positioning-v16.py \
+  python3 scripts/build-content.py && python3 scripts/build-positioning-pages.py && python3 scripts/build-agents.py && python3 scripts/build-positioning-v16.py \
     && python3 scripts/build-hubspot.py && python3 scripts/build-home-variants.py
 The previous versions are kept in scripts/page-archive/.
 """

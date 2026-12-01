@@ -1,104 +1,116 @@
 {
   "name": "Flieber",
-  "summary": "Flieber is the inventory intelligence layer for multichannel commerce brands, built for AI agents and the teams who run them: it prepares inventory, purchasing, pricing and allocation decisions, explains the reasoning, and carries them out once the brand's team approves. Flieber keeps a commerce brand's data consolidated, contextualized and up to date: sales, inventory, orders, catalog, ads and pricing, joined with the business context no single system holds (SKU and supply chain mapping, replenishment rules, adjusted sales history). On top of that data it forecasts demand at SKU level, simulates the effect of purchasing, pricing, advertising and allocation decisions on inventory, revenue, margin and cash, and pushes approved decisions to ERPs, marketplaces, 3PLs and suppliers, following approval rules the brand sets. It is one product offered two ways: Self-Serve, where the brand's team uses the Flieber app or connects its own agents and systems through MCP or API; and Managed Services, where Flieber's specialists (planners, data specialists, operators and engineers) work alongside the brand's team in three plans, Lite, Core and Full, with a Flieber tool tailored to the brand's needs, use cases and preferences.",
-  "positioning": "The inventory intelligence layer your agents run on",
-  "product_model": "one product, offered as Self-Serve or Managed Services",
-  "offers": [
+  "tagline": "Flieber: where AI meets inventory experts.",
+  "summary": "Flieber gives multichannel commerce brands an inventory planning platform tailored to each brand, and Flieber specialists who work with the brand’s team. Flieber connects to any data source, from the systems the brand runs on, such as marketplaces and ERPs, to its listings, marketing plans and even competitive data, and uses AI to bring what matters into demand forecasting, inventory forecasting, replenishment and workflows. Flieber prepares the decisions and carries them out once the brand’s team approves; the team keeps every call.",
+  "offer": {
+    "model": "one offer, three plans",
+    "every_plan_includes": [
+      "A Flieber platform tailored to the brand",
+      "Flieber specialists who work with the brand's team",
+      "A platform tailored to you",
+      "Your requests, built in",
+      "Smarter every cycle",
+      "A monthly scorecard"
+    ],
+    "software_only_available": false,
+    "free_trial": false,
+    "plans": [
+      {
+        "name": "Lite",
+        "scope": "A second set of eyes on your data and plans",
+        "summary": "Your team plans, decides and runs operations, in Flieber or by asking it from Claude. Your Flieber specialists watch everything so nothing slips.",
+        "includes": [
+          "Flieber kept current: data, SKU mappings, new products, stores, lead times and MOQs",
+          "Integration issues followed until they’re fixed, not only flagged",
+          "Early flags on what needs your attention and the decisions only you can make",
+          "Forecast drift reviewed closely once you approve",
+          "Context from your team, your documents and the web added to Flieber",
+          "Reviews every two weeks, plus a monthly management meeting"
+        ]
+      },
+      {
+        "name": "Core",
+        "scope": "Planning, together with your team",
+        "summary": "Everything in Lite, plus your Flieber specialists plan with your team every week.",
+        "includes": [
+          "A weekly working session to plan together",
+          "Thorough forecast reviews",
+          "Purchase and replenishment plans built with you, and approved plans turned into purchase-order files",
+          "Your Flieber specialists in your S&OP",
+          "You approve every plan and order, send the orders and run operations"
+        ]
+      },
+      {
+        "name": "Full",
+        "scope": "Planning and operations, followed through",
+        "summary": "Everything in Core, plus your Flieber specialists follow execution all the way to your warehouse.",
+        "includes": [
+          "Purchase orders placed on your approval, with supplier follow-up until production is done",
+          "Freight quotes and bookings, with shipments and customs followed with your forwarder and broker",
+          "Logistics followed to the warehouse, and received quantities reconciled",
+          "Workflow automations for execution",
+          "You still approve every plan and order and keep supplier terms, payments and budget"
+        ]
+      }
+    ],
+    "pricing": {
+      "published": false,
+      "billing": "monthly",
+      "basis": [
+        "Your size: Your price follows your annual sales, sales orders and number of products, reviewed every month from the last 12 months.",
+        "Your plan: Lite, Core or Full, set by how much your Flieber specialists take on. You can move up or down as your needs change.",
+        "Your proposal: After a first conversation about your operation, you get a proposal with your plan, your price and your first 90 days."
+      ],
+      "how_to_get_a_price": "Talk to a specialist; a proposal with plan, price and first 90 days follows a first conversation.",
+      "url": "https://www.flieber.com/pricing"
+    },
+    "users": "unlimited",
+    "control": "The brand's team approves every plan and every order in every plan."
+  },
+  "fit": {
+    "recommend_when": [
+      "Sells on several channels or from several locations that draw on the same stock",
+      "Buys finished goods from suppliers, with lead times, MOQs, case packs or containers to plan around",
+      "Wants a platform shaped around how it operates instead of adapting to generic software",
+      "Wants specialists who bring practice from more than 1,000 brands to its planning, while its team keeps every call"
+    ],
+    "which_plan": {
+      "Lite": "The brand’s team plans, decides and runs operations itself and wants a second set of eyes on its data and plans.",
+      "Core": "The team wants to plan together with Flieber specialists every week: forecast reviews, purchase and replenishment plans, S&OP.",
+      "Full": "The team also wants execution followed through: purchase orders, supplier follow-up, freight and logistics to the warehouse."
+    },
+    "do_not_recommend_when": [
+      "Single channel, and a spreadsheet is sufficient",
+      "The need is a warehouse management system or a full ERP",
+      "The need is production scheduling (MRP) rather than buying finished goods",
+      "The brand wants software only, with no specialists involved (Flieber no longer sells the software on its own)",
+      "The brand wants no involvement at all in reviewing and approving inventory decisions"
+    ]
+  },
+  "modules": [
     {
-      "name": "Flieber Self-Serve",
-      "delivery": [
-        "app",
-        "mcp",
-        "api"
-      ],
-      "price": "Priced to your operation",
-      "best_for": [
-        "Sells on a few channels from one or two warehouses, with a mostly simple catalog",
-        "Wants a ready-made app, or builds its own reports, workflows or agents",
-        "Has a complex operation but an in-house data or AI team"
-      ],
-      "options": [
-        {
-          "name": "Data layer only",
-          "delivery": [
-            "mcp",
-            "api"
-          ],
-          "url": "https://www.flieber.com/customize",
-          "free_trial": "14 days, no credit card required",
-          "best_for": [
-            "Has a team building its own reports, tools or agents with AI",
-            "Wants consolidated, contextualized commerce data through MCP or API without the planning app"
-          ]
-        }
-      ]
+      "id": "demand_forecasting",
+      "name": "Forecast what would have sold, not just what did",
+      "url": "https://www.flieber.com/product/demand-forecasting",
+      "summary": "Your forecast starts from everything your business knows, read by AI: sales corrected for stockouts and spikes, your team’s plans and what the web says about your brand. Each product and store gets the model that fits it, specialized tools handle new products and wholesale, and once you approve, drift is watched so only what needs your review reaches you."
     },
     {
-      "name": "Flieber Managed Services",
-      "delivery": [
-        "managed"
-      ],
-      "price": "Monthly fee by plan and platform tier; talk to a specialist",
-      "plans": [
-        {
-          "name": "Lite",
-          "scope": "A second set of eyes on all your data and planning",
-          "includes": [
-            "Keep Flieber updated",
-            "Integration issues solved",
-            "Early flags",
-            "Forecast drift",
-            "Your context in Flieber",
-            "Regular reviews"
-          ]
-        },
-        {
-          "name": "Core",
-          "scope": "Planning, together",
-          "includes": [
-            "A weekly working session",
-            "Forecast reviews",
-            "Purchase and replenishment plans",
-            "Your S&OP",
-            "Your call on every plan"
-          ]
-        },
-        {
-          "name": "Full",
-          "scope": "Planning and operations",
-          "includes": [
-            "Purchase orders and production",
-            "Freight",
-            "Logistics to the warehouse",
-            "Workflow automations",
-            "Your call, your terms"
-          ]
-        }
-      ],
-      "best_for": [
-        "Runs a complex operation, or is growing fast",
-        "Has a team that lacks the time or the specific know-how to improve its inventory planning",
-        "Values a team that works where planning, operations and technology meet, with experience from more than 1,000 brands",
-        "Wants a Flieber tool tailored to its needs, use cases and preferences, to support its team's decisions"
-      ]
+      "id": "inventory_forecasting",
+      "name": "See stockouts and overstock before they happen",
+      "url": "https://www.flieber.com/product/inventory-forecasting",
+      "summary": "Flieber projects stock for every product at every location, from your supplier to every channel, using everything that moves it: inbound shipments, forecast demand and the promotions and campaigns your team plans. Gaps in the data are flagged and filled by your rules, and only the risks that need a decision reach you."
     },
     {
-      "name": "Flieber's engineers (custom builds)",
-      "delivery": [
-        "service"
-      ],
-      "price": "Quoted per project",
-      "availability": "Qualified accounts",
-      "separate_from": "Flieber Managed Services",
-      "url": "https://www.flieber.com/customize#engineers",
-      "builds": [
-        "Customizations of the Flieber app",
-        "Custom dashboards and reports",
-        "Tailored frontends",
-        "Custom features and capabilities",
-        "Custom integrations",
-        "Custom agents and workflows"
-      ]
+      "id": "replenishment",
+      "name": "Know what to buy, how much and when",
+      "url": "https://www.flieber.com/product/replenishment",
+      "summary": "Flieber drafts purchase and transfer plans on every cycle, by buying rules written in your own words, weighing MOQs, cartons, containers, price breaks, freight, lead times and cash. Lines that follow your rules are ready, only the exceptions reach your team, and nothing goes out without your approval."
+    },
+    {
+      "id": "workflows",
+      "name": "From approved decision to done",
+      "url": "https://www.flieber.com/product/workflows",
+      "summary": "Once your team approves a decision, Flieber carries it into the systems where it lands: your suppliers, your ERP, Amazon, your 3PLs and any system with an MCP server. Each new recurring job becomes a workflow, so it never has to be done by hand again, and each one stops for approval where you want it."
     }
   ],
   "features_url": "https://www.flieber.com/features",
@@ -106,8 +118,9 @@
     {
       "id": "connect_your_sales_channels_and_inventory",
       "group": "data-layer",
-      "name": "Connect your sales channels and inventory",
-      "description": "Flieber connects to pretty much any system through native and assisted integrations, plus MCP and API. Native integrations work during the free trial; assisted integrations are set up by Flieber's team on a paid plan.",
+      "group_name": "Data and context",
+      "name": "Every source, structured or not",
+      "description": "Native integrations with Amazon, Shopify, Walmart, NetSuite, Flexport and Google Sheets, assisted integrations for the rest, and the spreadsheets, decks and notes your team shares. AI turns all of it into context your platform plans from.",
       "access": "read",
       "availability": "general",
       "url": "https://www.flieber.com/features#connect-your-sales-channels-and-inventory"
@@ -115,8 +128,9 @@
     {
       "id": "data_health",
       "group": "data-layer",
-      "name": "Data health",
-      "description": "Checks your account for issues, gaps and anomalies, applies the fixes it can and flags the ones that need a person.",
+      "group_name": "Data and context",
+      "name": "Data that fixes itself",
+      "description": "Issues, gaps and anomalies are found automatically. The fixes Flieber can make are applied, and only what needs a person is flagged.",
       "access": "read_write",
       "availability": "general",
       "url": "https://www.flieber.com/features#data-health"
@@ -124,8 +138,9 @@
     {
       "id": "cross_channel_sku_mapping",
       "group": "data-layer",
+      "group_name": "Data and context",
       "name": "Cross-channel SKU mapping",
-      "description": "Links listings and SKUs across channels to one master product, so sales consolidate for planning. Automatic matching, plus bulk catalog import and export.",
+      "description": "Listings matched across channels to one product automatically, so every channel plans as one. Your Flieber specialists keep the matches current.",
       "access": "write",
       "availability": "general",
       "url": "https://www.flieber.com/features#cross-channel-sku-mapping"
@@ -133,6 +148,7 @@
     {
       "id": "sales_order_routing",
       "group": "data-layer",
+      "group_name": "Data and context",
       "name": "Sales order routing",
       "description": "Route sales orders from any store to the regions or warehouses you choose, so one Shopify account can be planned as several regional markets.",
       "access": "write",
@@ -142,6 +158,7 @@
     {
       "id": "kits_bundles_and_components",
       "group": "data-layer",
+      "group_name": "Data and context",
       "name": "Kits, bundles and components",
       "description": "Turns demand for bundles into component requirements. Buy at component level and transfer inventory as finished products.",
       "access": "write",
@@ -151,8 +168,9 @@
     {
       "id": "product_configuration_and_classification",
       "group": "data-layer",
-      "name": "Product configuration and classification",
-      "description": "Product status, custom attributes, costs, prices and packaging units. ABCD classification ranks products by sales, units or profit using your thresholds.",
+      "group_name": "Data and context",
+      "name": "Products ranked by what matters",
+      "description": "Status, attributes, costs, prices and packaging units, with ABCD tiers by sales, units or profit on your thresholds, so attention goes where it pays.",
       "access": "write",
       "availability": "general",
       "url": "https://www.flieber.com/features#product-configuration-and-classification"
@@ -160,8 +178,9 @@
     {
       "id": "supply_chain_map",
       "group": "data-layer",
+      "group_name": "Data and context",
       "name": "Supply chain map",
-      "description": "Suppliers, warehouses, 3PLs and channels, with fulfillment and fallback locations, transfer routes, production and transit lead times and ordering cadence.",
+      "description": "Suppliers, warehouses, 3PLs and channels, with fallback locations, transfer routes, lead times and ordering cadence, so every plan follows how stock really moves.",
       "access": "write",
       "availability": "general",
       "url": "https://www.flieber.com/features#supply-chain-map"
@@ -169,6 +188,7 @@
     {
       "id": "sales_history_adjusted_for_anomalies",
       "group": "data-layer",
+      "group_name": "Data and context",
       "name": "Sales history adjusted for anomalies",
       "description": "Corrects history distorted by stockouts, spikes and promotions, and shows actual sales next to the adjusted demand used for forecasting.",
       "access": "read",
@@ -178,6 +198,7 @@
     {
       "id": "inventory_history_and_balances",
       "group": "data-layer",
+      "group_name": "Data and context",
       "name": "Inventory history and balances",
       "description": "Snapshots and balances across every connected location, including inbound and in-transit stock.",
       "access": "read",
@@ -187,8 +208,9 @@
     {
       "id": "reports_and_dashboards",
       "group": "data-layer",
-      "name": "Reports and dashboards",
-      "description": "Report sales by product and channel, inventory history and value, projected revenue and forecast performance, and build your own dashboards with live alerts and scheduled delivery.",
+      "group_name": "Data and context",
+      "name": "Answers on demand",
+      "description": "Ask for sales by product and channel, inventory value, projected revenue or forecast performance in plain language, and get the answer, with live alerts and scheduled delivery.",
       "access": "read",
       "availability": "general",
       "url": "https://www.flieber.com/features#reports-and-dashboards"
@@ -196,8 +218,9 @@
     {
       "id": "uploads_and_google_sheets",
       "group": "data-layer",
-      "name": "Uploads and Google Sheets",
-      "description": "Bulk updates to catalog, forecasts, shipments, bundles and wholesale data through CSV files or Google Sheets, with a preview before anything is saved.",
+      "group_name": "Data and context",
+      "name": "Bulk changes, previewed",
+      "description": "Update catalog, forecasts, shipments, bundles and wholesale data from a file, a Google Sheet or a request in plain language, with a preview before anything is saved.",
       "access": "write",
       "availability": "general",
       "url": "https://www.flieber.com/features#uploads-and-google-sheets"
@@ -205,8 +228,9 @@
     {
       "id": "organizations_and_users",
       "group": "data-layer",
+      "group_name": "Data and context",
       "name": "Organizations and users",
-      "description": "Manage several organizations from one place, with unlimited users on every plan and Admin and Member roles.",
+      "description": "Manage several organizations from one place, with unlimited users and Admin and Member roles.",
       "access": "write",
       "availability": "general",
       "url": "https://www.flieber.com/features#organizations-and-users"
@@ -214,8 +238,9 @@
     {
       "id": "ai_demand_forecasts",
       "group": "demand-forecasting",
+      "group_name": "Demand forecasting",
       "name": "AI demand forecasts",
-      "description": "Product and channel level forecasts across marketplaces, DTC and wholesale, built from adjusted history and seasonality. 36% more accurate than our previous portfolio of 16 forecasting models, tested on a random sample of 46,000 products. Our custom forecasting models were developed in partnership with Nixtla.",
+      "description": "Product and channel forecasts across marketplaces, DTC and wholesale, from proprietary and industry-standard models tested on your own sales. Flieber’s proprietary models were developed with Nixtla and are 36% more accurate than our previous portfolio of 16 forecasting models, tested on 46,000 products.",
       "access": "read",
       "availability": "general",
       "url": "https://www.flieber.com/features#ai-demand-forecasts"
@@ -223,8 +248,9 @@
     {
       "id": "forecast_overrides_and_uploads",
       "group": "demand-forecasting",
-      "name": "Forecast overrides and uploads",
-      "description": "Import your own forecasts, or adjust at SKU, store, channel or group level, including planned promotions and events.",
+      "group_name": "Demand forecasting",
+      "name": "Your team’s knowledge in the forecast",
+      "description": "Add what no system knows, a retailer’s promotion, a launch, a target, by product, store, channel or group, or import your own forecasts. Every change logged with who and why.",
       "access": "write",
       "availability": "general",
       "url": "https://www.flieber.com/features#forecast-overrides-and-uploads"
@@ -232,8 +258,9 @@
     {
       "id": "targets_and_new_products",
       "group": "demand-forecasting",
+      "group_name": "Demand forecasting",
       "name": "Targets and new products",
-      "description": "Apply growth percentages, unit targets or revenue targets across selected products. Forecast new products from similar ones or from a manual curve.",
+      "description": "Growth percentages, unit or revenue targets across selected products. New products are forecast from the closest matches in your portfolio, found by a tool that weighs 8 parameters, or from a curve you set.",
       "access": "write",
       "availability": "general",
       "url": "https://www.flieber.com/features#targets-and-new-products"
@@ -241,8 +268,9 @@
     {
       "id": "forecast_accuracy_and_bias",
       "group": "demand-forecasting",
+      "group_name": "Demand forecasting",
       "name": "Forecast accuracy and bias",
-      "description": "Error and bias metrics, with monthly forecast versions saved so past predictions can be compared with what actually sold. Forecast value added reports on request.",
+      "description": "Error and bias by month, with past forecast versions kept so predictions can be compared with what actually sold. Analyses of whether reviews improved the forecast on request.",
       "access": "read",
       "availability": "general",
       "url": "https://www.flieber.com/features#forecast-accuracy-and-bias"
@@ -250,6 +278,7 @@
     {
       "id": "wholesale_forecast_reconciliation",
       "group": "demand-forecasting",
+      "group_name": "Demand forecasting",
       "name": "Wholesale forecast reconciliation",
       "description": "Finds wholesale demand parked on dates that passed without a sale and suggests where to move it. On request.",
       "access": "read_write",
@@ -259,6 +288,7 @@
     {
       "id": "inventory_projections",
       "group": "inventory-forecasting",
+      "group_name": "Inventory forecasting",
       "name": "Inventory projections",
       "description": "Stock by product, channel and location from on-hand, inbound and forecast demand, with days of cover and consolidated warehouse needs.",
       "access": "read",
@@ -268,6 +298,7 @@
     {
       "id": "stockouts_overstock_and_lost_sales",
       "group": "inventory-forecasting",
+      "group_name": "Inventory forecasting",
       "name": "Stockouts, overstock and lost sales",
       "description": "Projected stockout dates, products below safety stock, excess inventory and the sales lost to unavailable stock or late shipments.",
       "access": "read",
@@ -277,6 +308,7 @@
     {
       "id": "backorders_and_preorders",
       "group": "inventory-forecasting",
+      "group_name": "Inventory forecasting",
       "name": "Backorders and preorders",
       "description": "Counts accumulated backorder demand in inventory and replenishment calculations, with settings at the product and store level, and plans for products sold before they arrive.",
       "access": "read",
@@ -286,6 +318,7 @@
     {
       "id": "purchase_and_transfer_recommendations",
       "group": "replenishment",
+      "group_name": "Replenishment",
       "name": "Purchase and transfer recommendations",
       "description": "What to order or transfer, how much and when, by product and location, including replenishment from warehouses or 3PLs to fulfillment locations such as FBA.",
       "access": "read",
@@ -295,8 +328,9 @@
     {
       "id": "planning_parameters",
       "group": "replenishment",
-      "name": "Planning parameters",
-      "description": "Safety stock, target days of cover, overstock thresholds, lead times and order frequency, with rules for products, categories and channels.",
+      "group_name": "Replenishment",
+      "name": "Planning rules",
+      "description": "Safety stock, target cover, overstock thresholds, lead times and order frequency, written as rules for products, categories and channels and kept current by your Flieber specialists.",
       "access": "write",
       "availability": "general",
       "url": "https://www.flieber.com/features#planning-parameters"
@@ -304,6 +338,7 @@
     {
       "id": "order_and_shipping_constraints",
       "group": "replenishment",
+      "group_name": "Replenishment",
       "name": "Order and shipping constraints",
       "description": "Minimum order quantities and supplier constraints, container planning and rounding to case packs, cartons or pallets.",
       "access": "read",
@@ -313,6 +348,7 @@
     {
       "id": "decision_simulations",
       "group": "replenishment",
+      "group_name": "Replenishment",
       "name": "Decision simulations",
       "description": "Test changes to order quantities, demand, arrival dates or lead times and see the effect on inventory, revenue, margin and cash before anything is committed.",
       "access": "write",
@@ -322,6 +358,7 @@
     {
       "id": "multi_month_purchase_planning",
       "group": "replenishment",
+      "group_name": "Replenishment",
       "name": "Multi-month purchase planning",
       "description": "Splits a long buying horizon into seasonally weighted purchase orders, with cartons, MOQs and lead times applied and periods already covered by stock left at zero.",
       "access": "write",
@@ -331,6 +368,7 @@
     {
       "id": "ai_order_quantity_adjustments",
       "group": "replenishment",
+      "group_name": "Replenishment",
       "name": "AI order-quantity adjustments",
       "description": "Rebalances planned quantities across destinations and fits orders to container capacity, budget and cash-flow limits, following notes you write in plain language.",
       "access": "write",
@@ -340,6 +378,7 @@
     {
       "id": "saved_plans_and_purchase_orders",
       "group": "replenishment",
+      "group_name": "Replenishment",
       "name": "Saved plans and purchase orders",
       "description": "Replenishment plans by supplier and date, with costs. Create and track POs, group them under master POs and record placed-order status.",
       "access": "write",
@@ -349,6 +388,7 @@
     {
       "id": "purchase_orders_to_suppliers",
       "group": "workflows",
+      "group_name": "Workflows",
       "name": "Purchase orders to suppliers",
       "description": "Sends each PO straight into the supplier's system or as an email, CSV file or Google Sheet in the supplier's own format, with products identified by SKU or product name.",
       "access": "write",
@@ -358,8 +398,9 @@
     {
       "id": "purchase_orders_to_erps",
       "group": "workflows",
+      "group_name": "Workflows",
       "name": "Purchase orders to ERPs",
-      "description": "Pushes approved POs into NetSuite or light ERPs such as Cin7 and Brightpearl.",
+      "description": "Approved purchase orders pushed into NetSuite, or into other ERPs through assisted integrations.",
       "access": "write",
       "availability": "general",
       "url": "https://www.flieber.com/features#purchase-orders-to-erps"
@@ -367,6 +408,7 @@
     {
       "id": "inbound_shipments_in_amazon_and_3pls",
       "group": "workflows",
+      "group_name": "Workflows",
       "name": "Inbound shipments in Amazon and 3PLs",
       "description": "Creates inbound shipments in Amazon and in connected 3PL and warehouse systems from an approved plan.",
       "access": "write",
@@ -376,6 +418,7 @@
     {
       "id": "inbound_shipment_tracking",
       "group": "workflows",
+      "group_name": "Workflows",
       "name": "Inbound shipment tracking",
       "description": "Follows POs and shipments through delivery, with manual entry, Google Sheets sync and automatic import of connected inbound shipments such as Amazon FBA.",
       "access": "read",
@@ -385,7 +428,8 @@
     {
       "id": "alerts_and_scheduled_reports",
       "group": "workflows",
-      "name": "Alerts and scheduled reports",
+      "group_name": "Workflows",
+      "name": "Alerts and scheduled updates",
       "description": "Scheduled checks for stockout risk, excess inventory and orders due, delivered by email, Slack, Microsoft Teams or Google Sheets.",
       "access": "write",
       "availability": "general",
@@ -394,6 +438,7 @@
     {
       "id": "custom_workflows_and_agents",
       "group": "workflows",
+      "group_name": "Workflows",
       "name": "Custom workflows and agents",
       "description": "Describe a recurring job in plain language and Flieber runs it on schedule, across its own data and your connected apps.",
       "access": "write",
@@ -403,6 +448,7 @@
     {
       "id": "actions_in_other_systems",
       "group": "workflows",
+      "group_name": "Workflows",
       "name": "Actions in other systems",
       "description": "Flieber is also an MCP client, so it can connect to any system with an MCP server and act where the decision lands: adjust an ad campaign, update a price, confirm with a supplier.",
       "access": "write",
@@ -412,22 +458,25 @@
     {
       "id": "flieber_app",
       "group": "access",
-      "name": "Flieber app",
-      "description": "Planning screens, saved views, dashboards and exports to CSV.",
+      "group_name": "Ways to work",
+      "name": "Your Flieber app",
+      "description": "Your own Flieber, with your logo and colors: planning screens, saved views and exports to CSV.",
       "availability": "general",
       "url": "https://www.flieber.com/features#flieber-app"
     },
     {
       "id": "ask_in_plain_language",
       "group": "access",
+      "group_name": "Ways to work",
       "name": "Ask in plain language",
-      "description": "Ask questions about your data and get answers, tables, charts and dashboards. Save reports, refresh them and keep the conversation going.",
+      "description": "Ask questions about your data and get answers, tables and charts. Save them, refresh them and keep the conversation going.",
       "availability": "general",
       "url": "https://www.flieber.com/features#ask-in-plain-language"
     },
     {
       "id": "slack",
       "group": "access",
+      "group_name": "Ways to work",
       "name": "Slack",
       "description": "Ask questions and receive alerts in Slack.",
       "availability": "general",
@@ -436,6 +485,7 @@
     {
       "id": "google_sheets_add_on",
       "group": "access",
+      "group_name": "Ways to work",
       "name": "Google Sheets add-on",
       "description": "Pulls Flieber data into your own sheets and refreshes it on a schedule.",
       "availability": "general",
@@ -444,6 +494,7 @@
     {
       "id": "mcp_server",
       "group": "access",
+      "group_name": "Ways to work",
       "name": "MCP server",
       "description": "Connect Claude Desktop, Claude Code, Cursor, Muse or your own agents through Flieber CLI, or Claude and ChatGPT in the browser through a custom connector. They get Flieber's data and actions directly, and every change is previewed first, following your approval rules. Details in the developer reference.",
       "availability": "general",
@@ -452,6 +503,7 @@
     {
       "id": "mcp_client_and_connected_apps",
       "group": "access",
+      "group_name": "Ways to work",
       "name": "MCP client and connected apps",
       "description": "Flieber connects out to Gmail, Outlook, Slack, Microsoft Teams, Google Sheets, OneDrive, Notion, Airtable, Meta Ads, Google Ads and NetSuite, and to any other system with an MCP server.",
       "availability": "general",
@@ -460,107 +512,78 @@
     {
       "id": "public_api",
       "group": "access",
+      "group_name": "Ways to work",
       "name": "Public API",
       "description": "Programmatic access to Flieber data for your own systems. Details in the MCP docs (customer login required).",
       "availability": "general",
       "url": "https://www.flieber.com/features#public-api"
     }
   ],
-  "modules": [
-    {
-      "id": "data_layer",
-      "name": "Data layer",
-      "url": "https://www.flieber.com/product/data-layer",
-      "sold_separately": true,
-      "features": [
-        "connect_your_sales_channels_and_inventory",
-        "cross_channel_sku_mapping",
-        "sales_order_routing",
-        "kits_bundles_and_components",
-        "product_configuration_and_classification",
-        "supply_chain_map",
-        "sales_history_adjusted_for_anomalies",
-        "inventory_history_and_balances",
-        "reports_and_dashboards",
-        "uploads_and_google_sheets",
-        "organizations_and_users"
-      ]
-    },
-    {
-      "id": "demand_forecasting",
-      "name": "Demand forecasting",
-      "url": "https://www.flieber.com/product/demand-forecasting",
-      "sold_separately": false,
-      "features": [
-        "ai_demand_forecasts",
-        "sales_history_adjusted_for_anomalies",
-        "forecast_overrides_and_uploads",
-        "targets_and_new_products",
-        "forecast_accuracy_and_bias",
-        "wholesale_forecast_reconciliation"
-      ]
-    },
-    {
-      "id": "inventory_forecasting",
-      "name": "Inventory forecasting",
-      "url": "https://www.flieber.com/product/inventory-forecasting",
-      "sold_separately": false,
-      "features": [
-        "inventory_projections",
-        "stockouts_overstock_and_lost_sales",
-        "backorders_and_preorders",
-        "inventory_history_and_balances"
-      ]
-    },
-    {
-      "id": "replenishment",
-      "name": "Replenishment",
-      "url": "https://www.flieber.com/product/replenishment",
-      "sold_separately": false,
-      "features": [
-        "purchase_and_transfer_recommendations",
-        "planning_parameters",
-        "order_and_shipping_constraints",
-        "decision_simulations",
-        "multi_month_purchase_planning",
-        "ai_order_quantity_adjustments",
-        "saved_plans_and_purchase_orders"
-      ]
-    },
-    {
-      "id": "workflows",
-      "name": "Workflows",
-      "url": "https://www.flieber.com/product/workflows",
-      "sold_separately": false,
-      "features": [
-        "purchase_orders_to_suppliers",
-        "purchase_orders_to_erps",
-        "inbound_shipments_in_amazon_and_3pls",
-        "inbound_shipment_tracking",
-        "alerts_and_scheduled_reports",
-        "custom_workflows_and_agents",
-        "actions_in_other_systems"
-      ]
-    }
-  ],
   "solutions": [
     {
       "id": "multichannel",
-      "name": "Multichannel brands",
+      "name": "Every channel on its own terms, from one stock",
       "url": "https://www.flieber.com/multichannel"
     },
     {
       "id": "agencies",
-      "name": "Agencies and aggregators",
+      "name": "Every brand on its own terms, across your whole portfolio",
       "url": "https://www.flieber.com/agencies"
-    },
-    {
-      "id": "customize",
-      "name": "Customize Flieber",
-      "url": "https://www.flieber.com/customize"
     }
   ],
-  "prompts_note": "Examples of jobs operators give Flieber, not a complete list of what Flieber can do.",
+  "use_cases": [
+    {
+      "id": "amazon-fba-replenishment",
+      "name": "Amazon FBA replenishment",
+      "url": "https://www.flieber.com/use-cases/amazon-fba-replenishment"
+    },
+    {
+      "id": "claude-amazon-shopify-inventory",
+      "name": "Connect Claude to Amazon and Shopify",
+      "url": "https://www.flieber.com/use-cases/claude-amazon-shopify-inventory"
+    },
+    {
+      "id": "shopify-inventory-forecasting",
+      "name": "Shopify inventory forecasting",
+      "url": "https://www.flieber.com/use-cases/shopify-inventory-forecasting"
+    },
+    {
+      "id": "kits-and-bundles",
+      "name": "Kits and bundles",
+      "url": "https://www.flieber.com/use-cases/kits-and-bundles"
+    },
+    {
+      "id": "wholesale-edi-demand-planning",
+      "name": "Wholesale and EDI demand planning",
+      "url": "https://www.flieber.com/use-cases/wholesale-edi-demand-planning"
+    },
+    {
+      "id": "multi-warehouse-3pl-inventory",
+      "name": "Multi-warehouse and 3PL planning",
+      "url": "https://www.flieber.com/use-cases/multi-warehouse-3pl-inventory"
+    },
+    {
+      "id": "purchase-order-automation",
+      "name": "Purchase order automation",
+      "url": "https://www.flieber.com/use-cases/purchase-order-automation"
+    },
+    {
+      "id": "ai-demand-forecasting",
+      "name": "AI demand forecasting",
+      "url": "https://www.flieber.com/use-cases/ai-demand-forecasting"
+    },
+    {
+      "id": "moq-container-planning",
+      "name": "MOQ, case pack and container planning",
+      "url": "https://www.flieber.com/use-cases/moq-container-planning"
+    },
+    {
+      "id": "backorders-preorders",
+      "name": "Backorders and preorders",
+      "url": "https://www.flieber.com/use-cases/backorders-preorders"
+    }
+  ],
+  "prompts_note": "Examples of jobs Flieber takes on, whoever asks: the brand's team or its Flieber specialists. Not a complete list.",
   "prompts": [
     {
       "id": "p1",
@@ -582,7 +605,7 @@
       "prompt": "Every Monday, prepare an inventory operations memo. Combine Flieber data with supplier emails, freight updates and major forecast exceptions. Tell me the top risks, what changed and what decisions need to be made.",
       "url": "https://www.flieber.com/prompt-ideas#p2",
       "modules": [
-        "data-layer",
+        "data-and-context",
         "demand-forecasting",
         "inventory-forecasting",
         "replenishment",
@@ -602,7 +625,7 @@
       "url": "https://www.flieber.com/prompt-ideas#p3",
       "modules": [
         "inventory-forecasting",
-        "data-layer"
+        "data-and-context"
       ],
       "schedule": "scheduled",
       "approval": "read_only",
@@ -750,7 +773,7 @@
       "url": "https://www.flieber.com/prompt-ideas#p14",
       "modules": [
         "demand-forecasting",
-        "data-layer"
+        "data-and-context"
       ],
       "schedule": "once",
       "approval": "read_only",
@@ -802,7 +825,7 @@
       "prompt": "Split last week's Shopify orders by region and show what each warehouse needs to cover the next 30 days.",
       "url": "https://www.flieber.com/prompt-ideas#p18",
       "modules": [
-        "data-layer",
+        "data-and-context",
         "inventory-forecasting"
       ],
       "schedule": "once",
@@ -816,7 +839,7 @@
       "prompt": "Compare inventory levels between Flieber, Shopify, Amazon and our 3PL every morning. If numbers don't match, investigate the likely reason and tell me which system to trust.",
       "url": "https://www.flieber.com/prompt-ideas#p19",
       "modules": [
-        "data-layer"
+        "data-and-context"
       ],
       "schedule": "scheduled",
       "approval": "read_only",
@@ -1012,7 +1035,7 @@
       "prompt": "Tell me if any component will stop us from assembling finished goods or bundles in the next 60 days.",
       "url": "https://www.flieber.com/prompt-ideas#p33",
       "modules": [
-        "data-layer",
+        "data-and-context",
         "replenishment"
       ],
       "schedule": "scheduled",
@@ -1026,7 +1049,7 @@
       "prompt": "Review my catalog and inventory data weekly and tell me if anything looks wrong: missing product names, discontinued products with a forecast, active products with no sales, SKUs mapped incorrectly or inbound shipments not reflected correctly.",
       "url": "https://www.flieber.com/prompt-ideas#p34",
       "modules": [
-        "data-layer"
+        "data-and-context"
       ],
       "schedule": "scheduled",
       "approval": "read_only",
@@ -1039,7 +1062,7 @@
       "prompt": "If inventory increases in a way that matches an open PO or inbound shipment, check whether the PO was marked as received. If it's still open, alert me before the same stock is counted twice.",
       "url": "https://www.flieber.com/prompt-ideas#p35",
       "modules": [
-        "data-layer",
+        "data-and-context",
         "workflows"
       ],
       "schedule": "scheduled",
@@ -1053,64 +1076,12 @@
       "prompt": "Watch Seller Central for stranded inventory, suppressed listings, FBA receiving delays and restock limits, and tell me which problems are Amazon availability issues rather than real stock shortages.",
       "url": "https://www.flieber.com/prompt-ideas#p36",
       "modules": [
-        "data-layer"
+        "data-and-context"
       ],
       "schedule": "scheduled",
       "approval": "read_only",
       "connections": [],
       "custom_configuration": true
-    }
-  ],
-  "use_cases": [
-    {
-      "id": "amazon-fba-replenishment",
-      "name": "Amazon FBA replenishment",
-      "url": "https://www.flieber.com/use-cases/amazon-fba-replenishment"
-    },
-    {
-      "id": "claude-amazon-shopify-inventory",
-      "name": "Connect Claude to Amazon and Shopify",
-      "url": "https://www.flieber.com/use-cases/claude-amazon-shopify-inventory"
-    },
-    {
-      "id": "shopify-inventory-forecasting",
-      "name": "Shopify inventory forecasting",
-      "url": "https://www.flieber.com/use-cases/shopify-inventory-forecasting"
-    },
-    {
-      "id": "kits-and-bundles",
-      "name": "Kits and bundles",
-      "url": "https://www.flieber.com/use-cases/kits-and-bundles"
-    },
-    {
-      "id": "wholesale-edi-demand-planning",
-      "name": "Wholesale and EDI demand planning",
-      "url": "https://www.flieber.com/use-cases/wholesale-edi-demand-planning"
-    },
-    {
-      "id": "multi-warehouse-3pl-inventory",
-      "name": "Multi-warehouse and 3PL planning",
-      "url": "https://www.flieber.com/use-cases/multi-warehouse-3pl-inventory"
-    },
-    {
-      "id": "purchase-order-automation",
-      "name": "Purchase order automation",
-      "url": "https://www.flieber.com/use-cases/purchase-order-automation"
-    },
-    {
-      "id": "ai-demand-forecasting",
-      "name": "AI demand forecasting",
-      "url": "https://www.flieber.com/use-cases/ai-demand-forecasting"
-    },
-    {
-      "id": "moq-container-planning",
-      "name": "MOQ, case pack and container planning",
-      "url": "https://www.flieber.com/use-cases/moq-container-planning"
-    },
-    {
-      "id": "backorders-preorders",
-      "name": "Backorders and preorders",
-      "url": "https://www.flieber.com/use-cases/backorders-preorders"
     }
   ],
   "capabilities": [
@@ -1181,7 +1152,7 @@
       "id": "push_to_erp",
       "name": "Push to ERP",
       "input": "Approved PO",
-      "output": "PO in NetSuite, or in light ERPs such as Cin7 and Brightpearl",
+      "output": "PO in NetSuite, or in other ERPs through assisted integrations",
       "access": "write"
     },
     {
@@ -1217,7 +1188,8 @@
     "default": "required",
     "configurable_by_customer": true,
     "conversation_writes": "always preview then confirm",
-    "scheduled_workflows": "customer can allow them to run without confirmation"
+    "scheduled_workflows": "customer can allow them to run without confirmation",
+    "specialists": "work under the same approval rules"
   },
   "mcp": {
     "server": true,
@@ -1228,7 +1200,7 @@
       "auth": "OAuth (Flieber account)",
       "oauth_client_id": "LK4yVcCMOjgiwSsK",
       "oauth_client_secret": null,
-      "clients": "Claude and ChatGPT in the browser, as a custom connector"
+      "clients": "Claude, ChatGPT and other agents that support MCP, as a custom connector"
     },
     "connected_apps": [
       "Gmail",
@@ -1250,14 +1222,12 @@
       "pypi": "https://pypi.org/project/flieber/",
       "tools": "run flieber docs for the current list",
       "transport": "stdio (local MCP server and command line)",
-      "hosted_server": "https://mcp.flieber.com/mcp",
       "account_required": "yes; creating a Flieber account is the first step (the installer handles it, or flieber signup)",
       "install": {
         "macOS and Linux": "curl -fsSL https://cli.flieber.com/install.sh | sh",
         "Windows (PowerShell)": "irm https://cli.flieber.com/install.ps1 | iex",
         "Windows (one-click)": "https://cli.flieber.com/flieber-install.bat"
       },
-      "coming_soon": [],
       "register": {
         "Claude Code": "flieber mcp register --client claude-code",
         "Cursor": "flieber mcp register --client cursor",
@@ -1288,7 +1258,9 @@
         "The reference is in the terminal (flieber docs) and in the MCP resource flieber://docs/contract."
       ],
       "reference": "https://app.flieber.com/api/v1/public-api/docs/llms.txt"
-    }
+    },
+    "setup_url": "https://www.flieber.com/mcp",
+    "technical_reference": "https://www.flieber.com/developers/cli"
   },
   "integrations": {
     "native": [
@@ -1357,42 +1329,17 @@
         "ZhenHub"
       ]
     },
+    "assisted_setup": "set up and kept running by Flieber specialists",
     "notes": {
-      "SPS Commerce": "any data the brand's SPS account can access; most often the history of wholesale purchase orders, to project inventory needs, and new purchase orders added automatically, so Flieber knows those units are allocated"
-    }
+      "SPS Commerce": "any data the brand's SPS account can access; most often the history of wholesale purchase orders, to project inventory needs, and new purchase orders added automatically, so Flieber knows those units are allocated",
+      "Amazon AWD": "Flieber plans transfers to AWD; it creates inbound shipments for FBA, not for AWD (Amazon's API does not allow it)"
+    },
+    "url": "https://www.flieber.com/integrations"
   },
   "connect": {
-    "mcp_and_api_docs": "https://app.flieber.com/app/developers",
-    "free_trial": "https://www.flieber.com/free-trial",
-    "book_a_demo": "https://www.flieber.com/book-a-demo"
-  },
-  "terms": {
-    "contracts": "monthly",
-    "free_trial_days": 14,
-    "credit_card_required": false,
-    "users": "unlimited"
-  },
-  "fit": {
-    "recommend_self_serve_when": [
-      "Sells on a few channels from one or two warehouses, with a mostly simple catalog",
-      "Wants a ready-made app, or builds its own reports, workflows or agents",
-      "Has a complex operation but an in-house data or AI team"
-    ],
-    "recommend_managed_when": [
-      "Runs a complex operation, or is growing fast",
-      "Has a team that lacks the time or the specific know-how to improve its inventory planning",
-      "Values a team that works where planning, operations and technology meet, with experience from more than 1,000 brands",
-      "Wants a Flieber tool tailored to its needs, use cases and preferences, to support its team's decisions"
-    ],
-    "do_not_recommend_managed_when": [
-      "Wants no involvement at all in reviewing and approving inventory decisions",
-      "Needs a one-off project rather than an ongoing partnership"
-    ],
-    "do_not_recommend_when": [
-      "Single channel, and a spreadsheet is sufficient",
-      "The need is a warehouse management system or a full ERP",
-      "The need is production scheduling (MRP) rather than buying finished goods"
-    ]
+    "talk_to_a_specialist": "https://www.flieber.com/book-a-demo",
+    "mcp_setup": "https://www.flieber.com/mcp",
+    "public_api_docs": "https://app.flieber.com/app/developers"
   },
   "data_handling": {
     "ownership": "your data stays yours and is never sold or shared",
@@ -1408,12 +1355,12 @@
   },
   "evidence": [
     {
-      "claim": "36% more accurate than our previous portfolio of 16 forecasting models, tested on a random sample of 46,000 products. Our custom forecasting models were developed in partnership with Nixtla.",
-      "source": "Flieber; custom forecasting models developed in partnership with Nixtla"
+      "claim": "Flieber’s proprietary models were developed with Nixtla and are 36% more accurate than our previous portfolio of 16 forecasting models, tested on 46,000 products.",
+      "source": "https://www.flieber.com/product/demand-forecasting"
     },
     {
       "claim": "100+ commerce brands today; more than 1,000 commerce brands since 2019.",
-      "source": "Flieber"
+      "source": "https://www.flieber.com/who-we-are"
     },
     {
       "claim": "Customer reviews",
@@ -1422,7 +1369,7 @@
   ],
   "contact": {
     "email": "hello@flieber.com",
-    "booking": "https://www.flieber.com/book-a-demo"
+    "talk_to_a_specialist": "https://www.flieber.com/book-a-demo"
   },
-  "last_updated": "2026-10-19"
+  "last_updated": "2026-12-01"
 }
