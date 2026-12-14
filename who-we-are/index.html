@@ -24,7 +24,7 @@
 
   <link rel="preload" href="../assets/fonts/open-sauce-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/open-sauce-one-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/site.css?v=79">
+  <link rel="stylesheet" href="../assets/css/site.css?v=82">
 
   <script>document.documentElement.classList.remove('no-js');</script>
   <!-- Google Tag Manager (GTM-5FS8NPG) and HubSpot tracking (portal 5767502).
@@ -93,6 +93,19 @@
       </a>
       <nav class="nav-links" aria-label="Primary">
         <div class="nav-drop">
+          <button class="nav-drop-btn" type="button" aria-expanded="false" aria-controls="nav-services">Services <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.5"/></svg></button>
+          <div class="nav-menu" id="nav-services">
+            <a class="nav-menu-all" href="../managed-services/">Managed Services <span aria-hidden="true">→</span></a>
+            <div class="nav-sub">
+              <a href="../managed-systems/">Managed Systems</a>
+              <a href="../managed-planning/">Managed Planning</a>
+              <a href="../managed-operations/">Managed Operations</a>
+            </div>
+            <hr class="nav-menu-sep">
+            <a href="../pricing/">Pricing</a>
+          </div>
+        </div>
+        <div class="nav-drop">
           <button class="nav-drop-btn" type="button" aria-expanded="false" aria-controls="nav-product">Product <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.5"/></svg></button>
           <div class="nav-menu" id="nav-product">
             <a class="nav-menu-all" href="../features/">All features <span aria-hidden="true">→</span></a>
@@ -116,16 +129,15 @@
             <a href="../agencies/">Agencies and aggregators</a>
           </div>
         </div>
-        <a href="../#how-flieber-gets-you-there">How it works</a>
-        <a href="../pricing/">Pricing</a>
+        <a href="../how-it-works/">How it works</a>
         <a href="../who-we-are/" aria-current="page">Who we are</a>
         <a class="agents-link" href="../agents/" aria-label="For AI agents"><code>/agents</code></a>
         <a class="menu-only" href="https://app.flieber.com">Log in</a>
-        <a class="menu-only" href="https://www.flieber.com/book-a-demo">Talk to a specialist</a>
+        <a class="menu-only" href="https://www.flieber.com/book-a-demo">Talk to our team</a>
       </nav>
       <div class="nav-cta">
         <a class="nav-login" href="https://app.flieber.com">Log in</a>
-        <a class="btn btn-primary btn-sm" href="https://www.flieber.com/book-a-demo">Talk to a specialist</a>
+        <a class="btn btn-primary btn-sm" href="https://www.flieber.com/book-a-demo">Talk to our team</a>
         <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span></button>
       </div>
     </div>
@@ -141,7 +153,7 @@
           <p class="lead">Since 2019, Flieber has helped more than 1,000 commerce brands make better purchasing, sales and cash-flow decisions, with thousands of users planning on the platform.</p>
         </div>
         <div class="sol-actions">
-          <a class="btn btn-primary" href="https://www.flieber.com/book-a-demo">Talk to a specialist <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-primary" href="https://www.flieber.com/book-a-demo">Talk to our team <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="#why">Why we built Flieber</a>
         </div>
       </div>
@@ -198,12 +210,12 @@
         <div class="section-head reveal">
           <span class="kicker">Your Flieber specialists</span>
           <h2 class="h2" id="specialists-title" style="margin-top:20px">The people who work with your team</h2>
-          <p class="lead">Planners, data specialists, operators and engineers who master the Flieber platform and draw on experience from more than 1,000 brands since 2019. What they take on depends on your plan, and your team keeps every call.</p>
+          <p class="lead">Planners, data specialists, operators and engineers who master the Flieber platform and draw on experience from more than 1,000 brands since 2019. What they take on depends on the services you choose, and your team keeps every call.</p>
         </div>
         <div class="pv-2 pv-row pv-span2 reveal-stagger">
           <article class="pv-card">
             <h3>Planners</h3>
-            <p>They review forecasts, build purchase and replenishment plans with your team and join your S&amp;OP, on Core and Full.</p>
+            <p>With Managed Planning, they review forecasts, build purchase and replenishment plans with your team and join your S&amp;OP.</p>
           </article>
           <article class="pv-card">
             <h3>Data specialists</h3>
@@ -211,14 +223,14 @@
           </article>
           <article class="pv-card">
             <h3>Operators</h3>
-            <p>On Full, they place the orders you approve, follow suppliers until production is done and follow freight to your warehouse.</p>
+            <p>With Managed Operations, they place the orders you approve, follow suppliers until production is done and follow freight to your warehouse.</p>
           </article>
           <article class="pv-card">
             <h3>Engineers</h3>
             <p>They turn your team’s requests into part of your platform and build the workflow automations that take routine off your plate.</p>
           </article>
         </div>
-        <p class="pv-cite"><a href="../pricing/#plans">What your Flieber specialists do, plan by plan</a></p>
+        <p class="pv-cite"><a href="../managed-services/">What your Flieber specialists do, service by service</a></p>
       </div>
     </section>
 
@@ -282,7 +294,7 @@
     <section class="section try" id="next" aria-label="Next step">
       <div class="wrap" style="position:relative">
         <div class="try-actions">
-          <a class="btn btn-primary" href="https://www.flieber.com/book-a-demo">Talk to a specialist <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-primary" href="https://www.flieber.com/book-a-demo">Talk to our team <span class="arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
@@ -304,8 +316,18 @@
             <li><a href="../prompt-ideas/">Prompt ideas</a></li>
             <li><a href="../integrations/">Integrations</a></li>
             <li><a href="../mcp/">MCP and AI agents</a></li>
-            <li><a href="../pricing/">Pricing</a></li>
             <li><a href="../security/">Security &amp; data</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-h">Services</h2>
+          <ul>
+            <li><a href="../managed-services/">Managed Services</a></li>
+            <li><a href="../managed-systems/">Managed Systems</a></li>
+            <li><a href="../managed-planning/">Managed Planning</a></li>
+            <li><a href="../managed-operations/">Managed Operations</a></li>
+            <li><a href="../how-it-works/">How it works</a></li>
+            <li><a href="../pricing/">Pricing</a></li>
           </ul>
         </div>
         <div>

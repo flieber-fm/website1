@@ -19,7 +19,11 @@ def esc(text: str) -> str:
 PAGE_FILES = {  # file: (path prefix to the site root, current nav item)
     # "index.html" is V16 on the positioning branch; it carries its own nav and footer (build-positioning-v16.py)
     "features/index.html": ("../", "product"),
-    "pricing/index.html": ("../", "pricing"),
+    "pricing/index.html": ("../", "services"),
+    "managed-systems/index.html": ("../", "services"),
+    "managed-planning/index.html": ("../", "services"),
+    "managed-operations/index.html": ("../", "services"),
+    "how-it-works/index.html": ("../", "how"),
     "security/index.html": ("../", "product"),
     "contact/index.html": ("../", None),
     "agents/index.html": ("../", "agents"),
@@ -36,7 +40,7 @@ for _x in C.INTEGRATIONS:
     PAGE_FILES[f"integrations/{_x['slug']}/index.html"] = ("../../", "product")
 for _u in C.USE_CASES:  # not in any menu (brief 7)
     PAGE_FILES[f"use-cases/{_u['slug']}/index.html"] = ("../../", None)
-PAGE_FILES[f"{C.MS['slug']}/index.html"] = ("../", None)
+PAGE_FILES[f"{C.MS['slug']}/index.html"] = ("../", "services")
 PAGE_FILES[f"{C.WHO['slug']}/index.html"] = ("../", "who")
 PAGE_FILES[f"{C.DEVREF['slug']}/index.html"] = ("../../", "product")
 PAGE_FILES[f"{W.PAGE['slug']}/index.html"] = ("../", "product")
@@ -69,6 +73,14 @@ def nav_html(p: str, cur) -> str:
     product += f'\n            <a href="{p}{C.MCP_PAGE["slug"]}/">{esc(C.MCP_PAGE["name"])}</a>'
     product += f'\n            <a href="{p}security/">Security &amp; data</a>'
     sol = "\n".join(f'            <a href="{p}{x["slug"]}/">{esc(x["name"])}</a>' for x in C.SOLUTIONS)
+    # Managed Services (Flieber Website Agent Brief, Dec 2026): overview first, then the foundation and the two add-ons
+    svc = (f'            <a class="nav-menu-all" href="{p}managed-services/">Managed Services <span aria-hidden="true">→</span></a>\n'
+           '            <div class="nav-sub">\n'
+           f'              <a href="{p}managed-systems/">Managed Systems</a>\n'
+           f'              <a href="{p}managed-planning/">Managed Planning</a>\n'
+           f'              <a href="{p}managed-operations/">Managed Operations</a>\n'
+           '            </div>\n            <hr class="nav-menu-sep">\n'
+           f'            <a href="{p}pricing/">Pricing</a>')
     agents_cur = ' aria-current="page"' if cur == "agents" else ""
     return f"""  <header class="nav" id="nav">
     <div class="wrap">
@@ -76,18 +88,18 @@ def nav_html(p: str, cur) -> str:
         <img src="{p}assets/img/flieber-logo.svg" alt="Flieber" width="116" height="20">
       </a>
       <nav class="nav-links" aria-label="Primary">
+        {drop_html("services", "Services", cur, svc)}
         {drop_html("product", "Product", cur, product)}
         {drop_html("solutions", "Solutions", cur, sol)}
-        {a((p or "./") + "#how-flieber-gets-you-there", "How it works", "how")}
-        {a(p + "pricing/", "Pricing", "pricing")}
+        {a(p + "how-it-works/", "How it works", "how")}
         {a(p + "who-we-are/", "Who we are", "who")}
         <a class="agents-link" href="{p}agents/"{agents_cur} aria-label="For AI agents"><code>/agents</code></a>
         <a class="menu-only" href="https://app.flieber.com">Log in</a>
-        <a class="menu-only" href="{C.DEMO}">Talk to a specialist</a>
+        <a class="menu-only" href="{C.DEMO}">Talk to our team</a>
       </nav>
       <div class="nav-cta">
         <a class="nav-login" href="https://app.flieber.com">Log in</a>
-        <a class="btn btn-primary btn-sm" href="{C.DEMO}">Talk to a specialist</a>
+        <a class="btn btn-primary btn-sm" href="{C.DEMO}">Talk to our team</a>
         <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span></button>
       </div>
     </div>
@@ -111,8 +123,18 @@ def footer_html(p: str, mark: bool) -> str:
             <li><a href="{p}{W.PAGE["slug"]}/">{esc(W.PAGE["name"])}</a></li>
             <li><a href="{p}integrations/">Integrations</a></li>
             <li><a href="{p}{C.MCP_PAGE["slug"]}/">{esc(C.MCP_PAGE["name"])}</a></li>
-            <li><a href="{p}pricing/">Pricing</a></li>
             <li><a href="{p}security/">Security &amp; data</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-h">Services</h2>
+          <ul>
+            <li><a href="{p}managed-services/">Managed Services</a></li>
+            <li><a href="{p}managed-systems/">Managed Systems</a></li>
+            <li><a href="{p}managed-planning/">Managed Planning</a></li>
+            <li><a href="{p}managed-operations/">Managed Operations</a></li>
+            <li><a href="{p}how-it-works/">How it works</a></li>
+            <li><a href="{p}pricing/">Pricing</a></li>
           </ul>
         </div>
         <div>
@@ -159,6 +181,8 @@ REVIEW_BAR = ('  <div class="review-bar" role="note">Review build · <b>Position
 def apply(root) -> None:
     for rel, (p, cur) in PAGE_FILES.items():
         f = root / rel
+        if not f.exists():  # pages created later in the pipeline (build-managed.py) get their chrome there
+            continue
         s = f.read_text(encoding="utf-8")
         s = re.sub(r'  <div class="review-bar".*?</div>\n', "", s, count=1, flags=re.S)
         s = re.sub(r'  <header class="nav" id="nav">.*?</header>', lambda m: REVIEW_BAR + nav_html(p, cur), s, count=1, flags=re.S)

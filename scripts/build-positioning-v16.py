@@ -267,7 +267,7 @@ def main_html() -> str:
                       for arrow, n, l in RESULTS)
     quotes = live_part('        <div class="quotes reveal" id="quotes"', "            </div>\n          </div>\n        </div>")
     team = "".join(f'<div class="pv-team-i"><b>{n}</b><span>{d}</span></div>' for n, d in TEAM)
-    buttons = f'''<a class="btn btn-primary" href="{BOOK}">Talk to a specialist {ARROW}</a>'''  # one call to action (Fabricio, Nov 28)
+    buttons = f'''<a class="btn btn-primary" href="{BOOK}">Talk to our team {ARROW}</a>'''  # one call to action (Fabricio, Nov 28)
     return f'''  <main id="main">
 
     <!-- Hero -->
@@ -431,9 +431,11 @@ def main() -> None:
     top = re.sub(r'  <header class="nav" id="nav">.*?</header>', lambda m: site_chrome.nav_html("", None), top, count=1, flags=re.S)
     bottom = re.sub(r'  <footer class="footer">.*?</footer>', lambda m: site_chrome.footer_html("", False), bottom, count=1, flags=re.S)
 
-    page = top + main_html() + bottom
+    body = main_html()
+    page = top + body + bottom
+    # Only V16's own content is checked: the shared nav and footer now name Managed Services (brief, Dec 14).
     for bad in ("Managed Services", "managed-services", "Lite", "Core,", "Full plan", "—", "Flieber Studio", "Flieber Inventory", "alongside", "run by Flieber", "Managed", "dashboard", "single source of truth", "visibility", "planning system", "Self-Serve", "Beyond inventory"):
-        assert bad not in page, f"brief rule broken: {bad}"
+        assert bad not in body, f"brief rule broken: {bad}"
     # The V16 snapshot (OUT) is frozen as Fabricio saw it on Nov 28; this branch only writes the homepage.
     (ROOT / "index.html").write_text(page, encoding="utf-8")
     print("wrote index.html")

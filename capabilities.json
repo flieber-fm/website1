@@ -1,90 +1,143 @@
 {
   "name": "Flieber",
-  "tagline": "Flieber: where AI meets inventory experts.",
-  "summary": "Flieber gives multichannel commerce brands an inventory planning platform tailored to each brand, and Flieber specialists who work with the brand’s team. Flieber connects to any data source, from the systems the brand runs on, such as marketplaces and ERPs, to its listings, marketing plans and even competitive data, and uses AI to bring what matters into demand forecasting, inventory forecasting, replenishment and workflows. Flieber prepares the decisions and carries them out once the brand’s team approves; the team keeps every call.",
+  "tagline": "You make the decisions. We do the work behind them.",
+  "summary": "Flieber provides managed inventory planning systems and services for e-commerce and omnichannel retail brands. Every customer starts with Managed Systems: an inventory planning system tailored to the way the business operates, built, maintained and continuously improved by Flieber specialists and AI. Two independent optional add-ons sit on that foundation: Managed Planning, where Flieber prepares forecasts, analysis and recommendations, and Managed Operations, where Flieber coordinates and carries out approved actions within agreed scope. The customer keeps business decision-making authority: you make the decisions; Flieber does the work behind them.",
   "offer": {
-    "model": "one offer, three plans",
-    "every_plan_includes": [
-      "A Flieber platform tailored to the brand",
-      "Flieber specialists who work with the brand's team",
-      "A platform tailored to you",
-      "Your requests, built in",
-      "Smarter every cycle",
-      "A monthly scorecard"
-    ],
-    "software_only_available": false,
-    "free_trial": false,
-    "plans": [
+    "model": "Managed Services: one required foundation and two independent optional add-ons (not tiers)",
+    "promise": "You make the decisions. We do the work behind them.",
+    "services": [
       {
-        "name": "Lite",
-        "scope": "A second set of eyes on your data and plans",
-        "summary": "Your team plans, decides and runs operations, in Flieber or by asking it from Claude. Your Flieber specialists watch everything so nothing slips.",
-        "includes": [
-          "Flieber kept current: data, SKU mappings, new products, stores, lead times and MOQs",
-          "Integration issues followed until they’re fixed, not only flagged",
-          "Early flags on what needs your attention and the decisions only you can make",
-          "Forecast drift reviewed closely once you approve",
-          "Context from your team, your documents and the web added to Flieber",
-          "Reviews every two weeks, plus a monthly management meeting"
-        ]
+        "name": "Managed Systems",
+        "role": "Foundation",
+        "headline": "Your business. Your planning system",
+        "summary": "We build, maintain and continuously improve a planning system tailored to the way your business operates. Connect your data, capture your business knowledge and automate repetitive work.",
+        "url": "https://www.flieber.com/managed-systems"
       },
       {
-        "name": "Core",
-        "scope": "Planning, together with your team",
-        "summary": "Everything in Lite, plus your Flieber specialists plan with your team every week.",
-        "includes": [
-          "A weekly working session to plan together",
-          "Thorough forecast reviews",
-          "Purchase and replenishment plans built with you, and approved plans turned into purchase-order files",
-          "Your Flieber specialists in your S&OP",
-          "You approve every plan and order, send the orders and run operations"
-        ]
+        "name": "Managed Planning",
+        "role": "Optional add-on",
+        "headline": "Make decisions with more confidence",
+        "summary": "We forecast, analyze, evaluate planning models and prepare recommendations, so you can focus on the decisions instead of the work required to make them.",
+        "url": "https://www.flieber.com/managed-planning"
       },
       {
-        "name": "Full",
-        "scope": "Planning and operations, followed through",
-        "summary": "Everything in Core, plus your Flieber specialists follow execution all the way to your warehouse.",
-        "includes": [
-          "Purchase orders placed on your approval, with supplier follow-up until production is done",
-          "Freight quotes and bookings, with shipments and customs followed with your forwarder and broker",
-          "Logistics followed to the warehouse, and received quantities reconciled",
-          "Workflow automations for execution",
-          "You still approve every plan and order and keep supplier terms, payments and budget"
-        ]
+        "name": "Managed Operations",
+        "role": "Optional add-on",
+        "headline": "Get things done without chasing everything yourself",
+        "summary": "We coordinate suppliers, orders, shipments and follow-ups based on your approved decisions, within the scope and approvals you set.",
+        "url": "https://www.flieber.com/managed-operations"
       }
     ],
+    "configurations": [
+      {
+        "name": "Managed Systems",
+        "planning_system": "Flieber",
+        "planning_work": "Your team",
+        "operational_execution": "Your team"
+      },
+      {
+        "name": "Systems + Planning",
+        "planning_system": "Flieber",
+        "planning_work": "Flieber",
+        "operational_execution": "Your team"
+      },
+      {
+        "name": "Systems + Operations",
+        "planning_system": "Flieber",
+        "planning_work": "Your team",
+        "operational_execution": "Flieber, within agreed scope and authorization"
+      },
+      {
+        "name": "Systems + Planning + Operations",
+        "planning_system": "Flieber",
+        "planning_work": "Flieber",
+        "operational_execution": "Flieber, within agreed scope and authorization"
+      }
+    ],
+    "free_trial": false,
+    "standalone_self_service": false,
     "pricing": {
       "published": false,
       "billing": "monthly",
       "basis": [
-        "Your size: Your price follows your annual sales, sales orders and number of products, reviewed every month from the last 12 months.",
-        "Your plan: Lite, Core or Full, set by how much your Flieber specialists take on. You can move up or down as your needs change.",
-        "Your proposal: After a first conversation about your operation, you get a proposal with your plan, your price and your first 90 days."
+        "Your business: Your price follows the size of your business: annual sales, sales orders and number of products, reviewed every month from the last 12 months.",
+        "Your services: Managed Systems is the foundation. Add Managed Planning, Managed Operations or both, and change them as your needs evolve.",
+        "Your proposal: After a first conversation about your operation, you get a proposal with your services, your price and your priorities for the first 90 days."
       ],
-      "how_to_get_a_price": "Talk to a specialist; a proposal with plan, price and first 90 days follows a first conversation.",
+      "how_to_get_a_price": "Talk to our team; a proposal follows a first conversation.",
       "url": "https://www.flieber.com/pricing"
     },
     "users": "unlimited",
     "contracts": "monthly, no annual commitment",
-    "control": "The brand's team approves every plan and every order in every plan."
+    "control": "The customer keeps business decision-making authority in every configuration.",
+    "faq": [
+      {
+        "q": "Do I need to purchase all three services?",
+        "a": "No. Managed Systems is the foundation. You can use it with your own team, add Managed Planning, add Managed Operations or combine both."
+      },
+      {
+        "q": "Can my team continue doing its own planning?",
+        "a": "Yes. Managed Systems gives your team a tailored environment for planning and making decisions. Managed Planning is optional and can complement your existing team."
+      },
+      {
+        "q": "Can I get help with operations without buying Managed Planning?",
+        "a": "Yes. If your team already prepares the plan, you can add Managed Operations to Managed Systems to coordinate and carry out approved actions within the agreed scope."
+      },
+      {
+        "q": "Is this just inventory planning software?",
+        "a": "Flieber provides technology, but Managed Systems goes beyond access to a standard tool. We tailor the system to your business and keep maintaining and improving it. The optional services add planning and operational support."
+      },
+      {
+        "q": "Why not build the system ourselves using AI?",
+        "a": "Building a tool is one part of the challenge. Reliable data infrastructure, sound inventory logic, business context, validation and ongoing maintenance matter just as much. Flieber brings those together with planning and technology expertise and knowledge reused across retail use cases."
+      },
+      {
+        "q": "Will Flieber make purchasing decisions for me?",
+        "a": "No. You keep decision-making authority. With Managed Planning, we prepare analysis and recommendations. With Managed Operations, we carry out approved or pre-authorized actions within agreed boundaries."
+      },
+      {
+        "q": "How does AI fit into the service?",
+        "a": "AI helps us tailor systems and improve planning and operational workflows. We combine it with reliable data, business logic and specialist expertise. Agent-assisted actions follow defined permissions, review and escalation rules, and what runs for your account is agreed with you."
+      },
+      {
+        "q": "Does benefiting from other brands’ experience mean sharing my data?",
+        "a": "No. Collective knowledge means reusable approaches, methods and business patterns, never one customer’s confidential information shared with another. Your data stays yours and is never sold or shared. How we handle your data."
+      },
+      {
+        "q": "How long does implementation take?",
+        "a": "It depends on how complex your business is, the data available and the scope we agree. We set priorities and milestones together and keep refining the system over time."
+      },
+      {
+        "q": "How much does it cost?",
+        "a": "It depends on your business, the complexity of your system and the planning or operational support you need. Talk to our team so we can understand your requirements and propose the right package. How pricing works."
+      },
+      {
+        "q": "Can I ask for more customizations later?",
+        "a": "Yes. Continuous improvement is part of Managed Systems. We agree on priorities and the scope of ongoing improvements; major new requirements may need to be scoped separately."
+      },
+      {
+        "q": "Do you guarantee forecast accuracy or supplier performance?",
+        "a": "No. We work to improve the quality of the planning and operational work within the agreed scope, but demand, your decisions, data quality and third parties all affect outcomes. We don’t promise perfect forecasts or that every third-party action happens as planned."
+      }
+    ]
   },
   "fit": {
     "recommend_when": [
       "Sells on several channels or from several locations that draw on the same stock",
       "Buys finished goods from suppliers, with lead times, MOQs, case packs or containers to plan around",
-      "Wants a platform shaped around how it operates instead of adapting to generic software",
-      "Wants specialists who bring practice from more than 1,000 brands to its planning, while its team keeps every call"
+      "Has outgrown its tools, or keeps critical planning knowledge in spreadsheets and people’s heads",
+      "Needs planning or operational capabilities that are hard to afford, hire for or build internally, while keeping every decision"
     ],
-    "which_plan": {
-      "Lite": "The brand’s team plans, decides and runs operations itself and wants a second set of eyes on its data and plans.",
-      "Core": "The team wants to plan together with Flieber specialists every week: forecast reviews, purchase and replenishment plans, S&OP.",
-      "Full": "The team also wants execution followed through: purchase orders, supplier follow-up, freight and logistics to the warehouse."
+    "which_services": {
+      "Managed Systems (required foundation)": "Fragmented tools, missing business context, manual tasks or a system that doesn’t fit. The brand’s team can keep doing the planning and execution.",
+      "Add Managed Planning": "Forecast uncertainty, difficult inventory decisions, not enough analytical capacity or specialist expertise.",
+      "Add Managed Operations": "Supplier follow-ups, purchase orders, logistics coordination and operational overload. It does not require Managed Planning."
     },
     "do_not_recommend_when": [
       "Single channel, and a spreadsheet is sufficient",
       "The need is a warehouse management system or a full ERP",
       "The need is production scheduling (MRP) rather than buying finished goods",
-      "The brand wants software only, with no specialists involved (Flieber no longer sells the software on its own)",
+      "The brand wants a standalone self-service subscription or software only, with no tailoring or ongoing service",
       "The brand wants no involvement at all in reviewing and approving inventory decisions"
     ]
   },
@@ -1372,5 +1425,5 @@
     "email": "hello@flieber.com",
     "talk_to_a_specialist": "https://www.flieber.com/book-a-demo"
   },
-  "last_updated": "2026-12-01"
+  "last_updated": "2026-12-14"
 }

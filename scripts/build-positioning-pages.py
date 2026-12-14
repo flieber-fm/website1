@@ -3,7 +3,8 @@
 So far: /pricing (the three plans as levels of one offer, no prices) and /product/demand-forecasting.
 Copy, structure and design follow homepage V16 (scripts/build-positioning-v16.py); the components live in assets/css/site.css.
 Head, nav and footer are kept from each page's current file, so run this after build-content.py:
-  python3 scripts/build-content.py && python3 scripts/build-positioning-pages.py && python3 scripts/build-agents.py && python3 scripts/build-positioning-v16.py \
+  python3 scripts/build-content.py && python3 scripts/build-positioning-pages.py && python3 scripts/build-positioning-v16.py \
+    && python3 scripts/build-managed.py && python3 scripts/build-agents.py \
     && python3 scripts/build-hubspot.py && python3 scripts/build-home-variants.py
 The previous versions are kept in scripts/page-archive/.
 """
@@ -16,9 +17,9 @@ BOOK = "https://www.flieber.com/book-a-demo"
 ARROW = '<span class="arrow" aria-hidden="true">→</span>'
 DEMO_NOTE = "Illustration · Flieber Demo Account · fictional products and people"
 NIXTLA = "Flieber’s proprietary models were developed with Nixtla and are 36% more accurate than our previous portfolio of 16 forecasting models, tested on 46,000 products."  # conservative wording (Fabricio, Nov 28)
-BANNED = ("Managed Services", "managed-services", "Self-Serve", "free trial", "Free trial", "Start free", "—", "alongside",
+BANNED = ("Self-Serve", "free trial", "Free trial", "Start free", "—", "alongside",
           "run by Flieber", "take over", "Flieber Studio", "Flieber Inventory", "dashboard", "single source of truth",
-          "visibility", "Essentials", "Pro tier", "Max tier", "Beyond inventory")
+          "visibility", "Essentials", "Pro tier", "Max tier")
 
 
 # ---------- shared pieces ----------
@@ -57,7 +58,7 @@ def final(h2: str, hid: str) -> str:
         <span class="kicker">Next step</span>
         <h2 class="h2" id="{hid}">{h2}</h2>
         <div class="pv-actions">
-          <a class="btn btn-primary" href="{BOOK}">Talk to a specialist {ARROW}</a>
+          <a class="btn btn-primary" href="{BOOK}">Talk to our team {ARROW}</a>
         </div>
       </div>
     </section>'''
@@ -198,7 +199,7 @@ def pricing_main() -> str:
           <h1 class="h1" id="pricing-title">One offer, three levels of involvement</h1>
           <p class="lead">Every plan gives you a Flieber platform tailored to your brand and specialists who work with your team. The plans differ in how much your Flieber specialists take on. In all three, your team keeps every call.</p>
           <div class="pv-actions">
-            <a class="btn btn-primary" href="{BOOK}">Talk to a specialist {ARROW}</a>
+            <a class="btn btn-primary" href="{BOOK}">Talk to our team {ARROW}</a>
             <a class="pv-alt" href="#plans">Compare the plans</a>
           </div>
         </div>
@@ -279,9 +280,9 @@ TAILOR = [
 ]
 
 DF_PLANS = [
-    ("Lite", "Your Flieber specialists keep products, stores and settings current, flag forecasts that look wrong and review drift closely once you approve."),
-    ("Core", "Everything in Lite, plus thorough forecast reviews with your team every cycle and your forecast reviewed in your S&amp;OP meetings."),
-    ("Full", "Everything in Core, with your approved forecast carried through to purchase orders, suppliers and freight, always on your approval."),
+    ("Managed Systems", "Your Flieber specialists keep products, stores and settings current, capture the context behind your forecast and flag forecasts that look wrong."),
+    ("Managed Planning", "Forecasts produced and reviewed with your team every cycle, accuracy and bias measured, and models compared and improved when the evidence supports it."),
+    ("Managed Operations", "Your approved forecast carried through to purchase orders, suppliers and freight, within the scope and approvals you set."),
 ]
 
 FEATURES = [  # what Flieber does: software and specialists together (Fabricio, Nov 30)
@@ -292,7 +293,7 @@ FEATURES = [  # what Flieber does: software and specialists together (Fabricio, 
     ("Drift watched, noise cut", "Approved forecasts compared with what sells and with the models’ new view. Alerts reach you only when something needs your review."),
     ("Your knowledge, logged and reversible", "Promotions, launches and targets added by product, store, channel or group. Every change logged with who and why, and undone in one click."),
     ("Accuracy you can check", "Error and bias by month against saved forecast versions, and analyses of whether reviews improved the forecast, on request."),
-    ("Specialists who keep it right", "Your Flieber specialists keep products and settings current, flag forecasts that look wrong and, on Core and Full, review them with your team."),
+    ("Specialists who keep it right", "Your Flieber specialists keep products and settings current, flag forecasts that look wrong and, with Managed Planning, review them with your team."),
 ]
 
 WK = [52, 55, 50, 58, 61, 57, 63, 60, 0, 0, 0, 62, 66, 64, 128, 63, 67, 65, 70, 68]
@@ -404,7 +405,7 @@ DF_FAQ = [
     ("Do I have to approve every forecast?",
      "Your team approves the forecast before it drives purchase plans. After that, Flieber monitors drift and flags the product when it appears, so you decide whether to keep the forecast or update it."),
     ("What do my Flieber specialists do in demand forecasting?",
-     "On every plan, they keep your products, stores and settings current, flag forecasts that look wrong and review drift once you approve. On Core and Full, they also review forecasts with your team every cycle and in your S&amp;OP meetings."),
+     "With Managed Systems, they keep your products, stores and settings current, flag forecasts that look wrong and review drift once you approve. With Managed Planning, they also review forecasts with your team every cycle and in your S&amp;OP meetings."),
     ("Can I ask Claude about my forecast?",
      "Yes. Connect Claude to your Flieber and ask why a forecast changed or add a promotion in plain language. Changes made from Claude are logged like any other and can be undone."),
 ]
@@ -435,7 +436,7 @@ def df_main() -> str:
           <h1 class="h1" id="df-title">Forecast what would have sold, not just what did</h1>
           <p class="lead">Your forecast starts from everything your business knows, read by AI: sales corrected for stockouts and spikes, your team’s plans and what the web says about your brand. Each product and store gets the model that fits it, specialized tools handle new products and wholesale, and once you approve, drift is watched so only what needs your review reaches you.</p>
           <div class="pv-actions">
-            <a class="btn btn-primary" href="{BOOK}">Talk to a specialist {ARROW}</a>
+            <a class="btn btn-primary" href="{BOOK}">Talk to our team {ARROW}</a>
             <a class="pv-alt" href="#how-it-works">See how it works</a>
           </div>
         </div>
@@ -494,11 +495,11 @@ def df_main() -> str:
 
     <section class="section" id="your-specialists" aria-labelledby="spec-title">
       <div class="wrap">
-{head("Your Flieber specialists", "What your Flieber specialists do, plan by plan", "spec-title")}
+{head("Your Flieber specialists", "What your Flieber specialists do, service by service", "spec-title")}
         <div class="pv-3 pv-row pv-span2 reveal-stagger">
 {plans}
         </div>
-        <p class="pv-cite"><a href="../../pricing/#plans">Compare the plans</a></p>
+        <p class="pv-cite">Managed Systems is the foundation; Planning and Operations are optional add-ons. <a href="../../managed-services/">How the services fit together</a></p>
       </div>
     </section>
 
@@ -564,7 +565,7 @@ def hero(kicker, h1, hid, lead, video: bool, alt_href="#how-it-works", alt="See 
           <h1 class="h1" id="{hid}">{h1}</h1>
           <p class="lead">{lead}</p>
           <div class="pv-actions">
-            <a class="btn btn-primary" href="{BOOK}">Talk to a specialist {ARROW}</a>
+            <a class="btn btn-primary" href="{BOOK}">Talk to our team {ARROW}</a>
             <a class="pv-alt" href="{alt_href}">{alt}</a>
           </div>
         </div>
@@ -609,8 +610,8 @@ def cards_section(sid, kicker, h2, hid, lead, items, soft=False, after="") -> st
 def tail(plans, features, faq, final_h2, soft_first=False, feat_h2="Software and specialists, working together") -> str:
     feats = "\n".join(f'            <div class="pv-feat"><b>{t}</b><span>{b}</span></div>' for t, b in features)
     a, b = ("section section-soft", "section") if soft_first else ("section", "section section-soft")
-    return f'''{cards_section("your-specialists", "Your Flieber specialists", "What your Flieber specialists do, plan by plan", "spec-title", "", plans, soft=soft_first,
-                      after='\n        <p class="pv-cite"><a href="../../pricing/#plans">Compare the plans</a></p>')}
+    return f'''{cards_section("your-specialists", "Your Flieber specialists", "What your Flieber specialists do, service by service", "spec-title", "", plans, soft=soft_first,
+                      after='\n        <p class="pv-cite">Managed Systems is the foundation; Planning and Operations are optional add-ons. <a href="../../managed-services/">How the services fit together</a></p>')}
 
     <section class="{b}" id="features" aria-labelledby="feat-title">
       <div class="wrap">
@@ -741,9 +742,9 @@ IF_TAILOR = [
 ]
 
 IF_PLANS = [
-    ("Lite", "Your Flieber specialists keep lead times, safety stock and settings current, fill gaps in the data and flag the products at risk before they reach you."),
-    ("Core", "Everything in Lite, plus the biggest risks walked through with your team in every weekly session and in your S&amp;OP meetings."),
-    ("Full", "Everything in Core, with the purchases and transfers you approve followed through to suppliers, freight and your warehouses."),
+    ("Managed Systems", "Your Flieber specialists keep lead times, safety stock and settings current, fill gaps in the data and flag the products at risk before they reach you."),
+    ("Managed Planning", "Stock positions and risks assessed every cycle, with the biggest risks walked through with your team and in your S&amp;OP meetings."),
+    ("Managed Operations", "The purchases and transfers you approve followed through to suppliers, freight and your warehouses, within the scope you set."),
 ]
 
 IF_FEATURES = [
@@ -754,7 +755,7 @@ IF_FEATURES = [
     ("Scenarios before commitments", "Add a purchase, delay a shipment or raise demand for a promotion, and see projected stock and lost sales before money goes out."),
     ("Your rules, built in", "Which stores get stock first, where to fall back when a location runs low and how backorders count, set once and applied every day."),
     ("Every change logged and reversible", "Scenarios, settings and rules changed on screen or from Claude, each logged with who and why, and undone in one click."),
-    ("Specialists who keep it right", "Your Flieber specialists keep lead times and safety stock current, fill gaps and, on Core and Full, walk through the biggest risks with your team."),
+    ("Specialists who keep it right", "Your Flieber specialists keep lead times and safety stock current, fill gaps and, with Managed Planning, walk through the biggest risks with your team."),
 ]
 
 IF_FAQ = [
@@ -777,7 +778,7 @@ IF_FAQ = [
     ("Does it handle backorders and preorders?",
      "Yes. Backorder demand counts in inventory and replenishment calculations, with settings by product and store, and products sold before they arrive have their own plans."),
     ("What do my Flieber specialists do in inventory forecasting?",
-     "On every plan, they keep lead times, safety stock and settings current and fill gaps in the data. On Core and Full, they also walk through the biggest risks with your team every cycle and in your S&amp;OP meetings."),
+     "With Managed Systems, they keep lead times, safety stock and settings current and fill gaps in the data. With Managed Planning, they also walk through the biggest risks with your team every cycle and in your S&amp;OP meetings."),
     ("Can I ask Claude about my stock?",
      "Yes. Connect Claude to your Flieber and ask which products need replenishing, where stock runs out first or what a delay would do. Changes made from Claude are logged like any other."),
 ]
@@ -878,9 +879,9 @@ RP_TAILOR = [
 ]
 
 RP_PLANS = [
-    ("Lite", "Your Flieber specialists keep lead times, MOQs, case packs and buying rules current, so every plan Flieber drafts starts from the right settings."),
-    ("Core", "Everything in Lite, plus purchase and replenishment plans built with your team every week and approved plans turned into purchase-order files."),
-    ("Full", "Everything in Core, with the orders you approve placed and followed with suppliers, forwarders and your warehouse until they arrive."),
+    ("Managed Systems", "Your Flieber specialists keep lead times, MOQs, case packs and buying rules current, so every plan Flieber drafts starts from the right settings."),
+    ("Managed Planning", "Purchase and transfer recommendations prepared with your team every week, trade-offs explained and approved plans turned into purchase-order files."),
+    ("Managed Operations", "The orders you approve placed and followed with suppliers, forwarders and your warehouse until they arrive, within the scope you set."),
 ]
 
 RP_FEATURES = [
@@ -891,12 +892,12 @@ RP_FEATURES = [
     ("Cash before commitment", "Planned purchases compared with your budget month by month, with quantities fitted to your cash limits before anything is approved."),
     ("Transfers in your format", "Transfers to FBA and other fulfillment locations planned by product and location, by pallet, carton or the format you ship in."),
     ("Your approval stages", "From draft to review, operations and finance to approved: the path your team already uses, before any money goes out."),
-    ("Specialists who keep it right", "Your Flieber specialists keep lead times, MOQs and rules current. On Core they build plans with your team, and on Full they place approved orders."),
+    ("Specialists who keep it right", "Your Flieber specialists keep lead times, MOQs and rules current. With Managed Planning they build plans with your team, and with Managed Operations they place approved orders."),
 ]
 
 RP_FAQ = [
     ("Does Flieber send orders without us?",
-     "No. Flieber drafts the plans and your team approves every order. On Full, your Flieber specialists place the orders you approve and follow them through."),
+     "No. Flieber drafts the plans and your team approves every order. With Managed Operations, your Flieber specialists place the orders you approve and follow them through."),
     ("How are the buying rules set?",
      "In your own words, supplier by supplier and route by route: how often you buy, how many days you cover and how quantities are rounded. Your Flieber specialists set them up with you and keep them current."),
     ("Where do I find the drafts?",
@@ -912,7 +913,7 @@ RP_FAQ = [
     ("Does it plan transfers to Amazon too?",
      "Yes. Transfers from your warehouses or 3PLs to fulfillment locations such as FBA are planned by product and location, in the format you ship in."),
     ("What do my Flieber specialists do in replenishment?",
-     "On every plan, they keep lead times, MOQs, case packs and buying rules current. On Core, they build purchase and replenishment plans with your team every week and turn approved plans into purchase-order files. On Full, they also place the orders you approve and follow up with suppliers."),
+     "With Managed Systems, they keep lead times, MOQs, case packs and buying rules current. With Managed Planning, they build purchase and replenishment plans with your team every week and turn approved plans into purchase-order files. With Managed Operations, they place the orders you approve and follow up with suppliers."),
     ("Can I ask Claude to draft an order?",
      "Yes. Ask which products need replenishing this week and create the order from the answer. It lands in Flieber as a draft and follows your approval stages like any other."),
 ]
@@ -976,9 +977,9 @@ def wf_mcp_view() -> str:
 
 
 WF_PLANS = [
-    ("Lite", "Your Flieber specialists keep your workflows running as your systems change, and follow every failed sync or missed step until it’s fixed."),
-    ("Core", "Everything in Lite, plus new workflows designed with your team every week, starting with the ones that save the most time."),
-    ("Full", "Everything in Core, plus workflow automations for execution, from purchase orders and freight to logistics to your warehouse."),
+    ("Managed Systems", "Your Flieber specialists build your workflows, keep them running as your systems change and follow every failed sync or missed step until it’s fixed."),
+    ("Managed Planning", "Exceptions monitored and planning reviews held on the rhythm your business needs, with new workflows added where they save the most time."),
+    ("Managed Operations", "Workflow automations for execution, from purchase orders and supplier follow-ups to freight and logistics to your warehouse."),
 ]
 
 WF_FEATURES = [
@@ -989,7 +990,7 @@ WF_FEATURES = [
     ("Action in other systems", "Through MCP, a stock risk can become a paused ad campaign, a price update or a supplier confirmation, always with your approval."),
     ("Approval where you want it", "Each workflow stops for approval wherever your team chooses. Routine steps can run on their own, and purchase orders can wait for you."),
     ("Efficiency that accrues", "Each new situation becomes a workflow, so it never has to be handled by hand again, and the work saved builds up every cycle."),
-    ("Specialists who design them", "Your Flieber specialists design the workflows that save your team the most time, keep them running as your systems change and add more on Full."),
+    ("Specialists who design them", "Your Flieber specialists design the workflows that save your team the most time, keep them running as your systems change and add automations for execution with Managed Operations."),
 ]
 
 WF_FAQ = [
@@ -1004,11 +1005,11 @@ WF_FAQ = [
     ("Do workflows run on a schedule?",
      "Yes. A workflow can run every morning, every Monday or whenever a condition is met, across Flieber’s data and your connected apps."),
     ("What happens when a sync or a step fails?",
-     "Your Flieber specialists follow it until it’s fixed, on every plan. Failed steps are not left for your team to chase."),
+     "Your Flieber specialists follow it until it’s fixed, as part of Managed Systems. Failed steps are not left for your team to chase."),
     ("Do we need to build the workflows ourselves?",
      "No. Describe the job in plain language. Your Flieber specialists help design the workflows that save your team the most time and keep them running as your systems change."),
     ("What do my Flieber specialists do in workflows?",
-     "On every plan, they keep your workflows running and follow failed steps until they’re fixed. On Core, they design new workflows with your team. On Full, they add workflow automations for execution, from purchase orders to logistics."),
+     "With Managed Systems, they keep your workflows running and follow failed steps until they’re fixed, and design new workflows with your team. With Managed Operations, they add workflow automations for execution, from purchase orders to logistics."),
 ]
 
 
@@ -1176,7 +1177,7 @@ def features_main():
           <h1 class="h1" id="features-title">Everything your Flieber platform does</h1>
           <p class="lead">Your Flieber is tailored to your brand, and it starts from the same foundation as every other: your data and context, four modules and the ways your team and your AI tools work with them. Your Flieber specialists set it up around how you operate and keep it right as your business changes.</p>
           <div class="pv-actions">
-            <a class="btn btn-primary" href="{BOOK}">Talk to a specialist {ARROW}</a>
+            <a class="btn btn-primary" href="{BOOK}">Talk to our team {ARROW}</a>
             <a class="pv-alt" href="#capabilities">Jump to the capabilities</a>
           </div>
         </div>
@@ -1265,7 +1266,7 @@ UC = {
         lead="Keep FBA stocked without living in Seller Central. Flieber forecasts your Amazon demand, drafts what to send to FBA and AWD from your warehouses and 3PLs, creates the FBA inbound shipments once you approve and follows them to delivery.",
         then=["Seller Central checked product by product", "Transfers rebuilt in a spreadsheet every week", "Shipments created and chased by hand"],
         now=["Amazon demand forecast from history corrected for stockouts", "Transfers drafted every cycle within case packs and lead times", "Inbound shipments created from the approved plan and followed to delivery"],
-        spec="Your Flieber specialists keep your FBA rules, case packs and lead times current, and on Core and Full review the weekly transfers with your team."),
+        spec="Your Flieber specialists keep your FBA rules, case packs and lead times current, and with Managed Planning review the weekly transfers with your team."),
     "claude-amazon-shopify-inventory": dict(
         h1="Ask Claude about your Amazon and Shopify inventory",
         lead="Ask Claude what’s running low, what to reorder and what a decision does to cash, and get answers from your Flieber: current data, mapped across Amazon, Shopify and every other channel. Your team can ask, and so can your Flieber specialists. ChatGPT and other AI tools connected through MCP work the same way.",
@@ -1297,21 +1298,21 @@ UC = {
         now=["Stock projected for every warehouse and 3PL in one plan", "Transfers checked against the origin before they’re suggested", "Orders routed to the regions or warehouses you choose"],
         points={0: "Connect 3PLs such as ShipBob, ShipHero and Extensiv through assisted integrations"},
         faq={0: ("Which 3PLs does Flieber connect to?", "More than 20, including ShipBob, ShipHero, Extensiv, Flexport and ShipMonk, as assisted integrations. The full list is on the integrations page.")},
-        spec="Your Flieber specialists connect your 3PLs, keep routes and lead times current, and on Full follow logistics through to the warehouse."),
+        spec="Your Flieber specialists connect your 3PLs, keep routes and lead times current, and with Managed Operations follow logistics through to the warehouse."),
     "purchase-order-automation": dict(
         lead="Flieber drafts what to buy from each supplier, with MOQs, case packs and lead times applied, and once you approve, sends the purchase orders where they need to go: your ERP, or straight to the supplier in their own format.",
         then=["Purchase orders rebuilt from a spreadsheet every cycle", "Retyped into the ERP and each supplier’s portal", "Approvals chased by email"],
         now=["Purchase orders drafted by supplier and date, with costs", "Approved orders sent to your ERP or each supplier in their own format", "Every order follows your approval rules"],
         points={1: "Push approved purchase orders into NetSuite, or into other ERPs through assisted integrations"},
         faq={1: ("Which ERPs does Flieber push purchase orders into?", "NetSuite, and other ERPs through assisted integrations.")},
-        spec="On Core, approved plans are turned into purchase-order files. On Full, your Flieber specialists place the orders you approve and follow up with suppliers."),
+        spec="With Managed Planning, approved plans are turned into purchase-order files. With Managed Operations, your Flieber specialists place the orders you approve and follow up with suppliers."),
     "ai-demand-forecasting": dict(
         lead="When a product stocks out, its sales history shows what you sold, not what you could have sold. Flieber corrects history for stockouts, spikes and promotions, then tests proprietary and industry-standard models on your own sales for each product and channel.",
         then=["History pulled down by stockouts and spikes", "One model for every product", "Promotions and launches added by hand, if at all"],
         now=["History corrected, with actual sales kept visible", "The best model for each product and store", "Promotions and launches picked up from the plans and decks your team shares"],
         points={3: "Your team’s knowledge added for promotions, launches and targets"},
         faq={0: ("How accurate are Flieber’s forecasts?", "Flieber’s proprietary models were developed with Nixtla and are 36% more accurate than our previous portfolio of 16 forecasting models, tested on 46,000 products. Each product and store uses whichever model, proprietary or industry standard, has the lowest error on your own sales.")},
-        spec="Your Flieber specialists review forecast drift once you approve and, on Core and Full, review forecasts with your team every cycle."),
+        spec="Your Flieber specialists review forecast drift once you approve and, with Managed Planning, review forecasts with your team every cycle."),
     "moq-container-planning": dict(
         then=["Minimums and case packs applied by hand", "Containers filled by trial and error", "Budget checked after the order is built"],
         now=["MOQs and case packs applied to every recommendation", "Orders fitted to container capacity", "Quantities fitted to budget and cash before you approve"],
@@ -1353,7 +1354,7 @@ def uc_main(u) -> str:
           <h1 class="h1" id="uc-title">{_esc(h1)}</h1>
           <p class="lead">{lead}</p>
           <div class="pv-actions">
-            <a class="btn btn-primary" href="{BOOK}">Talk to a specialist {ARROW}</a>
+            <a class="btn btn-primary" href="{BOOK}">Talk to our team {ARROW}</a>
           </div>
         </div>
       </div>
@@ -1377,7 +1378,7 @@ def uc_main(u) -> str:
               <div class="df-view-h"><b>Ask Flieber</b><small>in Flieber, Slack or Claude · your team or your Flieber specialists</small></div>
 {asks}
             </div>
-            <div class="pv-spec"><b>Your Flieber specialists</b><p>{spec_text(x)}</p><a class="pv-alt" href="../../pricing/#plans">Compare the plans</a></div>
+            <div class="pv-spec"><b>Your Flieber specialists</b><p>{spec_text(x)}</p><a class="pv-alt" href="../../managed-services/">How the services fit together</a></div>
           </div>
         </div>
       </div>
@@ -1498,7 +1499,7 @@ def integrations_index():
           <h1 class="h1" id="int-title">Every source makes your decisions better</h1>
           <p class="lead">Flieber connects to any data source, from the systems your brand runs on, such as marketplaces and ERPs, to your listings, marketing plans and even competitive data, and uses AI to bring what matters into your decision-making process.</p>
           <div class="pv-actions">
-            <a class="btn btn-primary" href="{BOOK}">Talk to a specialist {ARROW}</a>
+            <a class="btn btn-primary" href="{BOOK}">Talk to our team {ARROW}</a>
             <a class="pv-alt" href="#directory">Find your system</a>
           </div>
         </div>
@@ -1540,12 +1541,12 @@ def integrations_index():
         </div>
         <div class="int-none" hidden>
           <h3 class="h3">No match for <span class="int-q"></span></h3>
-          <p>Talk to a specialist and we’ll tell you how we’d connect it.</p>
-          <p class="link-row"><a class="btn btn-primary" href="{BOOK}">Talk to a specialist {ARROW}</a></p>
+          <p>Talk to our team and we’ll tell you how we’d connect it.</p>
+          <p class="link-row"><a class="btn btn-primary" href="{BOOK}">Talk to our team {ARROW}</a></p>
         </div>
       </div>
     </section>
-{final("Don’t see your system? Talk to a specialist and we’ll tell you how we’d connect it", "final-title")}
+{final("Don’t see your system? Talk to our team and we’ll tell you how we’d connect it", "final-title")}
   </main>'''
 
 
@@ -1576,7 +1577,7 @@ def integration_page(x):
           <h1 class="h1" id="ip-title">Flieber + {name}</h1>
           <p class="lead">{name} is one source among many. Flieber connects to it, uses AI to bring what matters into your forecasts, plans and alerts, and plans it together with every other channel, warehouse and supplier you use.</p>
           <div class="pv-actions">
-            <a class="btn btn-primary" href="{BOOK}">Talk to a specialist {ARROW}</a>
+            <a class="btn btn-primary" href="{BOOK}">Talk to our team {ARROW}</a>
             <a class="pv-alt" href="../">All integrations</a>
           </div>
         </div>
@@ -1665,7 +1666,7 @@ MC_CHANNELS = [
 MC_SPEC = [
     ("Rules for shared stock", "They set how your channels share inventory with your team, and keep those rules current as you add channels, stores and warehouses."),
     ("Every channel connected", "Native channels connect in one click. Your Flieber specialists set up assisted integrations, wholesale feeds and 3PLs and keep them running."),
-    ("Every cycle reviewed", "On Core and Full, they review the plan with your team every cycle and in your S&amp;OP meetings, before any money goes out."),
+    ("Every cycle reviewed", "With Managed Planning, they review the plan with your team every cycle and in your S&amp;OP meetings, before any money goes out."),
 ]
 
 MC_RELATED = ["shopify-inventory-forecasting", "wholesale-edi-demand-planning", "amazon-fba-replenishment",
@@ -1687,7 +1688,7 @@ MC_FAQ = [
     ("How do you plan a channel with no sales history?",
      "From the closest matches in your portfolio, found by a tool that weighs 8 parameters, or from a curve you set. The forecast moves to the product’s own sales as they come in."),
     ("What do my Flieber specialists do for a multichannel brand?",
-     "On every plan, they connect your channels, keep integrations and settings current and set the rules for how channels share stock. On Core and Full, they also review the plan with your team every cycle and in your S&amp;OP meetings."),
+     "With Managed Systems, they connect your channels, keep integrations and settings current and set the rules for how channels share stock. With Managed Planning, they also review the plan with your team every cycle and in your S&amp;OP meetings."),
     ("Can I ask Claude across all my channels?",
      "Yes. Connect Claude to your Flieber and ask what runs out on Amazon first or what a wholesale order does to Shopify stock, and get answers from data mapped across every channel. Changes requested from Claude follow your approval rules."),
 ]
@@ -1736,7 +1737,7 @@ def mc_main() -> str:
           <h1 class="h1" id="mc-title">Every channel on its own terms, from one stock</h1>
           <p class="lead">Amazon, Shopify, Walmart, TikTok Shop and wholesale each sell differently, and all of them draw on the same inventory. Flieber forecasts each channel on its own behavior, uses AI to bring in what your team plans for each one, from promotions to wholesale orders, and plans them together, so stock goes where your priorities say and only the decisions that need you reach your team.</p>
           <div class="pv-actions">
-            <a class="btn btn-primary" href="{BOOK}">Talk to a specialist {ARROW}</a>
+            <a class="btn btn-primary" href="{BOOK}">Talk to our team {ARROW}</a>
             <a class="pv-alt" href="#channels">See how it works</a>
           </div>
         </div>
@@ -1751,7 +1752,7 @@ def mc_main() -> str:
        "Ask in Flieber, Slack or Claude and get answers from data mapped across every channel, warehouse and supplier. Your team can ask, and so can your Flieber specialists.",
        mc_ask_view(), soft=True)}
 {cards_section("your-specialists", "Your Flieber specialists", "Specialists who keep every channel in step", "spec-title", "", MC_SPEC,
-               after='\n        <p class="pv-cite"><a href="../pricing/#plans">Compare the plans</a></p>')}
+               after='\n        <p class="pv-cite">Managed Systems is the foundation; Planning and Operations are optional add-ons. <a href="../managed-services/">How the services fit together</a></p>')}
 
 {quotes_section(MC_QUOTES)}
 
@@ -1783,7 +1784,7 @@ AG_HOW = [
     ("Each brand on its own terms", "Every brand keeps its own channels, suppliers, lead times, MOQs and buying rules, down to the product, and is planned with them every cycle."),
     ("The portfolio, rolled up", "Inventory, risk and cash rolled up across every brand, so your team can compare brands and decide where stock and cash go first."),
     ("Every brand’s context", "Plans, decks, notes and listings from each brand’s team brought into that brand’s forecast by AI, together with its own sales and stock."),
-    ("Organizations and users", "Several brands or organizations managed from one place, with unlimited users and Admin and Member roles on every plan you choose."),
+    ("Organizations and users", "Several brands or organizations managed from one place, with unlimited users and Admin and Member roles for every brand you run."),
     ("Every case covered", "Kits, bundles, preorders, backorders, wholesale and FBA handled for each brand on its own, so no brand needs a workaround to be planned."),
     ("New brands brought in", "Your Flieber specialists bring each new brand into your platform with the same planning practice, connected and set up around how it runs."),
 ]
@@ -1791,7 +1792,7 @@ AG_HOW = [
 AG_SPEC = [
     ("One practice, every brand", "They bring the planning practice your portfolio already runs on to every brand you add, so each one is planned the same careful way."),
     ("Every brand connected", "Native channels connect in one click. Your Flieber specialists set up assisted integrations and 3PLs for each brand and keep them running."),
-    ("Every cycle reviewed", "On Core and Full, they review each brand’s plan with your team every cycle and in your S&amp;OP meetings, before any money goes out."),
+    ("Every cycle reviewed", "With Managed Planning, they review each brand’s plan with your team every cycle and in your S&amp;OP meetings, before any money goes out."),
 ]
 
 AG_RELATED = ["purchase-order-automation", "multi-warehouse-3pl-inventory", "amazon-fba-replenishment",
@@ -1799,7 +1800,7 @@ AG_RELATED = ["purchase-order-automation", "multi-warehouse-3pl-inventory", "ama
 
 AG_FAQ = [
     ("Can I manage several brands or organizations?",
-     "Yes, from one place, with unlimited users on every plan and Admin and Member roles."),
+     "Yes, from one place, with unlimited users and Admin and Member roles."),
     ("Is each brand planned on its own?",
      "Yes. Each brand is planned with its own data, context and settings: its channels, suppliers, lead times, MOQs and buying rules, down to the product."),
     ("Can we look at the whole portfolio together?",
@@ -1809,13 +1810,13 @@ AG_FAQ = [
     ("Does each brand keep its own rules?",
      "Yes. Cycles, coverage, rounding, MOQs and stock priorities are set brand by brand and supplier by supplier, and each brand’s plans follow its own approval stages."),
     ("What do my Flieber specialists do for an aggregator?",
-     "On every plan, they connect each brand, keep integrations and settings current and bring the same planning practice to every brand you add. On Core and Full, they also review each brand’s plan with your team every cycle and in your S&amp;OP meetings."),
+     "With Managed Systems, they connect each brand, keep integrations and settings current and bring the same planning practice to every brand you add. With Managed Planning, they also review each brand’s plan with your team every cycle and in your S&amp;OP meetings."),
     ("Can I ask Claude about any brand?",
      "Yes. Connect Claude to your Flieber and ask about any brand you run, from which products run out first to what a purchase does to cash. Changes requested from Claude follow your approval rules."),
     ("Our brands sell on many channels. Is that covered?",
      'Yes. Each brand’s channels are forecast on their own and planned together from that brand’s stock. See <a href="../multichannel/">multichannel brands</a>.'),
     ("How is a portfolio priced?",
-     'Monthly, by the size of your business and the plan you choose. <a href="../pricing/">See the plans</a> or talk to a specialist about your portfolio.'),
+     'Monthly, by the size of your business and the plan you choose. <a href="../pricing/">See the plans</a> or talk to our team about your portfolio.'),
 ]
 
 
@@ -1844,7 +1845,7 @@ def ag_main() -> str:
           <h1 class="h1" id="ag-title">Every brand on its own terms, across your whole portfolio</h1>
           <p class="lead">Each brand you run brings its own channels, suppliers, lead times and rules. Flieber plans each one with its own data, context and settings, uses AI to bring in what each brand’s team knows and rolls everything up into portfolio views of inventory, risk and cash, so your team decides where stock and cash go and only the decisions that need you reach you.</p>
           <div class="pv-actions">
-            <a class="btn btn-primary" href="{BOOK}">Talk to a specialist {ARROW}</a>
+            <a class="btn btn-primary" href="{BOOK}">Talk to our team {ARROW}</a>
             <a class="pv-alt" href="#how-it-works">See how it works</a>
           </div>
         </div>
@@ -1859,7 +1860,7 @@ def ag_main() -> str:
        "Ask in Flieber, Slack or Claude about one brand or all of them, and get answers from each brand’s own data. Your team can ask, and so can your Flieber specialists.",
        ag_ask_view(), soft=True)}
 {cards_section("your-specialists", "Your Flieber specialists", "Specialists who keep every brand in step", "spec-title", "", AG_SPEC,
-               after='\n        <p class="pv-cite"><a href="../pricing/#plans">Compare the plans</a></p>')}
+               after='\n        <p class="pv-cite">Managed Systems is the foundation; Planning and Operations are optional add-ons. <a href="../managed-services/">How the services fit together</a></p>')}
 
 {quotes_section(AG_QUOTES)}
 
@@ -1912,7 +1913,7 @@ def mcp_main() -> str:
                            after='\n        <p class="pv-cite"><a href="../integrations/#mcp-systems">Systems Flieber connects to through MCP</a></p>')
              + split("whoever-asks", "Your team and your Flieber specialists", "The same platform, whoever asks", "who-title",
                      "Your team asks Flieber from Claude, ChatGPT or any agent. Your Flieber specialists use the same connection to prepare plans and answers for your team, so everyone works from the same data and every change follows your approval rules.",
-                     mcp_chat_view(), extra='\n            <p class="link-row"><a class="link-arrow" href="../pricing/#plans">What your Flieber specialists do, plan by plan ' + ARROW + '</a></p>')
+                     mcp_chat_view(), extra='\n            <p class="link-row"><a class="link-arrow" href="../managed-services/">What your Flieber specialists do, service by service ' + ARROW + '</a></p>')
              + "\n")
     anchor = '    <section class="section section-soft" id="what-your-agent-can-do"'
     assert m.count(anchor) == 1, "mcp anchor"
@@ -1930,7 +1931,7 @@ def cli_main() -> str:
     old = re.search(r'<div class="sol-actions">.*?</div>', m, re.S)
     assert old, "cli actions"
     new = ('<div class="sol-actions">\n'
-           f'          <a class="btn btn-primary" href="{BOOK}">Talk to a specialist {ARROW}</a>\n'
+           f'          <a class="btn btn-primary" href="{BOOK}">Talk to our team {ARROW}</a>\n'
            '          <a class="btn btn-ghost" href="../../mcp/">Connect your AI agent</a>\n'
            '        </div>')
     return m[:old.start()] + new + m[old.end():]
@@ -1944,8 +1945,8 @@ def prompts_main() -> str:
     trial = re.compile(r'<a class="btn btn-primary" href="https://www\.flieber\.com/free-trial">Start free trial <span class="arrow" aria-hidden="true">→</span></a>\s*<a class="btn btn-ghost" href="https://www\.flieber\.com/book-a-demo">Book a demo</a>')
     found = trial.findall(m)
     assert len(found) in (0, 2), f"prompt-ideas buttons: {len(found)}"  # 0 when re-run without build-content
-    m = trial.sub(f'<a class="btn btn-primary" href="{BOOK}">Talk to a specialist {ARROW}</a>\n          <a class="btn btn-ghost" href="#jobs">See the ideas</a>', m, count=1)
-    m = trial.sub(f'<a class="btn btn-primary" href="{BOOK}">Talk to a specialist {ARROW}</a>', m, count=1)
+    m = trial.sub(f'<a class="btn btn-primary" href="{BOOK}">Talk to our team {ARROW}</a>\n          <a class="btn btn-ghost" href="#jobs">See the ideas</a>', m, count=1)
+    m = trial.sub(f'<a class="btn btn-primary" href="{BOOK}">Talk to our team {ARROW}</a>', m, count=1)
     m = m.replace(">Data layer<", ">Data and context<")
     return m
 
@@ -1953,9 +1954,9 @@ def prompts_main() -> str:
 # ---------- /who-we-are, /contact, /security (Dec 1): light pass, offer buttons and specialists ----------
 
 WHO_SPEC = [
-    ("Planners", "They review forecasts, build purchase and replenishment plans with your team and join your S&amp;OP, on Core and Full."),
+    ("Planners", "With Managed Planning, they review forecasts, build purchase and replenishment plans with your team and join your S&amp;OP."),
     ("Data specialists", "They keep your data, SKU mappings, new products, stores, lead times and MOQs current, and follow integration issues until fixed."),
-    ("Operators", "On Full, they place the orders you approve, follow suppliers until production is done and follow freight to your warehouse."),
+    ("Operators", "With Managed Operations, they place the orders you approve, follow suppliers until production is done and follow freight to your warehouse."),
     ("Engineers", "They turn your team’s requests into part of your platform and build the workflow automations that take routine off your plate."),
 ]
 
@@ -1968,18 +1969,18 @@ def _main_of(rel):
 def who_main() -> str:
     m = _main_of("who-we-are/index.html")
     hero = re.compile(r'<div class="sol-actions">\s*<a class="btn btn-primary" href="https://www\.flieber\.com/free-trial">.*?</div>', re.S)
-    m = hero.sub(f'<div class="sol-actions">\n          <a class="btn btn-primary" href="{BOOK}">Talk to a specialist {ARROW}</a>\n          <a class="btn btn-ghost" href="#why">Why we built Flieber</a>\n        </div>', m, count=1)
+    m = hero.sub(f'<div class="sol-actions">\n          <a class="btn btn-primary" href="{BOOK}">Talk to our team {ARROW}</a>\n          <a class="btn btn-ghost" href="#why">Why we built Flieber</a>\n        </div>', m, count=1)
     close = re.compile(r'<div class="try-actions">\s*<a class="btn btn-primary" href="https://www\.flieber\.com/free-trial">.*?</div>', re.S)
-    m = close.sub(f'<div class="try-actions">\n          <a class="btn btn-primary" href="{BOOK}">Talk to a specialist {ARROW}</a>\n        </div>', m, count=1)
+    m = close.sub(f'<div class="try-actions">\n          <a class="btn btn-primary" href="{BOOK}">Talk to our team {ARROW}</a>\n        </div>', m, count=1)
     if 'id="specialists"' not in m:
         cards = "\n".join(card(t, b) for t, b in WHO_SPEC)
         sec = f'''    <section class="section section-soft" id="specialists" aria-labelledby="specialists-title">
       <div class="wrap">
-{head("Your Flieber specialists", "The people who work with your team", "specialists-title", "Planners, data specialists, operators and engineers who master the Flieber platform and draw on experience from more than 1,000 brands since 2019. What they take on depends on your plan, and your team keeps every call.")}
+{head("Your Flieber specialists", "The people who work with your team", "specialists-title", "Planners, data specialists, operators and engineers who master the Flieber platform and draw on experience from more than 1,000 brands since 2019. What they take on depends on the services you choose, and your team keeps every call.")}
         <div class="pv-2 pv-row pv-span2 reveal-stagger">
 {cards}
         </div>
-        <p class="pv-cite"><a href="../pricing/#plans">What your Flieber specialists do, plan by plan</a></p>
+        <p class="pv-cite"><a href="../managed-services/">What your Flieber specialists do, service by service</a></p>
       </div>
     </section>
 
@@ -1993,12 +1994,14 @@ def who_main() -> str:
 def contact_main() -> str:
     m = _main_of("contact/index.html")
     R = [("<p>See Flieber on your own operation and get a price for your brand.</p>",
-          "<p>Talk to a specialist about your operation and get a proposal with your plan, your price and your first 90 days.</p>"),
-         ('>Book a demo <span class="arrow" aria-hidden="true">→</span></a>', f'>Talk to a specialist {ARROW}</a>'),
+          "<p>Talk to our team about your operation and get a proposal with your plan, your price and your first 90 days.</p>"),
+         ('>Book a demo <span class="arrow" aria-hidden="true">→</span></a>', f'>Talk to our team {ARROW}</a>'),
          ("<p>Already a customer? Find answers in the Help center.</p>",
           "<p>Already a customer? Ask your Flieber specialists, or find answers in the Help center.</p>")]
     for a, b in R:
         m = m.replace(a, b)
+    m = (m.replace("Talk to a specialist", "Talk to our team")
+          .replace("get a proposal with your plan, your price and your first 90 days", "get a proposal with your services, your price and your first 90 days"))
     return m
 
 
@@ -2048,15 +2051,15 @@ BYC_GROUPS = [
     ]),
     ("the-people", "The people behind it", [
         ("Is there a team that knows the work, not only the software?",
-         "your Flieber specialists: planners, data specialists, operators and engineers who draw on experience from more than 1,000 brands since 2019. Lite, Core and Full set how much they take on."),
+         "your Flieber specialists: planners, data specialists, operators and engineers who draw on experience from more than 1,000 brands since 2019. Managed Systems is the foundation; Managed Planning and Managed Operations add planning and execution support."),
         ("Does your team keep every call?",
-         "yes. In every plan, your team approves every plan and every order."),
+         "yes. In every configuration, your team approves every plan and every order."),
         ("How do you know it’s working?",
          "every month, a scorecard on the measures agreed with you at the start, from how your brand is doing to what your Flieber specialists did."),
     ]),
     ("working-with-us", "Working with us", [
         ("Do you have to commit for a year?", "monthly contracts, no annual commitment."),
-        ("Do you pay per user?", "unlimited users on every plan."),
+        ("Do you pay per user?", "no. Unlimited users."),
         ("Do you need a warehouse management system, a full ERP or production planning (MRP)?",
          "if your warehousing runs through 3PLs, Flieber brings their inventory data together for you, so you may not need a WMS of your own. If you already use an ERP, WMS or MRP, Flieber connects to it as a source of truth or pushes approved decisions into it. What Flieber doesn’t do is replace them: it doesn’t run accounting, warehouse operations or manufacturing."),
     ]),
@@ -2075,7 +2078,7 @@ def byc_main() -> str:
           <h1 class="h1" id="byc-title">Before you choose a planning platform, ask these questions</h1>
           <p class="lead">Many platforms can forecast demand and recommend orders. Ask what they do with everything else your business knows, how they fit the way you operate and who stands behind them. These are the questions we’d ask, and how Flieber answers them.</p>
           <div class="pv-actions">
-            <a class="btn btn-primary" href="{BOOK}">Talk to a specialist {ARROW}</a>
+            <a class="btn btn-primary" href="{BOOK}">Talk to our team {ARROW}</a>
             <a class="pv-alt" href="#your-data">See the questions</a>
           </div>
         </div>
@@ -2113,9 +2116,7 @@ def byc_main() -> str:
     return "".join(out)
 
 def main() -> None:
-    write("pricing/index.html", "Pricing: one offer, three plans | Flieber",
-          "One offer in three plans, Lite, Core and Full: a platform tailored to your brand and Flieber specialists who work with your team. Priced monthly by your size and plan.",
-          pricing_main(), PRICING_FAQ, extra_banned=("$",))
+    # /pricing is written by build-managed.py (Managed Services brief, Dec 2026)
     write("product/demand-forecasting/index.html", "Demand forecasting | Flieber",
           "Forecasts for every product on every channel, from corrected sales history, the best model for each product and the context your team adds. Your team approves every forecast.",
           df_main(), DF_FAQ)
@@ -2148,8 +2149,8 @@ def main() -> None:
     write("who-we-are/index.html", None, None, who_main(), None, extra_banned=("free trial", "Free trial", "Book a demo"))
     write("contact/index.html", None, None, contact_main(), None, extra_banned=("free trial", "Book a demo"))
     f = ROOT / "contact/index.html"
-    f.write_text(f.read_text(encoding="utf-8").replace("Book a demo, open the Help center or email hello@flieber.com.",
-                 "Talk to a specialist, open the Help center or email hello@flieber.com."), encoding="utf-8")
+    f.write_text(f.read_text(encoding="utf-8").replace("Talk to a specialist, open the Help center", "Talk to our team, open the Help center").replace("Book a demo, open the Help center or email hello@flieber.com.",
+                 "Talk to our team, open the Help center or email hello@flieber.com."), encoding="utf-8")
     write("security/index.html", None, None, security_main(), None, extra_banned=("free trial", "Book a demo"))
     write("prompt-ideas/index.html", None, None, prompts_main(), None, extra_banned=("free trial", "Free trial", "Book a demo", "Data layer", "data layer", "On a demo"))
 

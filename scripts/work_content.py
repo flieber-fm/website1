@@ -16,11 +16,11 @@ PAGE = {
     "own_h": "Not on the list?",
     "own": ("Describe the job in your own words. If it runs on your sales, inventory and supply chain data or your "
             "connected apps, Flieber can probably take it on."),
-    "own_link": "Talk to a specialist and we'll show you how",
+    "own_link": "Talk to our team and we'll show you how",
     "note": ("Some of these need a connection or a workflow set up for your account. Your Flieber specialists can show "
              "which ones run on your setup today and set up the rest."),
     "close_h2": "See which of these your Flieber would take on first",
-    "close_body": "Talk to a specialist about your channels, your suppliers and the jobs your team repeats every cycle.",
+    "close_body": "Talk to our team about your channels, your suppliers and the jobs your team repeats every cycle.",
     "more": "More prompt ideas",
     "custom_label": "Requires custom configuration",
     "custom_note": "Connect the right sources through Flieber's MCP client; not available out of the box.",

@@ -270,7 +270,7 @@ ASSISTED = [
 
 PRICING_TERMS = [
     "**Flieber Self-Serve:** priced to your operation, based on features enabled and data volume; Flieber shows the price as soon as onboarding is done, before the brand pays anything.",
-    "**Flieber Managed Services:** three plans, Lite (a second set of eyes on all your data and planning), Core (planning, together) and Full (planning and operations), billed monthly by plan and platform tier; talk to a specialist about what fits.",
+    "**Flieber Managed Services:** three plans, Lite (a second set of eyes on all your data and planning), Core (planning, together) and Full (planning and operations), billed monthly by plan and platform tier; talk to our team about what fits.",
     "Monthly contracts, no annual commitment.",
     "14-day free trial, no credit card required.",
     "Unlimited users on every plan, including the free trial.",
@@ -1069,12 +1069,12 @@ MS = {
              "same platform: its own space and address, your logo and colours, and views, alerts and automations built around "
              "your needs, use cases and preferences. It still works with your own agents through MCP or API, and our "
              "specialists and your team see the same data and context in real time."),
-    "price_h2": "Pricing", "price": ("A monthly fee that depends on the plan you choose and your platform tier. Talk to a specialist about "
+    "price_h2": "Pricing", "price": ("A monthly fee that depends on the plan you choose and your platform tier. Talk to our team about "
                                      "what fits your operation."),
-    "price_cta": "Talk to a specialist",
+    "price_cta": "Talk to our team",
     "faq": [("Do your specialists make decisions for us?", "No. Your team makes every decision; our specialists work alongside it with the best data and context. On Full, our team carries out the orders and follow-ups you approve."),
             ("What's the difference between Lite, Core and Full?", "Lite is a second set of eyes on all your data and planning: our specialists watch everything so nothing slips. Core adds planning together: a weekly working session, forecast reviews, purchase and replenishment plans and your S&OP. Full adds operational execution after your approval: purchase orders, supplier follow-up, freight, logistics to the warehouse and workflow automations."),
-            ("Which plan is right for us?", "Lite if your team runs planning and operations and wants a second set of eyes on everything. Core if you want to plan together with our specialists. Full if you also want support with operations, from purchase orders to the warehouse. Talk to a specialist about what fits your operation."),
+            ("Which plan is right for us?", "Lite if your team runs planning and operations and wants a second set of eyes on everything. Core if you want to plan together with our specialists. Full if you also want support with operations, from purchase orders to the warehouse. Talk to our team about what fits your operation."),
             ("Can we change plans later?", "Yes. You can move up or down as your needs change."),
             ("Who are Flieber's specialists?", "Planners, data specialists, operators and engineers who master the Flieber platform and draw on experience from more than 1,000 brands since 2019."),
             ("Who do we work with day to day?", "Dedicated account people, backed by a team of specialists: planners, data specialists, operators and engineers."),
